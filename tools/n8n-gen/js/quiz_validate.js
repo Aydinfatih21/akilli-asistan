@@ -35,6 +35,11 @@ const check = () => {
       if (!explanation) return 'açıklama yok';
       if (!topic) return 'konu yok';
       if (seen.has(tr(question))) return 'tekrar eden soru';
+      // Model bazen JSON alan adlarını şık olarak yazar ("explanation: ...", "correct_answer: A) ...")
+      if (options.some((o) => /^(question|options?|correct_answer|explanation|topic|soru|cevap|açıklama|konu)\s*:/i.test(o))) return 'şıkta alan adı var';
+      // Doğru/Yanlış sorusu 4 şıklı teste uymaz (2 şık gerçek, 2'si dolgu olur)
+      if (options.some((o) => /^doğru\.?$/i.test(o)) && options.some((o) => /^yanlış\.?$/i.test(o))) return 'doğru/yanlış sorusu';
+      if (options.some((o) => o.length > 200)) return 'şık çok uzun';
       if (FOREIGN.test(question + options.join('') + explanation + topic)) return 'Türkçe dışı karakter';
       return null;
     })();

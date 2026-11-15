@@ -140,6 +140,14 @@ let qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);
 ok(qz.status === 201 || qz.status === 200, `7 sorudan 2'si kurala uymasa da test oluştu (${qz.status})`);
 ok(qz.json?.data?.questions?.length === 5 && ollama.requests.length === 1, 'kalan 5 geçerli soru alındı, yeniden deneme yok');
 ok(lastBody().format.properties.questions.minItems === 7, 'modelden 2 yedek soru istendi (5+2)');
+const tf = { question: "Soru eki 'mi' her zaman ayrı yazılır.", options: ['Doğru', "explanation: Soru eki 'mi' ayrı yazılır.", 'Yanlış', 'correct_answer: A) Doğru'],
+  correct_answer: 'Doğru', explanation: 'Kural.', topic: 'Soru eki' };
+const tf2 = { ...good(8), options: ['Doğru', 'Yanlış', '1453', '1923'], correct_answer: 'Doğru' };
+ollama.requests.length = 0;
+ollama.replies.push(JSON.stringify({ questions: [tf, good(11), tf2, good(12), good(13), good(14), good(15)] }));
+qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);
+const opts = (qz.json?.data?.questions || []).flatMap((q) => q.options);
+ok(qz.json?.ok && ollama.requests.length === 1 && !opts.some((o) => /explanation:|correct_answer:|^Doğru$/.test(o)), 'alan adlı şık ve doğru/yanlış sorusu elendi');
 ollama.requests.length = 0;
 ollama.replies.push(JSON.stringify({ questions: [bad1] }), JSON.stringify({ questions: [bad1] }));
 qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);

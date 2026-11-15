@@ -41,6 +41,11 @@ const system = [
   '8. Aynı soruyu tekrarlama; "Hepsi" veya "Hiçbiri" seçeneğini kullanma.',
   '9. Doğru cevabı soru metninin içinde verme; yanlış seçenekler de akla yatkın olsun.',
   '10. Soruları dil bilgisi açısından düzgün, açık ve tek anlamlı yaz.',
+  '11. Doğru/Yanlış sorusu yazma; her soru gerçek bir soru cümlesi olsun ve 4 seçeneğin dördü de anlamlı birer cevap olsun.',
+  '12. Not kurallardan oluşuyorsa kuralı doğru/yanlış diye sorma; kuralı uygulatan bir soru sor. Örnek biçim: "Aşağıdaki cümlelerin hangisinde soru eki doğru yazılmıştır?" ve 4 seçenek olarak 4 farklı örnek cümle.',
+  '13. Seçeneklere yalnızca cevap metnini yaz; "explanation", "correct_answer" gibi alan adlarını seçenek olarak yazma.',
+  'Bir sorunun doğru biçimine örnek (içeriği nottan değil, yalnızca biçimi örnek al):',
+  '{"question": "Aşağıdakilerden hangisi bir yazım kuralının amacıdır?", "options": ["Yazıda birliği sağlamak", "Cümleleri kısaltmak", "Yabancı kelimeleri çoğaltmak", "Noktalama işaretlerini kaldırmak"], "correct_answer": "Yazıda birliği sağlamak", "explanation": "Yazım kuralları yazıda ortak bir düzen ve birlik sağlar.", "topic": "Yazım kurallarının amacı"}',
 ].join('\n');
 // Otomatik model seçimi: formül yoğun / sayısal notlar → akıl yürütme modeli, diğerleri → Türkçe anlatım modeli
 const low = n.content.toLocaleLowerCase('tr');

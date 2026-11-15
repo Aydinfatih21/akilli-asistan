@@ -150,7 +150,7 @@ Ayarlar → Gelişmiş'ten model elle de seçilebilir.
 ### n8n iş akışları koddan üretilir
 
 Workflow JSON'ları elle değil, [tools/n8n-gen](tools/n8n-gen) altındaki Python üreticilerle oluşturulur;
-Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 149 senaryoyla**
+Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 150 senaryoyla**
 otomatik test edilir (bkz. [Testler](#testler)).
 
 ## Kurulum
@@ -207,7 +207,7 @@ ve Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna izin verin.
 | Katman | Nasıl | Kapsam |
 |---|---|---|
 | Uçtan uca (gerçek sistem) | `scripts/*.ps1` | Kayıt, giriş, dersler, sohbet, not → özet → test → değerlendirme, PDF yükleme; hata kodları |
-| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 149 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, ders ve not silme, PDF) |
+| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 150 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, ders ve not silme, PDF) |
 | Flutter birim testleri | `cd mobile && flutter test` | JSON → model dönüşümleri, Türkçe biçimlendirme |
 
 ## Proje yapısı

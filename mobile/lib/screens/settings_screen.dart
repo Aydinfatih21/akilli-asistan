@@ -100,9 +100,9 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(height: 24),
           header('Sunucu'),
-          const ListTile(
-            leading: Icon(Icons.dns_outlined),
-            title: Text('n8n adresi'),
+          ListTile(
+            leading: const Icon(Icons.dns_outlined),
+            title: const Text('n8n adresi'),
             subtitle: Text(AppConfig.apiBase),
           ),
           const Divider(height: 24),
