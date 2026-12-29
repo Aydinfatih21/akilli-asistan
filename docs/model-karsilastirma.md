@@ -10,7 +10,8 @@ Donanım: RTX 4060 Laptop (8 GB VRAM), 32 GB RAM. İki model de VRAM'e tam sığ
 ## Ölçüm (Aralık 2026)
 
 İki model, uygulamanın kendi komut metinleri ve denetimleriyle 10 ders notu ve 10 sohbet sorusu üzerinde ikişer kez çalıştırıldı.
-Her not için bir özet ve 5 soruluk bir test üretildi. Notlar, bütün çıktılar ve kararlar
+Her not için bir özet ve 5 soruluk bir test üretildi. Ölçüm GitHub'ın bilgisayarlarında yapıldı
+([çalıştırma](https://github.com/Aydinfatih21/akilli-asistan/actions/runs/52615046066)). Notlar, bütün çıktılar ve kararlar
 [tools/n8n-gen/eval](../tools/n8n-gen/eval) klasöründedir; tablolar `node tools/n8n-gen/eval/report.mjs` ile yeniden basılır.
 
 | | `gemma3:4b` | `qwen2.5:7b` |
