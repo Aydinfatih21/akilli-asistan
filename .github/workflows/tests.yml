@@ -7,7 +7,7 @@ jobs:
     name: n8n workflows in the simulator
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: node tools/n8n-gen/test/run-all.mjs
       - name: The committed workflows match their sources
         run: |
@@ -21,13 +21,14 @@ jobs:
       run:
         working-directory: mobile
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
+      # Infos are only the move of package:flutter/material.dart to its own package.
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
 
   stack:
@@ -37,7 +38,7 @@ jobs:
     env:
       COMPOSE_FILE: docker-compose.yml:.github/compose.fake-ollama.yml
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cp .env.example .env
       - run: docker compose up -d
       - name: Wait until the webhooks answer
