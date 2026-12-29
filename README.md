@@ -57,7 +57,8 @@ sound, questions about spelling rules almost never. On notes with formulas `qwen
 so the app sends those to it. The result screen now tells students that the answer key can be wrong.
 
 Claude, the AI assistant used in this project, compared all 200 questions with their notes
-([list of faulty questions](tools/n8n-gen/eval/faulty.json)). No human expert has checked these verdicts.
+([list of faulty questions](tools/n8n-gen/eval/faulty.json)). No human expert has checked these verdicts, and ten notes are a
+small sample.
 
 ## Tests
 
