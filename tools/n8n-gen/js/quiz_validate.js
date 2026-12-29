@@ -52,7 +52,7 @@ const check = () => {
     out.push({ question, options, correct_index: ci, explanation, topic });
   }
   if (out.length < req.count) {
-    return { problem: `${out.length} geçerli soru (${req.count} gerekli); elenen: ${rejected.join('; ') || 'yok'}` };
+    return { problem: `${out.length} geçerli soru (${req.count} gerekli); elenen: ${rejected.join('; ') || 'yok'}`, rejected, examined: qs.length };
   }
 
   // Doğru cevap konumlarını DENGELİ dağıt: her 4 soruda A/B/C/D birer kez (sırası rastgele).
@@ -68,7 +68,7 @@ const check = () => {
     q.options = others;
     q.correct_index = slots[i];
   });
-  return { questions: out };
+  return { questions: out, rejected, examined: out.length + rejected.length };
 };
 
 const res = check();
@@ -76,5 +76,7 @@ return [{
   json: {
     valid: !res.problem, problem: res.problem || null, attempt: $runIndex + 1,
     questions: res.questions || null, model: r.model || null,
+    // Ölçüm için: elenen sorular ve denetlenen soru sayısı (istemciye gitmez)
+    rejected: res.rejected || [], examined: res.examined || 0,
   },
 }];

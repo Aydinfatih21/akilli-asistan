@@ -1,0 +1,49 @@
+# Measures how often the output of the real models passes the checks (see docs/model-karsilastirma.md).
+# To measure again, push a branch whose name starts with bench/. The results are committed to that branch.
+name: model evaluation
+on:
+  push:
+    branches: ["bench/**"]
+permissions:
+  contents: write
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["gemma3:4b", "qwen2.5:7b"]
+        run: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start Ollama and download both models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          timeout 60 sh -c 'until ollama list; do sleep 1; done'
+          ollama pull gemma3:4b
+          ollama pull qwen2.5:7b
+          ollama --version
+      - run: node tools/n8n-gen/eval/run.mjs "${{ matrix.model }}" part-${{ strategy.job-index }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ strategy.job-index }}
+          path: part-*.json
+  collect:
+    needs: measure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          merge-multiple: true
+      - run: node tools/n8n-gen/eval/report.mjs /tmp/parts/*.json
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/n8n-gen/eval/results.json
+          git commit -m "Results of evaluation run ${{ github.run_id }}"
+          git push

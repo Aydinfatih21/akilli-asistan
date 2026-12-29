@@ -1,11 +1,12 @@
 // Mini n8n simülatörü: workflow JSON'larını gerçek Code/ifade koduyla, bellek-içi MongoDB
-// ve sahte Ollama ile çalıştırır. Kullanım: node sim.mjs <workflow_klasörü>
+// ve sahte Ollama ile çalıştırır. Başka bir klasör için: WF_DIR=<workflow_klasörü>
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { fakeReply } from './fake_ollama.mjs';
 const require = createRequire(import.meta.url);
-const dir = process.env.WF_DIR || process.argv[2] || fileURLToPath(new URL('../../../n8n/workflows', import.meta.url));
+const dir = process.env.WF_DIR || fileURLToPath(new URL('../../../n8n/workflows', import.meta.url));
 
 // ------------------------------------------------------------------ bellek-içi MongoDB
 const UNIQUE = { users: [['id'], ['email']], sessions: [['token_hash']], courses: [['id'], ['user_id', 'name']],
@@ -40,7 +41,16 @@ const mongo = {
 };
 
 // ------------------------------------------------------------------ sahte Ollama
-export const ollama = { replies: [], requests: [], down: false };
+// live: gerçek bir Ollama adresi verilirse yanıtlar oradan gelir (tools/n8n-gen/eval)
+export const ollama = { replies: [], requests: [], down: false, live: null, seconds: [] };
+function liveReply(body) {
+  const start = Date.now();
+  // Simülatör eşzamanlı çalıştığı için istek ayrı bir süreçle yapılır
+  const text = execFileSync('curl', ['-sS', '--fail', `${ollama.live}/api/chat`, '-d', '@-'],
+    { input: JSON.stringify(body), maxBuffer: 1 << 26 });
+  ollama.seconds.push(Math.round((Date.now() - start) / 1000));
+  return JSON.parse(text).message.content;
+}
 
 // ------------------------------------------------------------------ yürütücü
 const workflows = fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
@@ -115,7 +125,8 @@ function run(wf, webhookItem, webhookName) {
         if (ollama.down) throw new Error('connect ECONNREFUSED ollama:11434');
         const url = evalExpr(p.url, j); const body = JSON.parse(evalExpr(p.jsonBody, j));
         ollama.requests.push({ url, body });
-        const content = ollama.replies.length ? ollama.replies.shift() : fakeReply(body);
+        const content = ollama.live ? liveReply(body)
+          : ollama.replies.length ? ollama.replies.shift() : fakeReply(body);
         return [[{ json: { model: body.model, message: { role: 'assistant', content }, done: true } }]];
       }
       case 'extractFromFile': {
@@ -162,7 +173,7 @@ function run(wf, webhookItem, webhookName) {
     stack.push(...next.reverse());
   }
   if (!response) throw new Error('yanıt dönmedi');
-  return response;
+  return { ...response, runs };
 }
 
 export function api(path, body, token, binary) {
@@ -172,7 +183,7 @@ export function api(path, body, token, binary) {
       const headers = token ? { authorization: `Bearer ${token}` } : {};
       const r = run(wf, { json: { headers, body, params: {}, query: {} }, ...(binary ? { binary } : {}) }, w.name);
       let json = null; try { json = JSON.parse(r.text); } catch {}
-      return { status: r.status, json, text: r.text };
+      return { status: r.status, json, text: r.text, runs: r.runs };
     }
   }
   throw new Error('webhook yok: ' + path);
