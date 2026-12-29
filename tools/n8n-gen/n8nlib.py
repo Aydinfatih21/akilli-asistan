@@ -31,9 +31,10 @@ RESULT_BODY = "={{ JSON.stringify($json.result) }}"
 
 
 def err_body(code, message, with_detail=True):
-    """Hata yanıt gövdesi. detail: n8n'in yakaladığı teknik hata (hata ayıklama için)."""
+    """Hata yanıt gövdesi. detail: n8n'in yakaladığı teknik hata; yalnızca ERROR_DETAILS=true ise gönderilir."""
     msg = json.dumps(message, ensure_ascii=False)
-    detail = "($json.error && ($json.error.message || $json.error.description)) || null" if with_detail else "null"
+    detail = ("($env.ERROR_DETAILS === 'true' && $json.error && ($json.error.message || $json.error.description)) || null"
+              if with_detail else "null")
     return ("={{ JSON.stringify({ ok: false, error: { code: '%s', message: %s, detail: %s } }) }}"
             % (code, msg, detail))
 

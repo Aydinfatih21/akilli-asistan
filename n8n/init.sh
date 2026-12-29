@@ -12,6 +12,10 @@ if [ "$(cat "$stamp" 2>/dev/null)" = "$version" ]; then
   exit 0
 fi
 
+case "$MONGO_PASSWORD$N8N_ENCRYPTION_KEY" in
+  *degistir_beni*) echo "UYARI: .env dosyasında örnek parolalar duruyor. İlk açılıştan önce değiştirin." ;;
+esac
+
 # Parolayı içeren dosya yalnızca içe aktarma sırasında, bu kapsayıcının içinde durur.
 credential=$(mktemp)
 node -e '

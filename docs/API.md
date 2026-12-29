@@ -12,9 +12,9 @@ Flutter ──HTTP/JSON──▶ n8n (webhook) ──▶ MongoDB (asistan)
 | Konu | Kural |
 |---|---|
 | Temel adres | Android emülatör: `http://10.0.2.2:5678/webhook` · Gerçek telefon: `http://<PC-IP>:5678/webhook` |
-| Yöntem | Tüm uç noktalar `POST` + JSON gövde (yalnızca `/health` ve `/models` `GET`) |
+| Yöntem | Tüm uç noktalar `POST` + JSON gövde (PDF yüklemede çok parçalı form) |
 | Başlıklar | `Content-Type: application/json` · Giriş gerektirenlerde `Authorization: Bearer <token>` |
-| Zaman aşımı | Normal istekler 15 sn · Yapay zekâ kullananlar (🤖) **120 sn** |
+| Zaman aşımı | Uygulamada normal istekler 20 sn, yapay zekâ kullananlar (🤖) 180 sn · n8n → Ollama 120 sn |
 | Kimlikler | Tüm `id` alanları UUID metni |
 | Tarihler | ISO 8601 (`2026-11-05T19:30:00+03:00`) |
 
@@ -30,7 +30,7 @@ Her yanıt aynı yapıdadır; Flutter tek bir yerde çözümler.
 { "ok": false, "error": { "code": "VALIDATION_ERROR", "message": "Not metni en az 20 karakter olmalıdır." } }
 ```
 
-`message` her zaman kullanıcıya gösterilebilecek Türkçe bir cümledir. Sunucu ve yapay zekâ hatalarında (500/502/503) hata ayıklama için ek olarak teknik bir `detail` alanı bulunur; kullanıcıya gösterilmez.
+`message` her zaman kullanıcıya gösterilebilecek Türkçe bir cümledir. Sunucu ve yapay zekâ hatalarında (500/502/503) ek olarak bir `detail` alanı bulunur: 502'de doğrulama sorunu, 500 ve 503'te teknik hata. Teknik hata yalnızca `.env` dosyasında `ERROR_DETAILS=true` ise gönderilir. Uygulama bu alanı göstermez.
 
 ### Hata kodları
 
@@ -284,7 +284,7 @@ Modelden gelen test JSON'u (case dokümanındaki şema + `topic`):
 ```
 
 Kurallar (n8n Code düğümünde):
-1. Ollama'ya `format` ile JSON şeması verilir, `temperature: 0.2`, `num_ctx: 8192`.
+1. Ollama'ya `format` ile JSON şeması verilir, `temperature: 0.4`, `num_ctx: 8192`.
 2. Geçerli JSON, `questions` dizisi, istenen sayıda soru.
 3. Her soruda boş olmayan `question`, `explanation`, `topic`; tam 4 farklı ve boş olmayan seçenek.
 4. `correct_answer` seçeneklerden biriyle birebir eşleşmeli → `correct_index`'e çevrilir.
@@ -296,5 +296,5 @@ Kurallar (n8n Code düğümünde):
 ## 4. Flutter notları
 
 - Android'de düz HTTP için `android/app/src/main/AndroidManifest.xml` içinde `<application android:usesCleartextTraffic="true" …>` gerekir.
-- Gerçek telefonda test için Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna gelen bağlantıya izin verilmelidir.
-- n8n'de webhook'ların `/webhook/...` adresinden çalışması için workflow'un **Publish** edilmiş olması gerekir; `/webhook-test/...` adresi yalnızca editörde "dinleme" açıkken çalışır.
+- Gerçek telefonda test için `.env` dosyasında `N8N_BIND=0.0.0.0` yazılmalı ve Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna gelen bağlantıya izin verilmelidir.
+- `/webhook/...` adresleri yayınlanmış iş akışlarını çalıştırır; `docker compose up -d` onları yayınlar. `/webhook-test/...` adresi yalnızca editörde "dinleme" açıkken çalışır.

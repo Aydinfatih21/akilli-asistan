@@ -1,245 +1,96 @@
-# Akıllı Ders ve Soru Asistanı
+# Study assistant that runs on your own computer
 
-Öğrencinin ders notlarını **özetleyen**, notlardan **çoktan seçmeli test üreten**, testi **kodla puanlayan**
-ve hatalarına göre — geçmiş testlerini de hesaba katarak — **kişisel çalışma önerisi** veren, tamamen
-**yerel** çalışan yapay zekâ destekli mobil ders asistanı.
+[![tests](https://github.com/Aydinfatih21/akilli-asistan/actions/workflows/tests.yml/badge.svg)](https://github.com/Aydinfatih21/akilli-asistan/actions/workflows/tests.yml) [Türkçe](README.tr.md)
 
-**Flutter** (Android) · **n8n** (webhook iş akışları) · **Ollama** (yerel LLM) · **MongoDB** · **Docker Compose**
+A Flutter app for students. It summarises lecture notes, writes multiple-choice tests from them, grades the tests in code
+and gives study advice that remembers earlier mistakes. The language models run locally with Ollama, so notes never leave
+the computer. The user interface is Turkish.
 
-![Sistem mimarisi](docs/architecture.png)
+**Flutter** · **n8n** (7 workflows, 18 endpoints) · **Ollama** (`gemma3:4b`, `qwen2.5:7b`) · **MongoDB** · **Docker Compose**
 
----
-
-## İçindekiler
-
-- [Canlı demo senaryosu](#canlı-demo-senaryosu)
-- [Ekran görüntüleri](#ekran-görüntüleri)
-- [Özellikler](#özellikler)
-- [Mimari ve teknik kararlar](#mimari-ve-teknik-kararlar)
-- [Kurulum](#kurulum)
-- [Testler](#testler)
-- [Proje yapısı](#proje-yapısı)
-- [Değerlendirme kriterleri eşlemesi](#değerlendirme-kriterleri-eşlemesi)
-- [Bilinen sınırlamalar](#bilinen-sınırlamalar)
-
----
-
-## Canlı demo senaryosu
-
-Case dokümanındaki başarı kriteri uçtan uca çalışır:
-
-1. Bir ders notu gönderilir (metin yapıştırma, **TXT** veya **PDF** dosyası).
-2. Notun **özeti** alınır: kısa özet, ana noktalar, anahtar kavramlar ve **hap bilgi kartları**.
-3. Aynı nottan **5-10 soruluk test** oluşturulur (kolay / orta / zor).
-4. Testte en az bir yanlış cevap verilir.
-5. Sistem puanı **kodla** hesaplar, zayıf konuları çıkarır ve yapay zekâ **kişiselleştirilmiş öneri** üretir.
-   Aynı konuda önceki testlerde de hata yapıldıysa bunu ayrıca vurgular.
-
-Adım adım çekim senaryosu: [docs/demo-senaryosu.md](docs/demo-senaryosu.md)
-
-## Ekran görüntüleri
-
-| Giriş | Ana sayfa | Not ve özet |
-|---|---|---|
-| ![](docs/screenshots/01-giris.png) | ![](docs/screenshots/02-ana-sayfa.png) | ![](docs/screenshots/03-not-ozet.png) |
-
-| Hap bilgi kartları | Test | Sonuç ve öneri |
-|---|---|---|
-| ![](docs/screenshots/04-hap-bilgi.png) | ![](docs/screenshots/05-test.png) | ![](docs/screenshots/06-sonuc.png) |
-
-| Sohbet (ders notlarıyla) | İstatistikler | Koyu mod |
-|---|---|---|
-| ![](docs/screenshots/07-sohbet.png) | ![](docs/screenshots/08-istatistik.png) | ![](docs/screenshots/09-koyu-mod.png) |
-
-## Özellikler
-
-### Zorunlu iş akışları
-
-| | İş akışı | Uç nokta | Öne çıkan |
+| Summary | Test | Result and advice | Chat about the notes |
 |---|---|---|---|
-| 1 | **Soru-cevap** | `/chat/send` | Derse bağlı sohbette o dersin notları bağlam olarak verilir; son 10 mesaj geçmişi; yanıt Türkçe ve Markdown |
-| 2 | **Not özetleme** | `/notes/summarize` | JSON şemalı özet + hap bilgi kartları; özet saklanır, tekrar istenirse model çağrılmaz |
-| 3 | **Test oluşturma** | `/quizzes/generate` | Case dokümanındaki şema; doğrulama; **doğru cevap istemciye gönderilmez**; şıklar dengeli dağıtılır |
-| 4 | **Performans değerlendirme** | `/quizzes/submit` | Puanlama kodla; zayıf + **tekrarlayan** konular; yapay zekâ önerisi, olmazsa kural tabanlı yedek öneri |
+| ![](docs/screenshots/03-not-ozet.png) | ![](docs/screenshots/05-test.png) | ![](docs/screenshots/06-sonuc.png) | ![](docs/screenshots/07-sohbet.png) |
 
-### Bonus özellikler (case dokümanındaki listeden)
+[Demo video](docs/demo-videosu.mp4) (Turkish)
 
-| Bonus | Durum |
-|---|---|
-| Sohbet geçmişini kullanıcı bazında saklama | ✅ Sohbet listesi, geçmiş, derse göre filtre |
-| Ders bazlı sohbet ve başarı istatistikleri | ✅ İstatistik ekranı: ders ve konu bazlı başarı, son testler, gelişim eğilimi |
-| Kullanıcı bazlı yetkilendirme | ✅ Kayıt/giriş, scrypt şifre özeti, token; her sorgu kullanıcıya göre filtrelenir |
-| Farklı Ollama modelleri arasında seçim | ✅ **Otomatik model seçimi** + Ayarlar → Gelişmiş'te elle seçim |
-| PDF yükleme | ✅ n8n *Extract From File* ile metin çıkarma, temizleme; bozuk / taranmış PDF için ayrı hata |
-| RAG ile yalnızca notlara dayalı yanıt | Kısmen: derse bağlı sohbette dersin notları bağlam olarak verilir |
-| Haftalık çalışma programı | ⏳ Planlandı (veri modeli hazır) |
-
-### Ek özellikler
-
-- **Geçmişe dönük hata analizi:** aynı dersin önceki testlerinde aynı konuda hata yapıldıysa sonuç ekranında
-  "Tekrarlayan hata" olarak gösterilir, öneri bu konular için farklı bir çalışma yöntemi önerir; İstatistik
-  ekranında "3 testte hata" gibi tekrarlayan zayıflıklar listelenir. Model konu adlarını her testte farklı
-  yazabildiği için ("Zincir kuralı" / "Zincir Kuralı uygulaması") konular normalize edilerek eşleştirilir.
-- **Hap bilgi kartları:** özetle aynı yapay zekâ çağrısında üretilir; dokununca çevrilen kartlar.
-- **Ders ve not yönetimi:** ders adını düzeltme, dersi tüm notları, testleri ve sohbetleriyle silme; dersi silmeden tek bir notu testleri ve sonuçlarıyla silme (onaylı).
-- **Uzun not desteği:** 15.000 karakter sınırını aşan kısım kırmızı gösterilir; tek dokunuşla kırpılır.
-- **Koyu mod:** Sistem / Açık / Koyu.
-
-## Mimari ve teknik kararlar
-
-```
-Flutter ──HTTP/JSON + Bearer token──▶ n8n (7 workflow) ──▶ MongoDB (9 koleksiyon)
-                                                     └──▶ Ollama (/api/chat)
+```mermaid
+flowchart LR
+    app[Flutter app] -->|"JSON + bearer token"| n8n[n8n webhooks]
+    n8n <--> db[(MongoDB)]
+    n8n -->|"prompt + JSON schema"| llm[Ollama]
+    llm --> check{"Checks in code"}
+    check -->|valid| n8n
+    check -->|"invalid: up to 3 attempts, the last one with the other model"| llm
 ```
 
-Flutter yalnızca n8n webhook'larıyla konuşur; veritabanını ve modeli hiç görmez. Uç noktaların tamamı ve
-JSON yapıları: **[docs/API.md](docs/API.md)**.
+## Working with small models
 
-### Neden MongoDB?
+Models with 4 to 7 billion parameters fit on a laptop, but their output cannot be trusted. Most of the work in this project
+deals with that.
 
-Case dokümanı SQLite veya PostgreSQL önerse de **şirketten gelen talimatla veri katmanı MongoDB'dir.**
-İlişkisel veritabanının sağladığı güvenceler MongoDB'de şu şekilde karşılandı:
+- **Every reply is checked in code.** The model gets a JSON schema, but that does not stop it from writing Chinese characters
+  in a Turkish sentence, repeating an option or giving away the answer in the question. Each question is checked on its own.
+  The model writes two more than needed, so one bad question does not waste the whole test.
+- **There is always a way out.** The third attempt uses the other model. If the advice still fails, a rule-based text takes its
+  place, so the student gets a score even when Ollama is down.
+- **Code does the counting.** Grading, weak topics and statistics never touch the model. Correct answers stay on the server
+  until the test is handed in, and their positions are balanced, because models like to put the right option first.
+- **The question picks the model.** Maths and code go to `qwen2.5:7b`, explanations in Turkish to `gemma3:4b`. The app shows
+  which model answered and why.
 
-- **Şema doğrulaması** (`$jsonSchema`): hatalı belge veritabanı seviyesinde reddedilir
-  (ör. bir soruda tam 4 şık, doğru cevap indeksi 0-3, e-posta küçük harf).
-- **Tekil indeksler:** aynı e-posta, aynı kullanıcıda aynı ders adı, bir testin ikinci kez teslimi engellenir.
-- **TTL indeksi:** süresi dolan oturumlar kendiliğinden silinir.
-- **Sahiplik:** her sorgu `user_id` ile filtrelenir; başka kullanıcının verisi "bulunamadı" (404) döner.
-- Test soruları doğru cevaplarıyla `quizzes` belgesine **gömülüdür**; istemciye giden yanıttan çıkarılır.
+<!-- evaluation -->
 
-### Yapay zekâ çıktısına güvenmemek
+## Tests
 
-Küçük yerel modeller zaman zaman bozuk JSON, eksik alan veya Türkçe yerine Çince karakter üretir.
-Bu yüzden her yapay zekâ çağrısı aynı desenle korunur:
-
-1. **Sıkı prompt** (yalnızca Türkçe, uzunluk, biçim kuralları) ve Ollama `format` ile **JSON şeması**.
-2. **Koddan doğrulama:** şema, Türkçe dışı karakter (Çince/Japonca/Korece/Kiril), içerik kuralları
-   (ör. doğru cevap şıklardan biri mi, soru cevabını kendi içinde veriyor mu, öneri zayıf konuları anıyor mu).
-3. Kural bozulursa **en fazla 3 deneme**; sonra anlamlı bir hata (`502 AI_BAD_OUTPUT`) veya
-   değerlendirmede kural tabanlı **yedek öneri** — puan her durumda döner.
-   Tüm yapay zekâ çağrılarında 3. deneme **diğer modelle** yapılır (yedek model; sohbette yanıtın altında `yedek model` yazar).
-   Testte model istenenden **2 fazla soru** üretir; kurala uymayan sorular tek tek elenir, test bütünüyle reddedilmez.
-   Uzun bir sohbet yanıtına yalnızca birkaç yabancı karakter kaçmışsa yanıt çöpe atılmaz, o karakterler silinir.
-   Sohbette yanıt Çince/Kiril içerirse 2. deneme hemen diğer modelle yapılır; dil kuralı son kullanıcı mesajına da hatırlatılır.
-   Modelin yazdığı LaTeX (`\frac`, `\lim`, `\[ \]`) uygulamada okunabilsin diye düz metne çevrilir.
-4. Ollama kapalıysa `503 AI_UNAVAILABLE` ve kullanıcıya Türkçe mesaj.
-
-Test sorularında doğru cevabın konumu **dengeli dağıtılır** (her 4 soruda A/B/C/D birer kez):
-modeller doğru cevabı hep ilk şıkka koyma eğiliminde olduğundan rastgele karıştırma yeterli değildir.
-
-### Otomatik model seçimi
-
-8 GB VRAM'de iki model denendi; ikisinin de güçlü ve zayıf yanları var
-([docs/model-karsilastirma.md](docs/model-karsilastirma.md)). Kullanıcıya teknik bir tercih yüklemek yerine
-iş akışı soruya göre seçer:
-
-| İş | Model | Neden |
+| What | How | Size |
 |---|---|---|
-| Özet, öneri, genel sohbet | `gemma3:4b` | Türkçesi daha doğal, hızlı |
-| Matematik / kod / sayısal soru, formül yoğun nottan test | `qwen2.5:7b` | Akıl yürütme ve yapılandırılmış çıktıda güçlü |
+| n8n workflows | A small simulator runs the workflow files with their real JavaScript, an in-memory database and scripted model replies | 174 scenarios |
+| Whole system | Real n8n and MongoDB in Docker, with only the language model replaced: accounts, chat, notes, PDF upload, tests, error codes | 44 checks |
+| Flutter app | HTTP client, Markdown view, data models | 20 tests |
 
-Her sohbet yanıtının altında modelin adı ve **seçilme nedeni** yazar (ör. `qwen2.5:7b · matematiksel ifade`).
-Ayarlar → Gelişmiş'ten model elle de seçilebilir.
+All of them run on every push. The workflow files are generated from Python and JavaScript sources
+([tools/n8n-gen](tools/n8n-gen)), and CI fails if the two differ.
 
-### Güvenlik
+## Run it
 
-- Şifreler **scrypt** ile tuzlanarak özetlenir; oturum anahtarının veritabanında yalnızca **SHA-256 özeti** tutulur.
-- Token Android Keystore destekli **güvenli depoda** saklanır; 401 alındığında oturum kapanır ve giriş ekranına dönülür.
-- `.env` git'e eklenmez; örnek değerler [.env.example](.env.example) dosyasındadır.
+You need Docker, the Flutter SDK and about 8 GB of disk space for the models. An NVIDIA GPU with 8 GB is recommended.
 
-### n8n iş akışları koddan üretilir
-
-Workflow JSON'ları elle değil, [tools/n8n-gen](tools/n8n-gen) altındaki Python üreticilerle oluşturulur;
-Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 150 senaryoyla**
-otomatik test edilir (bkz. [Testler](#testler)).
-
-## Kurulum
-
-### Gereksinimler
-
-- Windows 10/11 + **Docker Desktop** (WSL 2) — Linux/macOS'ta da çalışır
-- NVIDIA GPU önerilir (geliştirme: RTX 4060 8 GB VRAM, 32 GB RAM); GPU yoksa Ollama CPU'da yavaş çalışır
-- **Flutter SDK** ve Android Studio (emülatör)
-
-### 1. Backend
-
-```powershell
-Copy-Item .env.example .env        # MONGO_PASSWORD ve N8N_ENCRYPTION_KEY değerlerini değiştirin
-docker compose up -d               # mongo, ollama, ollama-init (modelleri indirir), n8n
-docker compose ps                  # mongo ve ollama "healthy", n8n "running"
-docker compose logs -f ollama-init # model indirme ilerlemesi (ilk seferde ~8 GB)
+```bash
+cp .env.example .env        # change the two secrets in it
+docker compose up -d        # database, models, n8n and all workflows
+cd mobile && flutter run    # Android emulator, or: flutter run -d chrome
 ```
 
-### 2. n8n iş akışları
+Without an NVIDIA GPU: `docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d`. Replies are then slow.
 
-1. `http://localhost:5678` → sahip hesabını oluşturun.
-2. **Credential → MongoDB** ekleyin: Configuration Type *Connection String*,
-   `mongodb://<MONGO_USER>:<MONGO_PASSWORD>@mongo:27017/?authSource=admin`, Database `asistan`,
-   adı **Asistan Mongo**.
-3. Credential'ın kimliğini (adres çubuğunun sonundaki değer) workflow dosyalarına yazın:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\set-credential-id.ps1 -Id <KIMLIK>
-   ```
-4. `n8n/workflows` altındaki 7 dosyayı içe aktarın (**+ → Workflow → ⋯ → Import from File**) ve her birini **Publish** edin.
+On first start, `n8n/init.sh` creates the database credential in n8n, then imports and publishes the workflows. To look at them,
+open `http://localhost:5678` and create an owner account. To use a real phone, create that account first, then set
+`N8N_BIND=0.0.0.0` in `.env`, because this also opens the n8n editor to your network.
 
-### 3. Doğrulama
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\test-auth.ps1        # 8 senaryo
-powershell -ExecutionPolicy Bypass -File scripts\test-chat.ps1        # dersler + soru-cevap
-powershell -ExecutionPolicy Bypass -File scripts\test-notes-quiz.ps1  # canlı demo senaryosu
-powershell -ExecutionPolicy Bypass -File scripts\test-pdf.ps1         # PDF yükleme (docs/ornek-notlar/turev.pdf)
-```
-
-### 4. Mobil uygulama
-
-```powershell
-cd mobile
-flutter pub get
-flutter run                        # Android emülatörü: sunucu adresi 10.0.2.2:5678
-```
-
-Gerçek telefonda: `flutter run --dart-define=API_BASE=http://<bilgisayarın-IP>:5678/webhook`
-ve Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna izin verin.
-
-## Testler
-
-| Katman | Nasıl | Kapsam |
-|---|---|---|
-| Uçtan uca (gerçek sistem) | `scripts/*.ps1` | Kayıt, giriş, dersler, sohbet, not → özet → test → değerlendirme, PDF yükleme; hata kodları |
-| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 150 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, ders ve not silme, PDF) |
-| Flutter birim testleri | `cd mobile && flutter test` | JSON → model dönüşümleri, Türkçe biçimlendirme |
-
-## Proje yapısı
+## Layout
 
 ```
-akilli-asistan/
-├── docker-compose.yml        # mongo · ollama · ollama-init · n8n
-├── .env.example
-├── mongo/init/01-init.js     # koleksiyonlar, şema doğrulamaları, indeksler
-├── n8n/workflows/            # 7 workflow (içe aktarılacak JSON)
-├── mobile/                   # Flutter uygulaması
-│   └── lib/{api,state,screens,widgets,utils}
-├── scripts/                  # uçtan uca testler, credential yardımcı betiği
-├── tools/n8n-gen/            # workflow üreticileri, Code düğümü JS'leri, simülatör
-└── docs/                     # API, mimari diyagram, model karşılaştırması, demo senaryosu, örnek not PDF
+docker-compose.yml       MongoDB, Ollama, model download, n8n and its setup
+mobile/                  Flutter app
+mongo/init/              collections with schema validation and indexes
+n8n/workflows/           generated workflows
+tools/n8n-gen/           their sources, the simulator and the model evaluation
+scripts/                 end-to-end checks (PowerShell)
+docs/                    API contract, model comparison, sample notes (Turkish)
 ```
 
-## Değerlendirme kriterleri eşlemesi
+## Limits
 
-| Kriter | Puan | Bu projede |
-|---|---|---|
-| Flutter arayüzü ve kullanıcı deneyimi | 15 | 11 ekran, her ekranda yükleniyor / hata / boş durumları, Markdown sohbet, koyu mod, özgün ikon |
-| Flutter – n8n API entegrasyonu | 15 | Tek tipli API istemcisi, ortak JSON zarfı, Türkçe hata mesajları, yapay zekâ çağrılarında uzun zaman aşımı, 401'de otomatik çıkış |
-| n8n workflow geliştirme | 20 | 7 workflow, 18 uç nokta; her durum için ayrı ve açık durum kodu; koddan üretim + simülatör testi |
-| Ollama entegrasyonu ve prompt tasarımı | 20 | JSON şeması, doğrulama + 3 deneme, Türkçe denetimi, otomatik model seçimi, geçmişe dayalı öneri |
-| Docker ve Docker Compose | 15 | Tek komutla kurulum, sağlık kontrolleri, GPU, otomatik model indirme, MongoDB başlangıç betiği |
-| Hata yönetimi ve veri işleme | 10 | Şema doğrulaması (veritabanı + kod), 400/401/404/409/422/502/503 ayrımı, yedek öneri, sahiplik kontrolleri |
-| Dokümantasyon ve sunum | 5 | Bu README, API sözleşmesi, mimari diyagram, model karşılaştırması, demo senaryosu |
+- The checks look at form and language. They cannot tell whether a well-formed question has the right answer key.
+- The setup is for one computer: plain HTTP, no rate limits, no backups.
+- PDF upload reads selectable text only. Scanned pages need OCR, which is not included.
+- Notes are passed to the chat as text, up to 6,000 characters per course. There is no search over larger collections.
 
-## Bilinen sınırlamalar
+## Author
 
-- Yerel geliştirme kurulumudur: HTTP (HTTPS değil), tek makine; üretim için TLS, hız sınırlama ve yedekleme gerekir.
-- Küçük yerel modeller her zaman kusursuz değildir; doğrulama ve yeniden deneme hataların çoğunu kullanıcıya yansıtmadan yakalar, ama içerik doğruluğu garanti değildir.
-- Haftalık çalışma programı henüz eklenmedi.
-- PDF'ten yalnızca seçilebilir metin okunur; taranmış (resim) PDF'ler için OCR yoktur.
+Fatih Aydın, Electrical and Electronics Engineering, Dicle University. The project began as an internship case study
+([scoring table](docs/degerlendirme-kriterleri.md), Turkish); the company asked for MongoDB.
+
+The automatic setup, the CI tests, the model evaluation and parts of the documentation were written with Claude (Anthropic) as an
+AI assistant. Code: MIT license.

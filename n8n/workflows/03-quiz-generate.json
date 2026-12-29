@@ -27,7 +27,7 @@
       ],
       "parameters": {
         "respondWith": "text",
-        "responseBody": "={{ JSON.stringify({ ok: false, error: { code: 'INTERNAL_ERROR', message: \"Sunucu hatası, lütfen tekrar deneyin.\", detail: ($json.error && ($json.error.message || $json.error.description)) || null } }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: { code: 'INTERNAL_ERROR', message: \"Sunucu hatası, lütfen tekrar deneyin.\", detail: ($env.ERROR_DETAILS === 'true' && $json.error && ($json.error.message || $json.error.description)) || null } }) }}",
         "options": {
           "responseCode": 500,
           "responseHeaders": {
@@ -453,7 +453,7 @@
       ],
       "parameters": {
         "respondWith": "text",
-        "responseBody": "={{ JSON.stringify({ ok: false, error: { code: 'AI_UNAVAILABLE', message: \"Yapay zekâ servisine ulaşılamadı veya model bulunamadı. Lütfen biraz sonra tekrar deneyin.\", detail: ($json.error && ($json.error.message || $json.error.description)) || null } }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: { code: 'AI_UNAVAILABLE', message: \"Yapay zekâ servisine ulaşılamadı veya model bulunamadı. Lütfen biraz sonra tekrar deneyin.\", detail: ($env.ERROR_DETAILS === 'true' && $json.error && ($json.error.message || $json.error.description)) || null } }) }}",
         "options": {
           "responseCode": 503,
           "responseHeaders": {

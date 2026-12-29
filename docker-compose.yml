@@ -120,8 +120,9 @@ services:
       ollama:
         condition: service_healthy
     ports:
-      # Telefondan/emülatörden erişim için tüm arayüzlere açık
-      - "5678:5678"
+      # Android emülatörü ve tarayıcı için bu yeterlidir. Gerçek telefon için .env'de
+      # N8N_BIND=0.0.0.0 yazın; o zaman n8n arayüzü de ağdaki herkese açılır (bkz. README)
+      - "${N8N_BIND:-127.0.0.1}:5678:5678"
     environment:
       N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?.env dosyasında N8N_ENCRYPTION_KEY tanımlı değil}
       N8N_HOST: localhost
@@ -137,6 +138,7 @@ services:
       # Workflow içinde {{ $env.OLLAMA_URL }} ve {{ $env.LLM_MODEL }} kullanabilmek için
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
       OLLAMA_URL: http://ollama:11434
+      ERROR_DETAILS: ${ERROR_DETAILS:-false}
       # Otomatik model seçimi: Türkçe anlatım (özet, öneri, genel sohbet) ve
       # matematik / kod / sayısal içerik için ayrı modeller
       LLM_MODEL: ${LLM_MODEL:-gemma3:4b}

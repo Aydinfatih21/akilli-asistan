@@ -1,5 +1,5 @@
 // test-auth.ps1 ve test-chat.ps1 senaryolarını simülatörde çalıştırır (+ ek uç durumlar).
-import { api, ollama, db } from './sim.mjs';
+import { api, ollama, db, ENV } from './sim.mjs';
 let pass = 0, fail = 0;
 const t = (name, r, status, check = () => true, desc = '') => {
   let ok = r.status === status && r.json !== null;
@@ -70,7 +70,10 @@ const before = db.messages.length;
 t('3 denemede de Çince → 502', api('chat/send', { message: 'x', conversation_id: convId }, tok), 502, (j) => j.error.code === 'AI_BAD_OUTPUT');
 console.log('  başarısız denemede mesaj kaydedilmedi:', db.messages.length === before);
 ollama.down = true;
-t('Ollama kapalı → 503', api('chat/send', { message: 'x' }, tok), 503, (j) => j.error.code === 'AI_UNAVAILABLE' && j.error.detail);
+t('Ollama kapalı → 503, teknik ayrıntı yok', api('chat/send', { message: 'x' }, tok), 503, (j) => j.error.code === 'AI_UNAVAILABLE' && j.error.detail === null);
+ENV.ERROR_DETAILS = 'true';
+t('ERROR_DETAILS=true → ayrıntı gelir', api('chat/send', { message: 'x' }, tok), 503, (j) => j.error.detail.includes('ECONNREFUSED'));
+delete ENV.ERROR_DETAILS;
 ollama.down = false;
 
 t('Sohbet listesi', api('chat/conversations', {}, tok), 200, (j) => j.data.conversations.length === 2 && j.data.conversations[0].course_name === 'Mobil Programlama');

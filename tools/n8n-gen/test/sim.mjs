@@ -55,7 +55,7 @@ function liveReply(body) {
 // ------------------------------------------------------------------ yürütücü
 const workflows = fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')));
-const ENV = { LLM_MODEL: 'gemma3:4b', LLM_MODEL_REASONING: 'qwen2.5:7b', OLLAMA_URL: 'http://ollama:11434' };
+export const ENV = { LLM_MODEL: 'gemma3:4b', LLM_MODEL_REASONING: 'qwen2.5:7b', OLLAMA_URL: 'http://ollama:11434' };
 
 function run(wf, webhookItem, webhookName) {
   const byName = Object.fromEntries(wf.nodes.map((n) => [n.name, n]));
