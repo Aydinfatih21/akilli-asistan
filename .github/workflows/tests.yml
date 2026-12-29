@@ -32,7 +32,11 @@ jobs:
       - run: flutter test
 
   stack:
-    name: Real n8n and MongoDB, end to end
+    name: Real n8n and MongoDB, end to end (${{ matrix.start }})
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [new installation, older copies in n8n]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -40,7 +44,25 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: cp .env.example .env
+      - name: Publish copies with other ids, as after an import by hand
+        if: matrix.start == 'older copies in n8n'
+        run: |
+          docker compose run --rm --no-deps -T --entrypoint sh n8n-init -c '
+            set -e
+            mkdir /tmp/old
+            echo "[{\"id\": \"old-credential\", \"name\": \"Asistan Mongo\", \"type\": \"mongoDb\", \"data\": {}}]" > /tmp/credential.json
+            n8n import:credentials --input=/tmp/credential.json
+            for file in /asistan/workflows/*.json; do
+              name=$(basename "$file" .json)
+              sed "s/\"asistan-$name\"/\"old-$name\"/; s/\"asistanMongoCredential\"/\"old-credential\"/" "$file" > "/tmp/old/$name.json"
+            done
+            n8n import:workflow --separate --input=/tmp/old
+            for file in /tmp/old/*.json; do n8n publish:workflow --id="old-$(basename "$file" .json)"; done
+          '
       - run: docker compose up -d
+      - name: Older copies are no longer published
+        if: matrix.start == 'older copies in n8n'
+        run: test "$(docker compose logs n8n-init | grep -c 'Eski kopya')" = 7
       - name: Wait until the webhooks answer
         run: |
           for path in auth/login courses/list chat/history notes/list quizzes/generate quizzes/submit stats/overview; do

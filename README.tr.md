@@ -177,7 +177,8 @@ docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d
 ```
 
 `n8n-init` servisi MongoDB bağlantısını ve iş akışlarını n8n'e kendisi yükler ve yayınlar; elle içe aktarma gerekmez.
-İş akışlarını görmek isterseniz `http://localhost:5678` adresinde bir sahip hesabı oluşturun.
+İş akışlarını görmek isterseniz `http://localhost:5678` adresinde bir sahip hesabı oluşturun. n8n açılmazsa nedeni
+`docker compose logs n8n-init` ile görülür.
 
 > **Eski sürümden geçiyorsanız:** elle eklediğiniz iş akışları silinmez, yalnızca yayından kaldırılır; yenileri onların yerine
 > yayınlanır. n8n sürümü artık sabittir (`N8N_VERSION` ile değiştirilebilir) ve 5678 portu varsayılan olarak ağa kapalıdır.
