@@ -6,6 +6,9 @@ on:
     branches: ["bench/**"]
 permissions:
   contents: write
+concurrency:
+  group: evaluation-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   measure:
     strategy:
@@ -20,7 +23,9 @@ jobs:
       - name: Start Ollama and download both models
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
-          timeout 60 sh -c 'until ollama list; do sleep 1; done'
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 120 sh -c 'until ollama list > /dev/null 2>&1; do sleep 1; done'
           ollama pull gemma3:4b
           ollama pull qwen2.5:7b
           ollama --version
@@ -32,6 +37,7 @@ jobs:
           path: part-*.json
   collect:
     needs: measure
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
