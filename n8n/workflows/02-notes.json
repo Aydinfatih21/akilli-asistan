@@ -1,4 +1,5 @@
 {
+  "id": "asistan-02-notes",
   "name": "02-notes",
   "nodes": [
     {
@@ -14,7 +15,7 @@
         "width": 900,
         "height": 200
       },
-      "id": "12733b28-df88-4884-9410-5a4afcc4814f"
+      "id": "c66b3f59-4165-5b43-a402-03e7ee79c278"
     },
     {
       "name": "500 Sunucu hatası",
@@ -39,7 +40,7 @@
           }
         }
       },
-      "id": "995d62c8-62f9-4609-9d8e-61683dcbba6b"
+      "id": "099f1006-603d-5406-a071-8ee5cfbfe304"
     },
     {
       "name": "POST /notes/create",
@@ -49,14 +50,14 @@
         0,
         0
       ],
-      "webhookId": "6ea0245d-ea67-4333-9b5c-41b89c53155e",
+      "webhookId": "f69e811c-ee64-58ad-904d-baeefda69846",
       "parameters": {
         "httpMethod": "POST",
         "path": "notes/create",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "2c0e978b-d129-4c9b-a8eb-f3697b3a6c9b"
+      "id": "b28e0d6d-41ab-59fd-91cd-69d68943d6dd"
     },
     {
       "name": "Not ekle: token özeti",
@@ -70,7 +71,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /notes/create').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "eac94810-9b0f-4fd3-a8c0-0aeff9d868ae"
+      "id": "772b868b-adb0-5073-b737-4eef7af10349"
     },
     {
       "name": "Not ekle: oturum",
@@ -83,7 +84,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -97,7 +98,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "45b733ed-d7ce-45bf-988a-7d9ba885ff2f"
+      "id": "c239cca2-d21e-5b13-a38d-52316cb90e67"
     },
     {
       "name": "Not ekle: oturum geçerli mi?",
@@ -116,7 +117,7 @@
           },
           "conditions": [
             {
-              "id": "0b3e3bbe-98b9-4268-9389-8c48765ebbb0",
+              "id": "7e5a9d69-6626-5bd5-88cf-1e56dd7dafc1",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -130,7 +131,7 @@
         },
         "options": {}
       },
-      "id": "b2cc0974-5502-4603-bc5b-011ff66c0987"
+      "id": "8d9faf46-74fb-5c24-b77f-e115496318c0"
     },
     {
       "name": "Not ekle: 401",
@@ -155,7 +156,7 @@
           }
         }
       },
-      "id": "65ede7ca-065c-40bf-8a89-51308f0fee5e"
+      "id": "a262eb14-6eaa-5157-ad4a-7b5b3c971776"
     },
     {
       "name": "Not ekle: doğrula",
@@ -169,7 +170,7 @@
         "jsCode": "// Not ekleme isteğini doğrular ve not belgesini hazırlar.\nconst crypto = require('crypto');\nconst b = $('POST /notes/create').first().json.body || {};\nconst user_id = $('Not ekle: oturum').first().json.user_id;\nconst s = (v) => (v === null || v === undefined ? '' : String(v).trim());\nconst course_id = s(b.course_id);\nconst title = s(b.title).replace(/\\s+/g, ' ');\nconst content = s(b.content).replace(/\\r\\n/g, '\\n');\nconst source = s(b.source) || 'text';\nconst fail = (message) => [{ json: { valid: false, response: { ok: false, error: { code: 'VALIDATION_ERROR', message } } } }];\n\nif (!course_id) return fail('Ders seçilmelidir.');\nif (!title || title.length > 200) return fail('Not başlığı 1-200 karakter arasında olmalıdır.');\nif (content.length < 20 || content.length > 15000) return fail('Not metni 20-15000 karakter arasında olmalıdır.');\nif (!['text', 'txt', 'pdf'].includes(source)) return fail(\"Kaynak 'text', 'txt' veya 'pdf' olmalıdır.\");\n\nconst note = { id: crypto.randomUUID(), user_id, course_id, title, content, source, created_at: new Date().toISOString() };\nreturn [{ json: { valid: true, note, response: { ok: true, data: { note: { id: note.id, title, created_at: note.created_at } } } } }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "5d518fdd-23df-42dd-a092-dc2de8860d85"
+      "id": "479a2e66-2a59-5533-a4e2-32630248e16e"
     },
     {
       "name": "Not ekle: alanlar geçerli mi?",
@@ -188,7 +189,7 @@
           },
           "conditions": [
             {
-              "id": "6e3b5cb6-1991-4b77-9f3f-ec94c584bcab",
+              "id": "cb9c3c08-f68d-575d-87a8-0b4d77632f48",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -202,7 +203,7 @@
         },
         "options": {}
       },
-      "id": "e155c57c-d1ac-4030-bdab-6d6ce2684032"
+      "id": "89e281dc-2f55-5499-8f49-2ab97a9dff74"
     },
     {
       "name": "400 Geçersiz not",
@@ -227,7 +228,7 @@
           }
         }
       },
-      "id": "1ac919b5-da10-402f-bf66-dbf9482f01be"
+      "id": "1043ae06-8ca2-5bb6-8061-0604637f1f91"
     },
     {
       "name": "Not ekle: ders",
@@ -240,7 +241,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -255,7 +256,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "6b1c78d5-2572-41c4-a98b-c56e6ea00883"
+      "id": "d866b84f-af9b-5497-af95-c989d5d43903"
     },
     {
       "name": "Not ekle: ders var mı?",
@@ -274,7 +275,7 @@
           },
           "conditions": [
             {
-              "id": "d554e5c8-64ce-4b52-be3e-788eaf63267e",
+              "id": "00dc33f6-2be3-5523-86ec-5cd4925ecc53",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -288,7 +289,7 @@
         },
         "options": {}
       },
-      "id": "9a8bc51f-20a7-4d28-915d-7e07406252af"
+      "id": "01698486-257d-59b5-8a7b-3a9aaf7f147b"
     },
     {
       "name": "404 Ders yok",
@@ -313,7 +314,7 @@
           }
         }
       },
-      "id": "24ad5a18-69b8-4370-b201-05efee5d4104"
+      "id": "f889f7c9-ad56-505b-b8c1-9b137910b45e"
     },
     {
       "name": "Not ekle: belge",
@@ -326,7 +327,7 @@
       "parameters": {
         "jsCode": "// Eklenecek not belgesi (doğrulama düğümünden)\nreturn [{ json: $('Not ekle: doğrula').first().json.note }];\n"
       },
-      "id": "d4777fd2-e6a5-4cf6-ba8a-3ad29343ce07"
+      "id": "a8a6fe76-d46a-5ec6-b78b-77be135e6b02"
     },
     {
       "name": "Not ekle: kaydet",
@@ -339,7 +340,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -351,7 +352,7 @@
           "dateFields": "created_at"
         }
       },
-      "id": "66beeb2e-81d7-4d4b-816d-bbd1cfc927fd"
+      "id": "8b25ebbd-81ca-556e-ad1b-8c6e2043696d"
     },
     {
       "name": "201 Not eklendi",
@@ -376,7 +377,7 @@
           }
         }
       },
-      "id": "5a79ee56-8a00-47bd-b8b1-8e149b08bc96"
+      "id": "d6ba88a5-3f94-53d4-97c8-5941ac1984ba"
     },
     {
       "name": "POST /notes/list",
@@ -386,14 +387,14 @@
         0,
         480
       ],
-      "webhookId": "0c8aeee3-bb2f-49e7-9915-0302e6034307",
+      "webhookId": "6aeaedab-2b0c-5c69-8fff-66a2b8d760bc",
       "parameters": {
         "httpMethod": "POST",
         "path": "notes/list",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "adbbb9cd-54aa-4ff4-9be9-6546595c2783"
+      "id": "5e3839a9-8f43-51aa-8b31-807314040bbb"
     },
     {
       "name": "Notlar: token özeti",
@@ -407,7 +408,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /notes/list').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "db00bc62-552d-4cdc-9efd-7bebba9ed9c4"
+      "id": "9d56b175-cfe1-590f-89e0-6912fba665fd"
     },
     {
       "name": "Notlar: oturum",
@@ -420,7 +421,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -434,7 +435,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "e16c4fd0-00c6-4a7f-abab-6bfb1e41b1e3"
+      "id": "69c4191d-58ea-5830-ac71-6a7d3d1ba816"
     },
     {
       "name": "Notlar: oturum geçerli mi?",
@@ -453,7 +454,7 @@
           },
           "conditions": [
             {
-              "id": "90565f69-b287-445f-87c9-0b0cfa452f67",
+              "id": "8728af71-dcbf-531e-9371-3ea05df429f0",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -467,7 +468,7 @@
         },
         "options": {}
       },
-      "id": "bcf37fdc-57c3-4b7a-bbff-7d7fdf9ac7ad"
+      "id": "aa4c3526-3f60-50ea-a9f7-9c2ebb9ef1ba"
     },
     {
       "name": "Notlar: 401",
@@ -492,7 +493,7 @@
           }
         }
       },
-      "id": "9906d52a-2b70-4c20-b84c-98f493d1f6c9"
+      "id": "0acaabb3-c40f-549b-b7ff-049827c16332"
     },
     {
       "name": "Notlar: ders",
@@ -505,7 +506,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -520,7 +521,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "5bb8aa9b-f212-4231-b114-62d46d214229"
+      "id": "d898bb5a-db3e-5c61-89d6-1a931187d920"
     },
     {
       "name": "Notlar: ders var mı?",
@@ -539,7 +540,7 @@
           },
           "conditions": [
             {
-              "id": "5589d765-008a-4775-9626-aa9d85b8401e",
+              "id": "f746d9d6-0141-5c2a-9813-ea2746780d83",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -553,7 +554,7 @@
         },
         "options": {}
       },
-      "id": "d58a1d8e-b491-4370-a8c9-9e2b9e377688"
+      "id": "bb608ef0-294c-593e-999d-3823a2ba8f14"
     },
     {
       "name": "404 Notlar: ders yok",
@@ -578,7 +579,7 @@
           }
         }
       },
-      "id": "8009e46a-e601-4a8c-b79c-1511e03296a0"
+      "id": "f598d0a6-2f55-50e6-b626-d044f1cd1d2e"
     },
     {
       "name": "Notlar: notlar",
@@ -591,7 +592,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -607,7 +608,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "439b13d6-915e-4def-bda8-2daf97da4c8b"
+      "id": "3d4f2d3c-b2f4-53e1-8205-d77c62f081c2"
     },
     {
       "name": "Notlar: birleştir",
@@ -621,7 +622,7 @@
         "jsCode": "// Dersin notlarını önizleme ve özet durumu ile döndürür (en yeni önce).\nconst iso = (v) => (v ? new Date(v).toISOString() : null);\nconst notes = $input.all().map((i) => i.json).filter((d) => d && d.id)\n  .map((n) => ({\n    id: n.id,\n    title: n.title,\n    preview: String(n.content || '').replace(/\\s+/g, ' ').slice(0, 160),\n    has_summary: !!(n.summary && n.summary.short),\n    source: n.source || 'text',\n    created_at: iso(n.created_at),\n  }))\n  .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));\nreturn [{ json: { response: { ok: true, data: { notes } } } }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "21140ad2-cf6c-4eef-8954-9a9b88c50217"
+      "id": "f59eca3e-8aa1-5f70-bdb5-b7caf4fb855f"
     },
     {
       "name": "200 Not listesi",
@@ -646,7 +647,7 @@
           }
         }
       },
-      "id": "a9b3690b-d9c4-46f7-8e1e-694cdae3c62f"
+      "id": "5a4ce056-6440-5074-adf0-0ab3dd06c5ec"
     },
     {
       "name": "POST /notes/summarize",
@@ -656,14 +657,14 @@
         0,
         960
       ],
-      "webhookId": "dc2b9b7e-c431-4838-839a-7b8137d42d39",
+      "webhookId": "68d633b2-b79b-5da9-9916-ec0cd1344218",
       "parameters": {
         "httpMethod": "POST",
         "path": "notes/summarize",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "6fbd65b0-1d49-45e6-a056-90c3b5b3c71d"
+      "id": "66565567-f92c-5020-af60-f4ecca3b9400"
     },
     {
       "name": "Özet: token özeti",
@@ -677,7 +678,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /notes/summarize').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "bfa91fb3-6933-424c-95f0-2b0dede68a0b"
+      "id": "66c00d93-6361-5529-8244-16c3395abf17"
     },
     {
       "name": "Özet: oturum",
@@ -690,7 +691,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -704,7 +705,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "d80b06eb-cb9d-4e3e-97e2-2d2f4a041a65"
+      "id": "e43336d7-aecb-50ec-9e96-0e83e6db273d"
     },
     {
       "name": "Özet: oturum geçerli mi?",
@@ -723,7 +724,7 @@
           },
           "conditions": [
             {
-              "id": "2159924d-94a6-492b-91c9-ab2e2dab0dad",
+              "id": "8636ca6f-b144-57d9-920e-6b72f960e9b2",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -737,7 +738,7 @@
         },
         "options": {}
       },
-      "id": "975e6cf8-ffe3-40b2-9a66-23196f70fe22"
+      "id": "22b1a7b2-f224-5298-ac37-ff34e9b1f245"
     },
     {
       "name": "Özet: 401",
@@ -762,7 +763,7 @@
           }
         }
       },
-      "id": "f48a6d38-7438-46fc-a031-1f075ff6d729"
+      "id": "de044fdd-5ba6-5c77-81f4-714dd4f05ca8"
     },
     {
       "name": "Özet: istek",
@@ -775,7 +776,7 @@
       "parameters": {
         "jsCode": "// Özet isteğini okur.\nconst b = $('POST /notes/summarize').first().json.body || {};\nconst s = (v) => (v === null || v === undefined ? '' : String(v).trim());\nreturn [{\n  json: {\n    user_id: $('Özet: oturum').first().json.user_id,\n    note_id: s(b.note_id) || '-',\n    force: b.force === true || b.force === 'true',\n    model: s(b.model) || null,\n  },\n}];\n"
       },
-      "id": "282cf59e-444b-45a2-a5a8-d7912b60b07b"
+      "id": "e6dfdc3a-12bd-54e7-9fbc-a628ab489309"
     },
     {
       "name": "Özet: not",
@@ -788,7 +789,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -802,7 +803,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "a58ad804-cbe0-42b1-a6b8-5fc030c65dc4"
+      "id": "ddd2b230-d16c-5259-a2ce-d4d1d5e07595"
     },
     {
       "name": "Özet: not var mı?",
@@ -821,7 +822,7 @@
           },
           "conditions": [
             {
-              "id": "e42f7331-dda0-421a-9910-629166a1c47c",
+              "id": "627d8277-1454-55ba-a006-f63b087381c7",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -835,7 +836,7 @@
         },
         "options": {}
       },
-      "id": "08ef1beb-526d-4b90-a2a3-ded86b76adc7"
+      "id": "9be0364e-8f6c-5fcc-8e0d-b673f9c451bf"
     },
     {
       "name": "404 Not yok",
@@ -860,7 +861,7 @@
           }
         }
       },
-      "id": "7bd5cdd0-1808-4ef0-8502-f20741a94aa7"
+      "id": "04631eaa-7e51-5536-9389-ba2df95e3a45"
     },
     {
       "name": "Özet: kayıtlı özet kullanılsın mı?",
@@ -879,7 +880,7 @@
           },
           "conditions": [
             {
-              "id": "a74c8a47-4ca0-4de8-a75f-d0f0a3162163",
+              "id": "1cbefa26-f3f3-525a-a597-5c00b7b957d8",
               "leftValue": "={{ !$('Özet: istek').first().json.force && !!($json.summary && $json.summary.short) }}",
               "rightValue": "",
               "operator": {
@@ -893,7 +894,7 @@
         },
         "options": {}
       },
-      "id": "cd499c10-8fbb-4a74-b566-f94cd6ae6259"
+      "id": "15b8f418-d9c4-5051-a72a-3392d2b83ad2"
     },
     {
       "name": "200 Kayıtlı özet",
@@ -918,7 +919,7 @@
           }
         }
       },
-      "id": "1294e469-32c3-40e8-85f5-a9a651d8b2e0"
+      "id": "0267608a-298e-5f26-8a71-ad4eb7a60042"
     },
     {
       "name": "Özet: prompt hazırla",
@@ -931,7 +932,7 @@
       "parameters": {
         "jsCode": "// Özet için Ollama isteğini hazırlar. \"format\" ile JSON şeması zorlanır.\nconst n = $('Özet: not').first().json;\nconst r = $('Özet: istek').first().json;\nconst schema = {\n  type: 'object',\n  properties: {\n    short: { type: 'string' },\n    key_points: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 7 },\n    keywords: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 8 },\n    flashcards: {\n      type: 'array', minItems: 4, maxItems: 8,\n      items: {\n        type: 'object',\n        properties: { front: { type: 'string' }, back: { type: 'string' } },\n        required: ['front', 'back'],\n      },\n    },\n  },\n  required: ['short', 'key_points', 'keywords', 'flashcards'],\n};\nconst system = [\n  'Sen üniversite öğrencileri için ders notlarını özetleyen bir asistansın.',\n  'KURALLAR:',\n  '1. YALNIZCA Türkçe yaz. Çince, Japonca, Korece veya Kiril alfabesinden tek bir karakter bile kullanma.',\n  '2. Yalnızca nottaki bilgileri kullan; notta olmayan bilgi ekleme.',\n  '3. \"short\": notun 2-3 cümlelik özeti.',\n  '4. \"key_points\": notun en önemli 3-7 maddesi; her madde kısa tek bir cümle.',\n  '5. \"keywords\": notun 3-8 anahtar kavramı (tek kelime veya kısa ifade).',\n  '6. \"flashcards\": sınav öncesi hızlı tekrar için 4-8 hap bilgi kartı. \"front\" kısa bir kavram veya soru '\n    + '(en fazla 8 kelime), \"back\" ezberlenecek bilgi (tek cümle; formül varsa formülü yaz).',\n  '7. Yanıtın yalnızca istenen JSON nesnesi olsun.',\n].join('\\n');\nreturn [{\n  json: {\n    route: 'text',\n    body: {\n      model: r.model, // null ise .env içindeki LLM_MODEL\n      stream: false,\n      format: schema,\n      options: { temperature: 0.2, num_ctx: 8192 },\n      messages: [\n        { role: 'system', content: system },\n        { role: 'user', content: `Ders notu başlığı: ${n.title}\\n\\nDers notu:\\n${n.content}` },\n      ],\n    },\n  },\n}];\n"
       },
-      "id": "1a9089bc-cbee-4885-a5df-ffb5e4dedb69"
+      "id": "8c4f7bca-eb7f-569b-8a5d-5fedaa79a853"
     },
     {
       "name": "Özet: kayıt belgesi",
@@ -944,7 +945,7 @@
       "parameters": {
         "jsCode": "// Özeti nota kaydetmek için güncelleme belgesini ve istemci yanıtını hazırlar.\nconst n = $('Özet: not').first().json;\nconst v = $input.first().json;\nconst now = new Date().toISOString();\nreturn [{\n  json: {\n    id: n.id,\n    summary: v.summary,\n    summary_model: v.model,\n    summarized_at: now,\n    response: { ok: true, data: { note_id: n.id, summary: v.summary, model: v.model, cached: false } },\n  },\n}];\n"
       },
-      "id": "7b86a3ba-25ef-408e-b430-0730460d08bc"
+      "id": "52a7bc8f-c8f4-5129-b192-79165c4f080f"
     },
     {
       "name": "Özet: Ollama",
@@ -965,7 +966,7 @@
           "timeout": 120000
         }
       },
-      "id": "032d6816-e7b7-4742-a1f0-f98a06bd9bf2"
+      "id": "e04ab927-84b9-51ff-b80d-ad4893d1b8e9"
     },
     {
       "name": "Özet: yanıtı doğrula",
@@ -979,7 +980,7 @@
         "jsCode": "// Model özetini doğrular. Kurallardan biri bozulursa yeniden denenir ($runIndex: deneme sırası).\nconst r = $input.first().json;\nconst raw = (r.message && typeof r.message.content === 'string') ? r.message.content : '';\nconst FOREIGN = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;\nconst clean = (v) => String(v ?? '').trim();\nconst list = (a, max) => (Array.isArray(a) ? [...new Set(a.map(clean).filter(Boolean))].slice(0, max) : []);\n\nlet problem = null;\nlet summary = null;\ntry {\n  const j = JSON.parse(raw.trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, ''));\n  // Hap bilgi kartları: boş veya aşırı uzun kartlar atılır, en fazla 8 kart\n  const cards = Array.isArray(j.flashcards)\n    ? j.flashcards.map((c) => ({ front: clean(c && c.front), back: clean(c && c.back) }))\n        .filter((c) => c.front && c.back && c.front.length <= 120 && c.back.length <= 300).slice(0, 8)\n    : [];\n  summary = { short: clean(j.short), key_points: list(j.key_points, 7), keywords: list(j.keywords, 8), flashcards: cards };\n  if (!summary.short) problem = 'özet boş';\n  else if (summary.key_points.length < 3) problem = 'en az 3 ana madde gerekli';\n  else if (summary.keywords.length < 3) problem = 'en az 3 anahtar kavram gerekli';\n  else if (summary.flashcards.length < 4) problem = 'en az 4 hap bilgi kartı gerekli';\n  else if (FOREIGN.test(JSON.stringify(summary))) problem = 'Türkçe dışı karakter';\n} catch (e) {\n  problem = 'geçersiz JSON';\n}\nreturn [{ json: { valid: problem === null, problem, attempt: $runIndex + 1, summary, model: r.model || null } }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "cce5efb7-31a3-43da-8e65-e57f216853d6"
+      "id": "20fd6177-25af-50f9-9d4e-2e9bb83bb9f9"
     },
     {
       "name": "Özet: yanıt geçerli mi?",
@@ -998,7 +999,7 @@
           },
           "conditions": [
             {
-              "id": "4c21b0d2-316e-4837-8b26-15d48a99b040",
+              "id": "3784046f-30c8-5b9b-a6c8-be79e55ed78d",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -1012,7 +1013,7 @@
         },
         "options": {}
       },
-      "id": "cdb06833-ed0c-4802-b909-6e799184d619"
+      "id": "d3d38d76-dfc4-5d5e-9f09-52c70b1bb91a"
     },
     {
       "name": "Özet: tekrar denensin mi?",
@@ -1031,7 +1032,7 @@
           },
           "conditions": [
             {
-              "id": "8606f2c6-4b9d-4297-9e58-4061bbfa7e25",
+              "id": "a07e97c0-9ee9-5ce6-bbf7-ae09a1883d64",
               "leftValue": "={{ $json.attempt }}",
               "rightValue": 3,
               "operator": {
@@ -1044,7 +1045,7 @@
         },
         "options": {}
       },
-      "id": "a0b04c9c-83d2-48a7-bc26-0f6f848622b3"
+      "id": "a2b24225-4f07-5790-91b4-58ddf6f9d9ad"
     },
     {
       "name": "Özet: 503",
@@ -1069,7 +1070,7 @@
           }
         }
       },
-      "id": "05662e3f-3264-4c7e-a695-cf33345dcc22"
+      "id": "72b80b34-0ed0-5fdc-9e97-d3103cad5634"
     },
     {
       "name": "Özet: 502",
@@ -1094,7 +1095,7 @@
           }
         }
       },
-      "id": "7231a5e4-2c78-4bf7-83ab-93d987f6e9d1"
+      "id": "bea6bd1d-6f54-5981-8007-9a5c3e7fb556"
     },
     {
       "name": "Özet: nota kaydet",
@@ -1107,7 +1108,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1121,7 +1122,7 @@
         }
       },
       "executeOnce": true,
-      "id": "7737b2d5-234c-4db0-a1f0-70484b528543"
+      "id": "c3924cc1-6e90-574c-b3d8-5b7a3ada12c5"
     },
     {
       "name": "200 Özet",
@@ -1146,7 +1147,7 @@
           }
         }
       },
-      "id": "c2428d91-a0ef-4274-bb8b-9df12fce495e"
+      "id": "e6844842-4415-5914-8936-7c75f2b3c4d0"
     },
     {
       "name": "POST /notes/extract-pdf",
@@ -1156,14 +1157,14 @@
         0,
         1440
       ],
-      "webhookId": "45662ef5-41c6-4da6-8854-e23253b99873",
+      "webhookId": "a55d0d84-9053-591f-bcba-76cc8e8576bc",
       "parameters": {
         "httpMethod": "POST",
         "path": "notes/extract-pdf",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "cceea84e-a616-4137-b3e9-41621eeea7b5"
+      "id": "29f50b63-efeb-5158-a2d6-9a033d3e84db"
     },
     {
       "name": "PDF: token özeti",
@@ -1177,7 +1178,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /notes/extract-pdf').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "f8706c1d-53cb-4a31-8b5d-db7105a194a9"
+      "id": "2245e825-2783-5364-981d-f04c8b4a31f7"
     },
     {
       "name": "PDF: oturum",
@@ -1190,7 +1191,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1204,7 +1205,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "9cb196f5-0fea-4269-b71a-d56789bb9fd6"
+      "id": "dc855a8f-7d8e-5765-9b7e-3e98b3148d6b"
     },
     {
       "name": "PDF: oturum geçerli mi?",
@@ -1223,7 +1224,7 @@
           },
           "conditions": [
             {
-              "id": "ba517ab9-686c-456c-8468-b370abe91c40",
+              "id": "e7584a89-fc53-5372-ba1a-67d2c349f207",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -1237,7 +1238,7 @@
         },
         "options": {}
       },
-      "id": "c7d1b659-497b-47e5-a5e9-8fda8d453cf2"
+      "id": "06f69e09-918b-526b-91c7-db525c061517"
     },
     {
       "name": "PDF: 401",
@@ -1262,7 +1263,7 @@
           }
         }
       },
-      "id": "9e26454d-6c5c-42ab-aceb-d6ea17776d9a"
+      "id": "96ee775a-1ddb-5ed5-b9e4-57a42faa3c99"
     },
     {
       "name": "PDF: dosya",
@@ -1276,7 +1277,7 @@
         "jsCode": "// Yüklenen dosyayı bulur ve \"pdf\" adlı ikili alana taşır (n8n çok parçalı formda alan adını\n// sürüme göre farklı adlandırabildiği için ilk dosya alınır).\nconst req = $('POST /notes/extract-pdf').first();\nconst files = req.binary || {};\nconst key = Object.keys(files)[0];\nconst fail = (message) => [{ json: { valid: false, response: { ok: false, error: { code: 'VALIDATION_ERROR', message } } } }];\nif (!key) return fail('PDF dosyası gönderilmedi.');\nconst file = files[key];\nconst name = String(file.fileName || '');\nconst isPdf = /\\.pdf$/i.test(name) || String(file.mimeType || '').includes('pdf');\nif (!isPdf) return fail('Yalnızca PDF dosyası yüklenebilir.');\nreturn [{ json: { valid: true, file_name: name }, binary: { pdf: file } }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "4af252bb-2275-4b30-bf50-9501f3ccaa66"
+      "id": "53c3338d-4763-57b3-9245-63abf3973fab"
     },
     {
       "name": "PDF: dosya geçerli mi?",
@@ -1295,7 +1296,7 @@
           },
           "conditions": [
             {
-              "id": "fbe5b1f5-9e37-4228-9b50-116b3d3e81ae",
+              "id": "6d6ac965-7091-531a-9fbe-7182167a56bb",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -1309,7 +1310,7 @@
         },
         "options": {}
       },
-      "id": "0aa09af0-5221-45fc-a121-7309487985c1"
+      "id": "18c7c8fa-0262-50ff-bd2d-dc8765a89ccf"
     },
     {
       "name": "400 PDF: geçersiz dosya",
@@ -1334,7 +1335,7 @@
           }
         }
       },
-      "id": "03827163-dc6b-4937-b0bf-81dee4a1b2a0"
+      "id": "9fb78eef-6aae-5bec-a6d9-1869cb0066d9"
     },
     {
       "name": "PDF: metni çıkar",
@@ -1350,7 +1351,7 @@
         "binaryPropertyName": "pdf",
         "options": {}
       },
-      "id": "efa36376-2140-435d-bd11-494dd30c81fc"
+      "id": "72f9764a-b3ae-5fc2-bd91-3d60de09f858"
     },
     {
       "name": "422 PDF okunamadı",
@@ -1375,7 +1376,7 @@
           }
         }
       },
-      "id": "0c390ae3-f2bf-4451-8f29-cdec130ac6c4"
+      "id": "cd913320-0892-528b-acce-b0fa8e9123a8"
     },
     {
       "name": "PDF: metni temizle",
@@ -1389,7 +1390,7 @@
         "jsCode": "// PDF'ten çıkan metni temizler: satır sonu tireleri, fazla boşluk ve boş satırlar.\nconst r = $input.first().json;\nconst name = $('PDF: dosya').first().json.file_name;\nlet text = String(r.text || '')\n  .replace(/\\r\\n?/g, '\\n')\n  .replace(/(\\p{L})-\\n(\\p{L})/gu, '$1$2')   // satır sonunda bölünmüş kelimeler: \"geliş-\\ntirilen\"\n  .replace(/[ \\t]+/g, ' ')\n  .replace(/ *\\n */g, '\\n')\n  .replace(/\\n{3,}/g, '\\n\\n')\n  .replace(/([^.!?:;\\n])\\n(?!\\n)/g, '$1 ')  // paragraf içindeki satır kırılımları: PDF satırları birleşir\n  .trim();\nif (text.length < 20) {\n  return [{ json: { valid: false, response: { ok: false, error: { code: 'PDF_NO_TEXT',\n    message: 'PDF\\'te seçilebilir metin bulunamadı. Taranmış (resim) bir belge olabilir; metni elle yapıştırmayı deneyin.' } } } }];\n}\nreturn [{\n  json: {\n    valid: true,\n    response: {\n      ok: true,\n      data: {\n        text,\n        characters: text.length,\n        pages: Number(r.numpages || r.numPages || 0) || null,\n        file_name: name,\n        title: name.replace(/\\.pdf$/i, ''),\n      },\n    },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "9e993de9-d8ec-45b4-81ec-87f239fe4965"
+      "id": "cf247fbd-bbcd-513d-b94e-1230601d19ae"
     },
     {
       "name": "PDF: metin var mı?",
@@ -1408,7 +1409,7 @@
           },
           "conditions": [
             {
-              "id": "6519047f-26e0-455b-81d2-507531313db8",
+              "id": "c81be643-4643-5e6a-b611-8f38d3efe89f",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -1422,7 +1423,7 @@
         },
         "options": {}
       },
-      "id": "aa548fa9-adad-4012-b8b4-0dc4d0da85ce"
+      "id": "b726a668-a6ed-55dc-aac8-52088d3363f8"
     },
     {
       "name": "200 PDF metni",
@@ -1447,7 +1448,7 @@
           }
         }
       },
-      "id": "cfce4d39-c8d8-4a78-bccf-3f4e59ac5dd3"
+      "id": "22484a64-c6c4-5355-a833-b2240c36206a"
     },
     {
       "name": "422 PDF: metin yok",
@@ -1472,7 +1473,7 @@
           }
         }
       },
-      "id": "df6168b9-2164-4248-8296-9bc34405ff4c"
+      "id": "2950481c-1f56-51d6-8664-bb7109b995bc"
     },
     {
       "name": "POST /notes/delete",
@@ -1482,14 +1483,14 @@
         0,
         1840
       ],
-      "webhookId": "3000386b-007d-40e5-bb0a-f2e947ccaba6",
+      "webhookId": "99a14e14-530e-5b6d-a608-7075ad75d924",
       "parameters": {
         "httpMethod": "POST",
         "path": "notes/delete",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "1d2df4c7-7a04-4721-93b7-1dc719549931"
+      "id": "aebe8088-78f3-55a2-a662-25924f02e65b"
     },
     {
       "name": "Not sil: token özeti",
@@ -1503,7 +1504,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /notes/delete').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "677d7a2f-8a73-47ca-860e-4e1f756d02e8"
+      "id": "779f2d8b-0182-5ee2-a065-92796f908f6c"
     },
     {
       "name": "Not sil: oturum",
@@ -1516,7 +1517,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1530,7 +1531,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "672f6f3b-9c83-4d33-a435-d26729588dc2"
+      "id": "5c187c49-e8a0-5ce5-9fa0-0f6a88f8ea5c"
     },
     {
       "name": "Not sil: oturum geçerli mi?",
@@ -1549,7 +1550,7 @@
           },
           "conditions": [
             {
-              "id": "cf6b1f5b-794a-44b1-873c-2ce9da7d309d",
+              "id": "bad54249-e0a2-5181-a125-9eb39c90ef1d",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -1563,7 +1564,7 @@
         },
         "options": {}
       },
-      "id": "acb407b3-8d91-4295-91e9-281118583337"
+      "id": "5bd15724-e785-5fe6-803d-c709d1d7e857"
     },
     {
       "name": "Not sil: 401",
@@ -1588,7 +1589,7 @@
           }
         }
       },
-      "id": "bf20eaab-b8ed-4117-91b4-ce6de6cfe25b"
+      "id": "41f67a41-0b32-58b2-9f0c-0be971229780"
     },
     {
       "name": "Not sil: not",
@@ -1601,7 +1602,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1616,7 +1617,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "9c574469-4901-470a-b465-fe6c40bb45e1"
+      "id": "7550c16c-6166-5354-89df-cf6052c454d5"
     },
     {
       "name": "Not sil: not var mı?",
@@ -1635,7 +1636,7 @@
           },
           "conditions": [
             {
-              "id": "e717c729-1ea2-45a0-9e0a-62dadad3a942",
+              "id": "905c07ef-8b7d-54a4-89a4-055471f25d83",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -1649,7 +1650,7 @@
         },
         "options": {}
       },
-      "id": "70ac294f-e42c-4963-ac40-9d071f6ebd21"
+      "id": "931d9aa2-6d9b-52a8-9274-28fd871f9b6d"
     },
     {
       "name": "404 Not sil: not yok",
@@ -1674,7 +1675,7 @@
           }
         }
       },
-      "id": "c25c9dd0-46d8-4f1a-bc4a-6282e970a130"
+      "id": "ea12f75e-ee7d-5cf4-a3ed-39c09635d284"
     },
     {
       "name": "Not sil: testler",
@@ -1687,7 +1688,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1701,7 +1702,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "42870426-8175-4fdc-812a-7704d57132f0"
+      "id": "770fe604-99c2-5a3d-bdc5-756e2cf123d0"
     },
     {
       "name": "Not sil: plan",
@@ -1714,7 +1715,7 @@
       "parameters": {
         "jsCode": "// Silinecek notun testlerini toplar (test sonuçları test kimliği üzerinden silinir).\nconst note = $('Not sil: not').first().json;\nconst quiz_ids = $('Not sil: testler').all().map((i) => i.json.id).filter(Boolean);\nreturn [{ json: { note_id: note.id, user_id: note.user_id, title: note.title, quiz_ids } }];\n"
       },
-      "id": "6a4c935e-e7fb-4c87-a1f1-c2d49e935094"
+      "id": "89c0150e-69e4-543e-ae78-7dad48c5aceb"
     },
     {
       "name": "Not sil: quiz_attempts",
@@ -1727,7 +1728,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1738,7 +1739,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "04f35d09-5622-4f3f-bac6-09d03f35d5e2"
+      "id": "32d63037-8130-5071-b5b1-e2b9b1c2f82e"
     },
     {
       "name": "Not sil: quizzes",
@@ -1751,7 +1752,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1762,7 +1763,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "f2aff1c3-fb7b-4e9b-a3e8-44040ad6a380"
+      "id": "605a181e-8a5f-5bc0-bd48-079d68840998"
     },
     {
       "name": "Not sil: notes",
@@ -1775,7 +1776,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1786,7 +1787,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "0f9faaa5-ec73-42a8-af11-5120668b39a7"
+      "id": "9da1b324-5cbd-55ac-8088-1483b9b10eb8"
     },
     {
       "name": "200 Not silindi",
@@ -1811,7 +1812,7 @@
           }
         }
       },
-      "id": "44e4d564-a988-4e78-bafd-c242022cc028"
+      "id": "5b0db2f7-de81-5053-ae37-23f62755bf63"
     }
   ],
   "connections": {

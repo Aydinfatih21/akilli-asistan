@@ -1,0 +1,12 @@
+# GitHub'daki uçtan uca test: n8n ve MongoDB gerçek, yalnızca dil modeli sahtedir (hazır yanıtlar).
+services:
+  ollama:
+    image: node:22-alpine
+    deploy: !reset null
+    command: ["node", "/test/fake_ollama.mjs"]
+    volumes: !override
+      - ./tools/n8n-gen/test:/test:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:11434/api/tags"]
+  ollama-init:
+    profiles: ["kapali"]

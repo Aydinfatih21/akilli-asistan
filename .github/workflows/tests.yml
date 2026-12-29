@@ -1,0 +1,55 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  workflows:
+    name: n8n workflows in the simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/n8n-gen/test/run-all.mjs
+      - name: The committed workflows match their sources
+        run: |
+          python3 tools/n8n-gen/build.py
+          git diff --exit-code -- n8n/workflows
+
+  mobile:
+    name: Flutter app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  stack:
+    name: Real n8n and MongoDB, end to end
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_FILE: docker-compose.yml:.github/compose.fake-ollama.yml
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d
+      - name: Wait until the webhooks answer
+        run: |
+          for path in auth/login courses/list chat/history notes/list quizzes/generate quizzes/submit stats/overview; do
+            timeout 180 sh -c "until curl -s -o /dev/null -w '%{http_code}' -X POST localhost:5678/webhook/$path | grep -q 401; do sleep 2; done"
+          done
+      - run: pwsh scripts/test-auth.ps1
+      - run: pwsh scripts/test-chat.ps1
+      - run: pwsh scripts/test-notes-quiz.ps1
+      - run: pwsh scripts/test-pdf.ps1
+      - name: A second start changes nothing
+        run: docker compose up n8n-init --no-log-prefix | grep "güncel"
+      - if: always()
+        run: docker compose logs n8n-init n8n --tail 200

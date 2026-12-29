@@ -1,4 +1,5 @@
 {
+  "id": "asistan-04-quiz-evaluate",
   "name": "04-quiz-evaluate",
   "nodes": [
     {
@@ -14,7 +15,7 @@
         "width": 1000,
         "height": 200
       },
-      "id": "d4057337-fb98-4c4d-98a3-f918447074db"
+      "id": "8ffea111-d1eb-5f5c-8ed2-570d6db2e8c6"
     },
     {
       "name": "500 Sunucu hatası",
@@ -39,7 +40,7 @@
           }
         }
       },
-      "id": "bcbda8c9-f23e-4900-9610-2763ae404314"
+      "id": "11da68ad-8009-587a-8d84-a56befdba92f"
     },
     {
       "name": "POST /quizzes/submit",
@@ -49,14 +50,14 @@
         0,
         0
       ],
-      "webhookId": "b5fd5e93-ea3c-4a28-a9f6-ef9a0992e5bf",
+      "webhookId": "13f11dad-2b82-5ca0-ae5e-99d9a19e395c",
       "parameters": {
         "httpMethod": "POST",
         "path": "quizzes/submit",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "edb6beb6-a2bb-4faa-bc88-77f5ddf7e6d3"
+      "id": "8d459693-8f2e-597a-8928-00bc35b47dc0"
     },
     {
       "name": "Teslim: token özeti",
@@ -70,7 +71,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /quizzes/submit').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "ff2c8773-36f4-4280-b221-8d0319d6c65d"
+      "id": "b269697f-4c0f-5111-acc7-e35f9c72d4d9"
     },
     {
       "name": "Teslim: oturum",
@@ -83,7 +84,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -97,7 +98,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "245b3315-58e2-4f4a-85be-edc3929e34a3"
+      "id": "bffa39c9-761d-5e72-8549-6eecbc00c19c"
     },
     {
       "name": "Teslim: oturum geçerli mi?",
@@ -116,7 +117,7 @@
           },
           "conditions": [
             {
-              "id": "18bef6f6-d622-4212-bd48-ec32ba03f7c2",
+              "id": "bd9567a0-112a-503e-b9dd-e6159cc60c3d",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -130,7 +131,7 @@
         },
         "options": {}
       },
-      "id": "20626ff1-4ff3-4e37-8dbf-f2634cc92982"
+      "id": "56b579aa-bf6a-5dbf-aa51-a7d3f1b95a40"
     },
     {
       "name": "Teslim: 401",
@@ -155,7 +156,7 @@
           }
         }
       },
-      "id": "3ea2a5f5-d3e8-4c6a-8917-6417e724d8e0"
+      "id": "975f2485-98be-5cd0-847c-6943f9259c45"
     },
     {
       "name": "Teslim: istek",
@@ -169,7 +170,7 @@
         "jsCode": "// Test teslim isteğini doğrular.\nconst b = $('POST /quizzes/submit').first().json.body || {};\nconst s = (v) => (v === null || v === undefined ? '' : String(v).trim());\nif (!Array.isArray(b.answers)) {\n  return [{ json: { valid: false, response: { ok: false, error: { code: 'VALIDATION_ERROR', message: '\"answers\" bir dizi olmalıdır.' } } } }];\n}\nreturn [{\n  json: {\n    valid: true,\n    user_id: $('Teslim: oturum').first().json.user_id,\n    quiz_id: s(b.quiz_id) || '-',\n    answers: b.answers,\n    model: s(b.model) || null,\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "c31e8500-6b5c-42bb-8f50-0cea7680428b"
+      "id": "4c10d3d9-5029-55f2-9995-24c9aa6da96c"
     },
     {
       "name": "Teslim: istek geçerli mi?",
@@ -188,7 +189,7 @@
           },
           "conditions": [
             {
-              "id": "1d70982c-c205-4fbb-837f-0962107da0cb",
+              "id": "9a2d3d49-9a46-532d-a12b-1ea8d116d0cb",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -202,7 +203,7 @@
         },
         "options": {}
       },
-      "id": "594be9bb-b3e4-41dc-a90e-fc02a8790925"
+      "id": "a45281c8-d23c-5f70-a897-f48b3d2bd6f7"
     },
     {
       "name": "400 Geçersiz cevaplar",
@@ -227,7 +228,7 @@
           }
         }
       },
-      "id": "fee93949-9ad9-4530-a968-bb3576b18890"
+      "id": "aaf2d8fc-7e8e-5519-9883-2f05a041aa9f"
     },
     {
       "name": "Teslim: test",
@@ -240,7 +241,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -254,7 +255,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "26fe8a2a-06a6-4c6a-95b8-f52a4b2e143b"
+      "id": "6f6c787e-bccc-5326-abc1-306046aef941"
     },
     {
       "name": "Teslim: test var mı?",
@@ -273,7 +274,7 @@
           },
           "conditions": [
             {
-              "id": "f8a40f61-7a75-433d-a6b3-9b1bee7296e5",
+              "id": "744b383a-70f3-55b2-b92d-800717221635",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -287,7 +288,7 @@
         },
         "options": {}
       },
-      "id": "f00ce2b2-2d8f-412a-995a-ab91d3676df7"
+      "id": "413c558b-4c32-502a-bc59-0cc492ea70a5"
     },
     {
       "name": "404 Test yok",
@@ -312,7 +313,7 @@
           }
         }
       },
-      "id": "2215fcf0-31c6-4313-8802-d95797816fd6"
+      "id": "d449ef31-aaaa-5b22-a820-b39a4afb0671"
     },
     {
       "name": "Teslim: önceki teslim",
@@ -325,7 +326,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -340,7 +341,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "55ba03b5-7f3c-466f-98c6-e2a9bb9c0589"
+      "id": "7886616e-ab94-59d5-bef1-b02d191cd6c6"
     },
     {
       "name": "Teslim: daha önce teslim edildi mi?",
@@ -359,7 +360,7 @@
           },
           "conditions": [
             {
-              "id": "a1395994-9335-4800-9a11-bbf2c8016e09",
+              "id": "a9865c52-f9e7-59c3-9417-15af89ddacd9",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -373,7 +374,7 @@
         },
         "options": {}
       },
-      "id": "a9ab256b-aa68-43fe-a009-bd3dd9c4398d"
+      "id": "65ec9fe0-0162-5ce1-839e-c52a4f6f645f"
     },
     {
       "name": "409 Zaten teslim edildi",
@@ -398,7 +399,7 @@
           }
         }
       },
-      "id": "f36af532-062c-43ec-bfa9-69f12351e3c3"
+      "id": "b100e41a-fb06-55dd-afe4-246652149abf"
     },
     {
       "name": "Teslim: puanla",
@@ -412,7 +413,7 @@
         "jsCode": "// Puanlama KODLA yapılır (model değil). Sonra öneri için Ollama isteği hazırlanır.\nconst crypto = require('crypto');\nconst quiz = $('Teslim: test').first().json;\nconst req = $('Teslim: istek').first().json;\n\nconst given = new Map();\nfor (const a of req.answers) {\n  if (a && a.question_id !== null && a.question_id !== undefined) given.set(String(a.question_id), a.selected_index);\n}\nconst questions = [...quiz.questions].sort((a, b) => (a.position || 0) - (b.position || 0));\nconst graded = questions.map((q) => {\n  let sel = given.get(q.id);\n  sel = sel === null || sel === undefined || sel === '' ? null : Number(sel);\n  if (!(Number.isInteger(sel) && sel >= 0 && sel <= 3)) sel = null; // boş / geçersiz → yanlış\n  return { q, sel, ok: sel === q.correct_index };\n});\nconst score = graded.filter((g) => g.ok).length;\nconst total = graded.length;\nconst percent = Math.round((100 * score) / total);\n\n// Zayıf konular: yanlış sayısına göre sıralı\nconst counts = {};\nfor (const g of graded) if (!g.ok) counts[g.q.topic] = (counts[g.q.topic] || 0) + 1;\nconst weak_topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([t]) => t);\n\n// ---- Geçmişe dönük analiz: aynı dersin önceki testlerinde bu konularda hata yapıldı mı?\n// Model konu adlarını her testte biraz farklı yazabilir (\"Zincir kuralı\" / \"Zincir Kuralı uygulaması\");\n// bu yüzden küçük harfe çevrilip noktalama atılarak karşılaştırılır ve biri diğerini içeriyorsa aynı sayılır.\nconst norm = (t) => String(t || '').toLocaleLowerCase('tr').replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();\nconst sameTopic = (a, b) => { const x = norm(a); const y = norm(b); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };\nconst pastQuizzes = new Map($('Teslim: geçmiş testler').all().map((i) => i.json).filter((d) => d && d.id).map((q) => [q.id, q]));\nconst pastWrongTopics = $('Teslim: geçmiş denemeler').all().map((i) => i.json).filter((d) => d && d.quiz_id)\n  .map((a) => {\n    const q = pastQuizzes.get(a.quiz_id);\n    if (!q || !Array.isArray(q.questions)) return [];\n    const topicOf = new Map(q.questions.map((x) => [x.id, x.topic]));\n    return [...new Set((a.answers || []).filter((x) => !x.is_correct).map((x) => topicOf.get(x.question_id)).filter(Boolean))];\n  });\nconst recurring_topics = weak_topics\n  .map((t) => ({ topic: t, previous: pastWrongTopics.filter((list) => list.some((p) => sameTopic(p, t))).length }))\n  .filter((x) => x.previous > 0)\n  .sort((a, b) => b.previous - a.previous);\n\nconst wrong = graded.filter((g) => !g.ok);\nconst detail = wrong.length\n  ? wrong.map((g, i) => [\n      `${i + 1}. [${g.q.topic}] ${g.q.question}`,\n      `   Öğrencinin cevabı: ${g.sel === null ? '(boş bırakıldı)' : g.q.options[g.sel]}`,\n      `   Doğru cevap: ${g.q.options[g.q.correct_index]}`,\n      `   Açıklama: ${g.q.explanation}`,\n    ].join('\\n')).join('\\n')\n  : 'Öğrenci tüm soruları doğru yanıtladı.';\n\nconst topicList = weak_topics.join(', ');\nconst system = [\n  'Sen öğrencilere test sonuçlarına göre kişisel çalışma önerisi veren bir öğretim asistanısın.',\n  'KURALLAR:',\n  '1. YALNIZCA Türkçe yaz. Çince, Japonca, Korece veya Kiril alfabesinden tek bir karakter bile kullanma.',\n  '2. Selamlama (\"Merhaba\" vb.) ve kapanış cümlesi yazma; doğrudan öneriyle başla.',\n  '3. Öğrenciye \"sen\" diye hitap et; destekleyici ama net ol.',\n  weak_topics.length\n    ? `4. Yanlış yapılan HER konuyu adıyla an (${topicList}) ve her biri için tek bir somut çalışma adımı öner.`\n    : '4. Tüm sorular doğru: kısaca takdir et ve bir sonraki adım için tek bir öneri ver.',\n  '5. Tek paragraf yaz, en fazla 5 cümle; başlık veya madde işareti kullanma.',\n  ...(recurring_topics.length\n    ? ['7. Öğrenci bazı konularda önceki testlerde de hata yapmış: bunu açıkça belirt ve bu konular için farklı bir çalışma yöntemi öner (ör. konu özetini kendi cümlelerinle yazmak, örnek çözmek).']\n    : []),\n  percent >= 80\n    ? '6. Başarı yüksek; kısa bir takdirle başlayabilirsin.'\n    : '6. Puan düşük: \"Tebrikler\" gibi kutlama ifadeleri KULLANMA.',\n].join('\\n');\n\nreturn [{\n  json: {\n    attempt: {\n      id: crypto.randomUUID(), quiz_id: quiz.id, user_id: req.user_id, course_id: quiz.course_id,\n      score, total, percent,\n      answers: graded.map((g) => ({ question_id: g.q.id, selected_index: g.sel, is_correct: g.ok })),\n      created_at: new Date().toISOString(),\n    },\n    results: graded.map((g) => ({\n      question_id: g.q.id, selected_index: g.sel, correct_index: g.q.correct_index,\n      is_correct: g.ok, explanation: g.q.explanation,\n    })),\n    weak_topics,\n    recurring_topics,\n    route: 'text',\n    body: {\n      model: req.model,\n      stream: false,\n      options: { temperature: 0.4, num_ctx: 4096 },\n      messages: [\n        { role: 'system', content: system },\n        { role: 'user', content: `Test: ${quiz.title}\\nPuan: ${score}/${total} (%${percent})\\n\\nYanlış yanıtlanan sorular:\\n${detail}` +\n          (recurring_topics.length\n            ? `\\n\\nGeçmiş: Öğrenci şu konularda önceki testlerde de hata yapmıştı: ${recurring_topics.map((r) => `${r.topic} (önceki ${r.previous} testte)`).join(', ')}.`\n            : '') },\n      ],\n    },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "e4ac4049-d852-496e-a242-45576edf985d"
+      "id": "a9c37d53-c299-5cda-af8d-186562779a62"
     },
     {
       "name": "Teslim: geçmiş denemeler",
@@ -425,7 +426,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -441,7 +442,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "5cc37df0-a858-4bcd-a7e3-dd4e98472eb8"
+      "id": "54aa0b70-d94d-59b4-bb36-17df860bcd5d"
     },
     {
       "name": "Teslim: geçmiş testler",
@@ -454,7 +455,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -469,7 +470,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "3b0c4a36-a280-4158-9971-24fe1bfe54ba"
+      "id": "7b8a6c0a-6fa9-5a17-86ce-9b51d7080666"
     },
     {
       "name": "Teslim: sonuç",
@@ -483,7 +484,7 @@
         "jsCode": "// Sonucu birleştirir. Model geçerli öneri üretemediyse (ya da Ollama kapalıysa)\n// yanlış konulardan kural tabanlı yedek öneri yazılır; puan her durumda döner.\nconst s = $('Teslim: puanla').first().json;\nconst r = $input.first().json || {};\nconst useAi = r.valid === true && !!r.content;\n\nlet text;\nif (useAi) {\n  text = r.content;\n} else if (s.weak_topics.length) {\n  const rec = (s.recurring_topics || []).map((r) => r.topic);\n  text = `Şu konularda eksiğin görünüyor: ${s.weak_topics.join(', ')}. ` +\n    (rec.length ? `Özellikle ${rec.join(', ')} konusunda önceki testlerde de hata yaptın; bu konuya ekstra zaman ayır ve birkaç örneği kendin çöz. ` : '') +\n    'Bu konulara ait ders notlarını yeniden oku ve yanlış yaptığın soruların açıklamalarını dikkatle incele. ' +\n    'Ardından aynı nottan yeni bir test oluşturarak kendini tekrar dene.';\n} else {\n  text = 'Tebrikler, tüm soruları doğru yanıtladın! Bilgini pekiştirmek için daha zor seviyede yeni bir test ' +\n    'oluşturabilir ya da bir sonraki konuya geçebilirsin.';\n}\n// Yedek öneri neden kullanıldı? (teşhis için yanıtta döner)\nconst issue = useAi ? null : (r.problem || (r.error ? 'yapay zekâya ulaşılamadı' : 'bilinmiyor'));\nconst attempt = { ...s.attempt, recommendation: text, recommendation_source: useAi ? 'ai' : 'fallback' };\nreturn [{\n  json: {\n    ...attempt,\n    response: {\n      ok: true,\n      data: {\n        attempt_id: attempt.id, score: attempt.score, total: attempt.total, percent: attempt.percent,\n        results: s.results, weak_topics: s.weak_topics, recurring_topics: s.recurring_topics || [],\n        recommendation: text, recommendation_source: attempt.recommendation_source,\n        recommendation_issue: issue,\n      },\n    },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "c9bc13d5-dc56-48ed-8361-5ad62cc9714c"
+      "id": "ab442c1a-4cf6-5afb-8c6a-459056e211da"
     },
     {
       "name": "Öneri: Ollama",
@@ -504,7 +505,7 @@
           "timeout": 120000
         }
       },
-      "id": "a7761432-af13-4f33-8515-70a473f4cd88"
+      "id": "bd00385f-d6cf-5dde-82ae-fc822909ab7d"
     },
     {
       "name": "Öneri: yanıtı doğrula",
@@ -518,7 +519,7 @@
         "jsCode": "// Öneri metnini doğrular ($runIndex: deneme sırası). 3 denemede geçemezse yedek öneri kullanılır.\nconst r = $input.first().json;\nconst s = $('Teslim: puanla').first().json;\nconst content = (r.message && typeof r.message.content === 'string') ? r.message.content.trim() : '';\nconst FOREIGN = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;\nconst tr = (v) => String(v).toLocaleLowerCase('tr');\nconst text = tr(content);\nconst sentences = content.split(/(?<=[.!?])\\s+/).filter((x) => x.trim()).length;\n\n// Konu anıldı mı? Model ekleri değiştirebilir (\"widget'ların\"), bu yüzden kelime köklerine bakılır.\nconst mentioned = (topic) => {\n  const words = tr(topic).replace(/['’]\\S*/g, '').split(/\\s+/).filter((w) => w.length >= 4);\n  return !words.length || words.some((w) => text.includes(w.slice(0, Math.max(4, w.length - 2))));\n};\n// En az 2 zayıf konu (azsa hepsi) adıyla anılmalı\nconst topics = s.weak_topics.slice(0, 3);\nconst missing = topics.filter((t) => !mentioned(t));\nconst needed = Math.min(2, topics.length);\n\nlet problem = null;\nif (content.length < 40) problem = 'öneri çok kısa';\nelse if (FOREIGN.test(content)) problem = 'Türkçe dışı karakter';\nelse if (/^(merhaba|selam|sevgili)/i.test(content)) problem = 'selamlamayla başlıyor';\nelse if (s.attempt.percent < 80 && /tebrik/i.test(content)) problem = 'düşük puanda tebrik';\nelse if (content.length > 1200 || sentences > 8) problem = `öneri çok uzun (${sentences} cümle, ${content.length} karakter)`;\nelse if (topics.length - missing.length < needed) problem = `zayıf konular anılmadı: ${missing.join(', ')}`;\n\nreturn [{ json: { valid: problem === null, problem, attempt: $runIndex + 1, content, model: r.model || null } }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "a3c7829e-d01e-4aa3-96e5-4cdbb2a8e8dd"
+      "id": "625c8ede-b5f0-5900-bcac-6d21de6b1283"
     },
     {
       "name": "Öneri: yanıt geçerli mi?",
@@ -537,7 +538,7 @@
           },
           "conditions": [
             {
-              "id": "39a84d9b-2fe3-4ab0-8473-641051aba104",
+              "id": "fcd030b1-f845-5dff-b13a-40fe40acd306",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -551,7 +552,7 @@
         },
         "options": {}
       },
-      "id": "99b662a1-b217-490f-8ee8-ccdcf398cec0"
+      "id": "551e4aa3-6da1-54cc-8744-3f54c65a7d23"
     },
     {
       "name": "Öneri: tekrar denensin mi?",
@@ -570,7 +571,7 @@
           },
           "conditions": [
             {
-              "id": "e3f70c84-2c5b-42f0-91a2-b769cc8a2c24",
+              "id": "a112e827-e601-5ded-b52c-830ff1b12c88",
               "leftValue": "={{ $json.attempt }}",
               "rightValue": 3,
               "operator": {
@@ -583,7 +584,7 @@
         },
         "options": {}
       },
-      "id": "82f47f61-b8b0-461b-bad8-a18edc942a96"
+      "id": "5109cdf3-8a2d-59b5-9f70-35451d535b5f"
     },
     {
       "name": "Teslim: kaydet",
@@ -596,7 +597,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -608,7 +609,7 @@
           "dateFields": "created_at"
         }
       },
-      "id": "941a53b0-2070-4617-a962-6c09fbd67335"
+      "id": "d6c71ede-a9ba-5a26-8e54-545b71b78391"
     },
     {
       "name": "409 Eşzamanlı teslim",
@@ -633,7 +634,7 @@
           }
         }
       },
-      "id": "0ccf7b37-cf6c-4673-86cd-e6a257be2166"
+      "id": "d1938b2c-5b5c-5e04-857e-33b125ae3b80"
     },
     {
       "name": "200 Sonuç",
@@ -658,7 +659,7 @@
           }
         }
       },
-      "id": "e5f796e6-9aff-425b-9be3-37c10828fd94"
+      "id": "10e32245-affb-5265-80db-6bd2ab69e80c"
     }
   ],
   "connections": {

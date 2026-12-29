@@ -6,6 +6,9 @@ const foreign = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;
 const foreignAll = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/g;
 // Uzun bir yanıtta yalnızca birkaç yabancı karakter kaçmışsa (ör. tek bir Çince kelime) yanıt
 // çöpe atılmaz; o karakterler silinir. Yoğunsa yanıt reddedilir ve yeniden üretilir.
+// Kod bloklarına ve `satır içi koda` dokunulmaz: girinti ve "\n" gibi kaçışlar kodun parçasıdır.
+const outsideCode = (t, fn) => t.split(/(```[\s\S]*?(?:```|$)|`[^`\n]+`)/g)
+  .map((part, i) => (i % 2 ? part : fn(part))).join('');
 // Modeller bazen LaTeX yazar; uygulama LaTeX göstermediği için düz metne çevrilir.
 const unlatex = (t) => {
   let s = t.replace(/\\\[|\\\]|\\\(|\\\)/g, '');
@@ -22,11 +25,11 @@ const unlatex = (t) => {
     .replace(/\\(sin|cos|tan|ln|log)\b/g, '$1')
     .replace(/[ \t]{2,}/g, ' ');
 };
-if (/\\[a-zA-Z\[\(]/.test(content)) content = unlatex(content);
+content = outsideCode(content, (t) => (/\\[a-zA-Z\[\(]/.test(t) ? unlatex(t) : t));
 let cleaned = 0;
 const n = (content.match(foreignAll) || []).length;
 if (n > 0 && n <= 6 && content.length >= 80) {
-  content = content.replace(foreignAll, '').replace(/[ \t]{2,}/g, ' ').trim();
+  content = outsideCode(content.replace(foreignAll, ''), (t) => t.replace(/[ \t]{2,}/g, ' ')).trim();
   cleaned = n;
 }
 

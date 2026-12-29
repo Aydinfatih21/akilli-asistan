@@ -1,0 +1,5 @@
+# NVIDIA ekran kartı olmayan bilgisayarlar için (modeller işlemcide çalışır, yanıtlar yavaş gelir):
+#   docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d
+services:
+  ollama:
+    deploy: !reset null

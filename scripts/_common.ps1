@@ -66,7 +66,8 @@ function Show-Summary([string]$What) {
     if ($script:kalan -eq 0) {
         Write-Host "SONUÇ: $script:gecen / $($script:gecen + $script:kalan) test geçti. $What hazır." -ForegroundColor Green
     } else {
-        Write-Host "SONUÇ: $script:kalan test kaldı. Bu ekranın görüntüsünü gönder." -ForegroundColor Red
+        Write-Host "SONUÇ: $script:kalan test kaldı." -ForegroundColor Red
+        exit 1
     }
 }
 

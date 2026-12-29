@@ -1,0 +1,3 @@
+# Kapsayıcı içinde çalışan betik Windows'ta da LF ile alınmalı
+*.sh text eol=lf
+n8n/workflows/*.json text eol=lf

@@ -1,17 +1,19 @@
-# akilli_asistan
+# Mobil uygulama
 
-A new Flutter project.
+Akıllı Ders ve Soru Asistanı'nın Flutter arayüzü. Yalnızca n8n webhook'larıyla konuşur; uç noktalar
+[docs/API.md](../docs/API.md) dosyasındadır.
 
-## Getting Started
+```bash
+flutter pub get
+flutter run                 # Android emülatörü (10.0.2.2:5678) ya da -d chrome (localhost:5678)
+flutter run --dart-define=API_BASE=http://<bilgisayarın-IP>:5678/webhook   # gerçek telefon
+flutter analyze && flutter test
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Klasör | İçerik |
+|---|---|
+| `lib/api` | HTTP istemcisi (yanıt zarfı, zaman aşımı, oturum kapanması), uç noktalar, veri modelleri |
+| `lib/state` | Oturum ve ayarlar (`provider`) |
+| `lib/screens` | 11 ekran |
+| `lib/widgets` | Paketsiz Markdown görüntüleyici, yükleniyor / hata / boş durumları, onaylı silme |
+| `test` | İstemci (sahte sunucuyla), Markdown ve model testleri |

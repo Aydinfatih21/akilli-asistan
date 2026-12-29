@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { fakeReply } from './fake_ollama.mjs';
 const require = createRequire(import.meta.url);
 const dir = process.env.WF_DIR || process.argv[2] || fileURLToPath(new URL('../../../n8n/workflows', import.meta.url));
 
@@ -114,26 +115,7 @@ function run(wf, webhookItem, webhookName) {
         if (ollama.down) throw new Error('connect ECONNREFUSED ollama:11434');
         const url = evalExpr(p.url, j); const body = JSON.parse(evalExpr(p.jsonBody, j));
         ollama.requests.push({ url, body });
-        let content;
-        if (ollama.replies.length) content = ollama.replies.shift();
-        else if (body.format?.properties?.questions) {
-          const n = body.format.properties.questions.minItems;
-          content = JSON.stringify({ questions: Array.from({ length: n }, (_, i) => ({
-            question: `Soru ${i + 1}: Flutter uygulamaları hangi dille yazılır? (${i + 1})`,
-            options: ['Java', 'Dart', 'Python', 'C#'], correct_answer: 'Dart',
-            explanation: 'Flutter, Dart dilini kullanır.', topic: i % 2 ? 'Dart dili' : 'Widget türleri' })) });
-        } else if (body.format?.properties?.short) {
-          content = JSON.stringify({ short: 'Flutter, Google tarafından geliştirilen bir arayüz aracıdır.',
-            key_points: ['Dart dilini kullanır.', 'Çok platformludur.', 'Arayüz widgetlardan oluşur.'],
-            keywords: ['Flutter', 'Dart', 'Widget'],
-            flashcards: [{ front: 'Flutter dili', back: 'Dart' }, { front: 'Durumsuz widget', back: 'StatelessWidget' },
-              { front: 'Durumlu widget', back: 'StatefulWidget' }, { front: 'Arayüzü yenileme', back: 'setState çağrılır.' }] });
-        } else if (body.messages[0].content.includes('kişisel çalışma önerisi')) {
-          const topics = [...new Set([...body.messages[1].content.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]))];
-          content = topics.length
-            ? `${topics.join(' ve ')} konularını yeniden çalışmalısın. Notlarını tekrar oku ve yanlış soruların açıklamalarını incele.`
-            : 'Tüm soruları doğru yanıtladın, harika iş çıkardın. Bir sonraki adımda zor seviyede yeni bir test dene.';
-        } else content = 'Bu, Türkçe bir örnek yanıttır ve öneri olarak da yeterince uzundur.';
+        const content = ollama.replies.length ? ollama.replies.shift() : fakeReply(body);
         return [[{ json: { model: body.model, message: { role: 'assistant', content }, done: true } }]];
       }
       case 'extractFromFile': {

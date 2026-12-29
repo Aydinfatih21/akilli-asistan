@@ -1,6 +1,5 @@
 ﻿# Canlı demo senaryosunu uçtan uca test eder:
 #   ders notu gönder → özet al → aynı nottan test oluştur → testi çöz (en az bir yanlış) → kişisel öneri
-# 00-auth, 10-courses, 02-notes, 03-quiz-generate, 04-quiz-evaluate yayınlanmış olmalıdır.
 # Çalıştırma (proje klasöründe):
 #   powershell -ExecutionPolicy Bypass -File scripts\test-notes-quiz.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\test-notes-quiz.ps1 -Model gemma3:4b

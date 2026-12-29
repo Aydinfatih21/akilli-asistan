@@ -11,17 +11,18 @@
 | `gen_mongo2.py` | `02-notes`, `03-quiz-generate`, `04-quiz-evaluate`, `05-stats`; Ollama çağrısı + doğrulama + 3 deneme döngüsü |
 | `js/*.js` | Code düğümlerinin JavaScript'i (doğrulama, prompt, puanlama, öneri, istatistik) |
 | `test/sim.mjs` | Mini n8n simülatörü: workflow JSON'larını gerçek Code düğümü kodu ve ifadelerle, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırır |
-| `test/sim_test*.mjs` | 150 senaryo |
+| `test/fake_ollama.mjs` | Sahte model yanıtları; simülatör ve GitHub'daki uçtan uca test kullanır |
+| `test/sim_test*.mjs` | 173 senaryo |
 
 ```bash
 python tools/n8n-gen/build.py          # n8n/workflows/*.json dosyalarını üretir
-node tools/n8n-gen/test/run-all.mjs    # 150 senaryoyu çalıştırır
+node tools/n8n-gen/test/run-all.mjs    # 173 senaryoyu çalıştırır
 ```
 
 Gereksinimler: Python 3.10+, Node.js 18+ (ek paket gerekmez).
 
-Üretilen dosyalarda MongoDB credential kimliği yer tutucudur. n8n'e içe aktarmadan önce:
-`powershell -ExecutionPolicy Bypass -File scripts\set-credential-id.ps1 -Id <KIMLIK>`
+Düğüm ve iş akışı kimlikleri addan türetilir: kaynak değişmediyse üretilen dosya da değişmez. `n8n/init.sh`
+dosyaları n8n'e yükler ve yayınlar; değişiklikten sonra `docker compose up -d` yeterlidir.
 
 ### Gerçek n8n'de öğrenilen kurallar
 

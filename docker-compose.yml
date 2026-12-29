@@ -87,15 +87,34 @@ services:
         echo "Model kurulumu tamamlandı."
 
   # ---------------------------------------------------------------
+  # MongoDB bağlantısını ve 7 iş akışını n8n'e yükler, yayınlar, kapanır.
+  # Dosyalar değişmediyse sonraki açılışlarda bir şey yapmaz (n8n/init.sh)
+  # ---------------------------------------------------------------
+  n8n-init:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-2.49.9}
+    restart: "no"
+    entrypoint: ["/bin/sh", "/asistan/init.sh"]
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?.env dosyasında N8N_ENCRYPTION_KEY tanımlı değil}
+      MONGO_USER: ${MONGO_USER}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/asistan:ro
+
+  # ---------------------------------------------------------------
   # n8n (iş akışları / webhook'lar)
   # Arayüz: http://localhost:5678
   # n8n kendi iç kayıtlarını (workflow, credential) volume içindeki
   # SQLite dosyasında tutar; uygulama verileri MongoDB'dedir.
   # ---------------------------------------------------------------
   n8n:
-    image: docker.n8n.io/n8nio/n8n:latest
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-2.49.9}
     restart: unless-stopped
     depends_on:
+      n8n-init:
+        condition: service_completed_successfully
       mongo:
         condition: service_healthy
       ollama:

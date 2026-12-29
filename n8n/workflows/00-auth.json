@@ -1,4 +1,5 @@
 {
+  "id": "asistan-00-auth",
   "name": "00-auth",
   "nodes": [
     {
@@ -14,7 +15,7 @@
         "width": 900,
         "height": 180
       },
-      "id": "2722148d-6735-4971-af14-78ab33ae32aa"
+      "id": "a71bcbf9-4422-5670-b70a-201833ebc6fd"
     },
     {
       "name": "500 Sunucu hatası",
@@ -39,7 +40,7 @@
           }
         }
       },
-      "id": "64c72bfc-c2fb-409f-884c-6ddeb822611d"
+      "id": "e2ba63ec-7b79-53c8-86d7-3ab0a431ca83"
     },
     {
       "name": "POST /auth/register",
@@ -49,14 +50,14 @@
         0,
         0
       ],
-      "webhookId": "35892a22-f3d7-4b28-a236-fac37d2e7885",
+      "webhookId": "45f7ce73-89de-5f26-a12c-ee57ad72fa04",
       "parameters": {
         "httpMethod": "POST",
         "path": "auth/register",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "419786b1-68cb-4435-8a99-ac995c5fe481"
+      "id": "2bb9e65f-900d-5457-8544-86ad48f13f2f"
     },
     {
       "name": "Kayıt: doğrula",
@@ -70,7 +71,7 @@
         "jsCode": "// Kayıt isteğini doğrular ve kullanıcı belgesini hazırlar (şifre scrypt ile özetlenir).\nconst crypto = require('crypto');\nconst b = $('POST /auth/register').first().json.body || {};\nconst name = String(b.name ?? '').trim().replace(/\\s+/g, ' ');\nconst email = String(b.email ?? '').trim().toLowerCase();\nconst password = String(b.password ?? '');\nconst fail = (message) => [{ json: { valid: false, response: { ok: false, error: { code: 'VALIDATION_ERROR', message } } } }];\n\nif (!name || name.length > 100) return fail('Ad 1-100 karakter arasında olmalıdır.');\nif (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) return fail('Geçerli bir e-posta adresi girin.');\nif (password.length < 6 || password.length > 72) return fail('Şifre en az 6, en fazla 72 karakter olmalıdır.');\n\nconst salt = crypto.randomBytes(16).toString('hex');\nconst hash = crypto.scryptSync(password, salt, 64).toString('hex');\nreturn [{\n  json: {\n    valid: true,\n    user: {\n      id: crypto.randomUUID(),\n      name,\n      email,\n      password_hash: `scrypt$${salt}$${hash}`,\n      created_at: new Date().toISOString(),\n    },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "7699894f-0f5b-4b25-a285-d4c95523508a"
+      "id": "c27ae696-3632-5a52-a946-a4f619dacd57"
     },
     {
       "name": "Kayıt: alanlar geçerli mi?",
@@ -89,7 +90,7 @@
           },
           "conditions": [
             {
-              "id": "f761541e-71e5-484d-9aca-f981794e3ff4",
+              "id": "73923b4b-bd0a-523d-9665-ee77fe6083db",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -103,7 +104,7 @@
         },
         "options": {}
       },
-      "id": "6e60a804-ca0a-4142-b451-e94d5c079a77"
+      "id": "396d4f8a-d65b-5a8e-8d56-9b53267212c3"
     },
     {
       "name": "400 Geçersiz alan",
@@ -128,7 +129,7 @@
           }
         }
       },
-      "id": "6f7cf91d-7282-4a0b-94bd-970ac194227a"
+      "id": "cb400652-9865-53ca-a8b6-d171f91a4246"
     },
     {
       "name": "Kayıt: e-posta ara",
@@ -141,7 +142,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -156,7 +157,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "cc34a2a3-69eb-4c63-ab8d-118cc7d1b806"
+      "id": "88c69409-366a-55ea-896a-18710914444d"
     },
     {
       "name": "Kayıt: e-posta kayıtlı mı?",
@@ -175,7 +176,7 @@
           },
           "conditions": [
             {
-              "id": "329e574e-f6a9-48c3-b0f1-1e923c533694",
+              "id": "9155c90e-e82f-53d2-b447-d55e119eadcd",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -189,7 +190,7 @@
         },
         "options": {}
       },
-      "id": "b3383dd9-dab6-49ce-ba06-f7da815fd132"
+      "id": "647a6818-c8f5-5c6a-953f-2bea02af9ee2"
     },
     {
       "name": "409 E-posta kayıtlı",
@@ -214,7 +215,7 @@
           }
         }
       },
-      "id": "f976d435-68e5-4c1c-8895-d81e08e068d7"
+      "id": "087c7302-0a36-57bb-80d8-6eadf58ab4b8"
     },
     {
       "name": "Kayıt: belge",
@@ -227,7 +228,7 @@
       "parameters": {
         "jsCode": "// Eklenecek kullanıcı belgesi (doğrulama düğümünden)\nreturn [{ json: $('Kayıt: doğrula').first().json.user }];\n"
       },
-      "id": "2be0667f-101f-4137-8712-1d78efe069b4"
+      "id": "8d06951f-a98f-59c5-b3b2-65d062ea4108"
     },
     {
       "name": "Kayıt: kullanıcı ekle",
@@ -240,7 +241,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -252,7 +253,7 @@
           "dateFields": "created_at"
         }
       },
-      "id": "e1bc26be-3d14-49a8-904f-628cb2fd69cc"
+      "id": "90870c1c-998a-507b-8b28-497cc13b9bf5"
     },
     {
       "name": "Kayıt: oturum",
@@ -266,7 +267,7 @@
         "jsCode": "// Yeni kullanıcı için oturum anahtarı üretir. Veritabanına yalnızca SHA-256 özeti yazılır.\nconst crypto = require('crypto');\nconst u = $('Kayıt: doğrula').first().json.user;\nconst token = crypto.randomBytes(32).toString('hex');\nconst now = Date.now();\nconst expires = now + 30 * 24 * 3600 * 1000; // 30 gün\nreturn [{\n  json: {\n    token_hash: crypto.createHash('sha256').update(token).digest('hex'),\n    user_id: u.id,\n    created_at: new Date(now).toISOString(),\n    expires_at: new Date(expires).toISOString(),\n    expires_ms: expires,\n    response: { ok: true, data: { token, user: { id: u.id, name: u.name, email: u.email } } },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "1b334ee5-81fb-4574-b21b-e3bf57812993"
+      "id": "90b19673-c47b-5e98-b180-cbec6c01fe39"
     },
     {
       "name": "Kayıt: oturum ekle",
@@ -279,7 +280,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -291,7 +292,7 @@
           "dateFields": "created_at,expires_at"
         }
       },
-      "id": "e7486562-c82e-4b8d-8300-1a1e9186c9bb"
+      "id": "30b352d1-9d1d-588a-8ef3-1763fbcbdcc5"
     },
     {
       "name": "201 Kayıt OK",
@@ -316,7 +317,7 @@
           }
         }
       },
-      "id": "8d4ca4c2-62ea-4fd2-bd14-120542936193"
+      "id": "4033e3e1-d1f0-5ff4-a0d8-acd944c7d3cb"
     },
     {
       "name": "POST /auth/login",
@@ -326,14 +327,14 @@
         0,
         480
       ],
-      "webhookId": "4dce43ff-342f-44ab-97ba-e60c05a9fe55",
+      "webhookId": "b2614053-7c91-5e6a-b42e-81cc72fb249e",
       "parameters": {
         "httpMethod": "POST",
         "path": "auth/login",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "09561476-dd15-4b5d-890c-397141c58615"
+      "id": "7786d35b-c43e-500d-9f4f-3a439511f9a0"
     },
     {
       "name": "Giriş: kullanıcı ara",
@@ -346,7 +347,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -360,7 +361,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "56007939-ee6b-4fa4-9b29-eaa0203a168a"
+      "id": "ca5ce2af-90b2-5dcb-9d73-00604edc469e"
     },
     {
       "name": "Giriş: şifre kontrol",
@@ -374,7 +375,7 @@
         "jsCode": "// Şifreyi kayıtlı scrypt özetiyle karşılaştırır; doğruysa oturum anahtarı üretir.\nconst crypto = require('crypto');\nconst b = $('POST /auth/login').first().json.body || {};\nconst u = $input.first().json || {};\nconst password = String(b.password ?? '');\n\nlet ok = false;\nif (u.id && typeof u.password_hash === 'string') {\n  const [alg, salt, hash] = u.password_hash.split('$');\n  if (alg === 'scrypt' && salt && hash) {\n    const calc = crypto.scryptSync(password, salt, 64);\n    const expected = Buffer.from(hash, 'hex');\n    ok = expected.length === calc.length && crypto.timingSafeEqual(calc, expected);\n  }\n}\nif (!ok) {\n  return [{ json: { valid: false, response: { ok: false, error: { code: 'INVALID_CREDENTIALS', message: 'E-posta veya şifre hatalı.' } } } }];\n}\n\nconst token = crypto.randomBytes(32).toString('hex');\nconst now = Date.now();\nconst expires = now + 30 * 24 * 3600 * 1000; // 30 gün\nreturn [{\n  json: {\n    valid: true,\n    token_hash: crypto.createHash('sha256').update(token).digest('hex'),\n    user_id: u.id,\n    created_at: new Date(now).toISOString(),\n    expires_at: new Date(expires).toISOString(),\n    expires_ms: expires,\n    response: { ok: true, data: { token, user: { id: u.id, name: u.name, email: u.email } } },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "a143a162-6fbc-49f6-a3fa-db6de6f9687a"
+      "id": "b5f14f2f-67c7-5850-82f9-fdaa3f1340a1"
     },
     {
       "name": "Giriş: şifre doğru mu?",
@@ -393,7 +394,7 @@
           },
           "conditions": [
             {
-              "id": "eaa2d23e-29e3-4c39-b0b0-a6faf00ee4a4",
+              "id": "527e8d19-dbd9-5d6c-bc3b-4d0e03a64df1",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -407,7 +408,7 @@
         },
         "options": {}
       },
-      "id": "926defe1-b558-42f6-aa7b-96d6e41aee40"
+      "id": "62249284-c997-5bb4-96fc-d37c6bc5f088"
     },
     {
       "name": "401 Hatalı bilgi",
@@ -432,7 +433,7 @@
           }
         }
       },
-      "id": "c64780de-117d-4967-9cca-c0a4009be0c4"
+      "id": "4ce2bcbd-d737-593c-83eb-2d67f5ceed27"
     },
     {
       "name": "Giriş: oturum ekle",
@@ -445,7 +446,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -457,7 +458,7 @@
           "dateFields": "created_at,expires_at"
         }
       },
-      "id": "d894d3f4-ec05-4750-8267-e9618c1f7d32"
+      "id": "80ca4f98-950e-5f14-b258-ccbfa5c46167"
     },
     {
       "name": "200 Giriş OK",
@@ -482,7 +483,7 @@
           }
         }
       },
-      "id": "0b915c13-ff17-4bba-8285-28a285125e4b"
+      "id": "106fb783-7139-56de-bc41-a6d406bd2935"
     },
     {
       "name": "POST /auth/logout",
@@ -492,14 +493,14 @@
         0,
         840
       ],
-      "webhookId": "ccbf8b8c-67de-4103-be93-f1142341730b",
+      "webhookId": "08c792df-2405-5cbc-b583-88a07ca1e325",
       "parameters": {
         "httpMethod": "POST",
         "path": "auth/logout",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "edd127b0-56ca-4854-8492-ba350eaa16d2"
+      "id": "740d6095-e861-5c73-9f8d-92c7fb115617"
     },
     {
       "name": "Çıkış: token özeti",
@@ -513,7 +514,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /auth/logout').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "257c76ec-8cb2-4653-90bc-81fc0f8ead41"
+      "id": "2374d480-d3f4-53df-927b-69658e4c9056"
     },
     {
       "name": "Çıkış: oturumu sil",
@@ -526,7 +527,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -537,7 +538,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "3a7f5d44-99c3-448d-a900-af50a4644516"
+      "id": "eba07131-ad5f-51b5-9a29-b3bd96b982cc"
     },
     {
       "name": "200 Çıkış OK",
@@ -562,7 +563,7 @@
           }
         }
       },
-      "id": "d4aebdee-e574-49b4-a597-d406932aa64d"
+      "id": "51ef67b5-b67b-5b0f-a4bd-88f20584cd1b"
     }
   ],
   "connections": {

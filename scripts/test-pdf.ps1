@@ -1,5 +1,5 @@
 ﻿# PDF yükleme uç noktasını (/notes/extract-pdf) gerçek bir PDF ile test eder.
-# 00-auth ve 02-notes yayınlanmış olmalıdır. Windows 10+ ile gelen curl.exe kullanılır.
+# Windows 10+ ile gelen curl.exe (Linux/macOS'ta curl) kullanılır.
 # Çalıştırma (proje klasöründe):
 #   powershell -ExecutionPolicy Bypass -File scripts\test-pdf.ps1
 
@@ -9,12 +9,14 @@ $script:Base = $Base
 if (-not $Pdf) { $Pdf = Join-Path $PSScriptRoot "..\docs\ornek-notlar\turev.pdf" }
 $Pdf = (Resolve-Path $Pdf).Path
 
+$curl = if (Get-Command curl.exe -ErrorAction SilentlyContinue) { "curl.exe" } else { "curl" }
+
 function Send-File([string]$Path, [string]$Token) {
     $out = [System.IO.Path]::GetTempFileName()
     $curlArgs = @("-s", "-o", $out, "-w", "%{http_code}", "-X", "POST", "-F", "file=@$Path")
     if ($Token) { $curlArgs += @("-H", "Authorization: Bearer $Token") }
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
-    $code = & curl.exe @curlArgs "$script:Base/notes/extract-pdf"
+    $code = & $curl @curlArgs "$script:Base/notes/extract-pdf"
     $text = [System.IO.File]::ReadAllText($out, $script:utf8)
     Remove-Item $out -ErrorAction SilentlyContinue
     return @{ Status = [int]$code; Text = $text; Ms = $sw.ElapsedMilliseconds }
@@ -53,11 +55,12 @@ if ($j -and $j.data) {
     Write-Host "       $ilk…" -ForegroundColor Cyan
 }
 
-$txt = Join-Path $env:TEMP "asistan-test.txt"
+$temp = [System.IO.Path]::GetTempPath()
+$txt = Join-Path $temp "asistan-test.txt"
 [System.IO.File]::WriteAllText($txt, "Bu bir PDF değil.", $script:utf8)
 Test-File "PDF olmayan dosya" $txt $tok 400 -Check { param($j) $j.error.code -eq "VALIDATION_ERROR" } | Out-Null
 
-$bozuk = Join-Path $env:TEMP "asistan-bozuk.pdf"
+$bozuk = Join-Path $temp "asistan-bozuk.pdf"
 [System.IO.File]::WriteAllText($bozuk, "bozuk içerik", $script:utf8)
 Test-File "Bozuk PDF" $bozuk $tok 422 -Check { param($j) $j.error.code -eq "PDF_UNREADABLE" } | Out-Null
 

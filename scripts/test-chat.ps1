@@ -1,5 +1,4 @@
 ﻿# 10-courses ve 01-chat uç noktalarını uçtan uca test eder.
-# 00-auth, 10-courses ve 01-chat yayınlanmış (Publish) olmalıdır.
 # Çalıştırma (proje klasöründe):
 #   powershell -ExecutionPolicy Bypass -File scripts\test-chat.ps1
 # Farklı ikinci model denemek için:

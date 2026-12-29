@@ -30,10 +30,6 @@ JSON_HEADER = {"entries": [{"name": "Content-Type", "value": "application/json; 
 RESULT_BODY = "={{ JSON.stringify($json.result) }}"
 
 
-def nid():
-    return str(uuid.uuid4())
-
-
 def err_body(code, message, with_detail=True):
     """Hata yanıt gövdesi. detail: n8n'in yakaladığı teknik hata (hata ayıklama için)."""
     msg = json.dumps(message, ensure_ascii=False)
@@ -45,13 +41,18 @@ def err_body(code, message, with_detail=True):
 class Workflow:
     def __init__(self, name):
         self.name = name
+        self.id = f"asistan-{name}"   # sabit kimlik: yeniden içe aktarınca kopya oluşmaz, üzerine yazılır
         self.nodes = []
         self.connections = {}
+
+    def uid(self, *key):
+        """Ada bağlı, her üretimde aynı kalan kimlik. Kaynak değişmediyse JSON da değişmez."""
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join((self.id, *key))))
 
     # ------------------------------------------------------------ temel
     def add(self, node):
         assert node["name"] not in {n["name"] for n in self.nodes}, node["name"]
-        node.setdefault("id", nid())
+        node.setdefault("id", self.uid(node["name"]))
         self.nodes.append(node)
         return node["name"]
 
@@ -68,7 +69,7 @@ class Workflow:
 
     def webhook(self, name, path, pos):
         return self.add({"name": name, "type": "n8n-nodes-base.webhook", "typeVersion": 2,
-                         "position": pos, "webhookId": nid(),
+                         "position": pos, "webhookId": self.uid(name, "webhook"),
                          "parameters": {"httpMethod": "POST", "path": path,
                                         "responseMode": "responseNode", "options": {}}})
 
@@ -76,7 +77,7 @@ class Workflow:
         return self.add({"name": name, "type": "n8n-nodes-base.if", "typeVersion": 2, "position": pos,
                          "parameters": {"conditions": {
                              "options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose"},
-                             "conditions": [{"id": nid(), "leftValue": left, "rightValue": right,
+                             "conditions": [{"id": self.uid(name, "condition"), "leftValue": left, "rightValue": right,
                                              "operator": op}],
                              "combinator": "and"}, "options": {}}})
 
@@ -196,13 +197,14 @@ class Workflow:
         self.link(prev, self.respond(fallback[1], fallback[0], [cx, cy]), out)
 
     def to_json(self):
-        return {"name": self.name, "nodes": self.nodes, "connections": self.connections,
+        return {"id": self.id, "name": self.name, "nodes": self.nodes, "connections": self.connections,
                 "settings": {"executionOrder": "v1"}, "pinData": {}}
 
     def save(self, path):
         self.validate()
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(self.to_json(), f, ensure_ascii=False, indent=2)
+            f.write("\n")
 
     # ------------------------------------------------------------ doğrulama
     def validate(self):

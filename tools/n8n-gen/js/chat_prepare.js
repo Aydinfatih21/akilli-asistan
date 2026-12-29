@@ -40,12 +40,18 @@ if (notesContext) {
 // Otomatik model seçimi (kullanıcı elle seçmediyse):
 // matematik / kod / sayısal sorular → akıl yürütmesi güçlü model (qwen2.5:7b),
 // Türkçe anlatım → Türkçesi doğal model (gemma3:4b). Model adları .env'den gelir.
+// Kelimeler yalnızca sözcük başında aranır: "standart" içindeki "dart" sayılmaz, "türevi" sayılır.
+// "program" listede yoktur, çünkü "çalışma programı" bir kod sorusu değildir.
 const REASONING_WORDS = ['türev', 'integral', 'limit', 'denklem', 'hesapla', 'matris', 'olasılık', 'fonksiyon',
   'ispat', 'formül', 'matematik', 'geometri', 'fizik', 'kimya', 'istatistik', 'algoritma', 'python', 'java',
-  'dart', 'sql', 'kod', 'program'];
+  'dart', 'sql', 'mysql', 'postgresql', 'kod', 'programlama'];
 const haystack = `${v.message} ${courseName || ''}`.toLocaleLowerCase('tr');
-const mathLike = /\d\s*[-+*/^=×÷]\s*[\d(a-z]|[a-z]\s*\^\s*\d|f\(x\)|√|∫|```/i.test(v.message);
-const hit = REASONING_WORDS.find((w) => haystack.includes(w));
+const hit = REASONING_WORDS.find((w) => new RegExp(`(^|[^\\p{L}])${w}`, 'u').test(haystack));
+// İşlem işareti: solunda sayı ya da tek harfli değişken, sağında sayı, parantez ya da tek harfli değişken.
+const formula = /(?:\d|(?<!\p{L})\d*[a-z])\s*[+*^=×÷]\s*(?:[-\d(√]|[a-z](?!\p{L}))|f\(x\)|√|∫|```/iu.test(v.message);
+// "5-10 dakika", "2026-2027" ve "24/7" işlem değildir; "-" ve "/" ancak bir sonuç soruluyorsa işlem sayılır.
+const asksResult = /\d\s*[-/]\s*[\d(]/.test(v.message) && /(^|[^\p{L}])(kaç eder|kaçtır|sonuc|çöz)/u.test(haystack);
+const mathLike = formula || asksResult;
 const route = mathLike || hit ? 'reasoning' : 'text';
 const route_reason = v.model
   ? 'elle seçildi'

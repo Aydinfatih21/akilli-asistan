@@ -11,7 +11,9 @@ class SimpleMarkdown extends StatelessWidget {
   static final _header = RegExp(r'^(#{1,6})\s+(.*)$');
   static final _bullet = RegExp(r'^\s*[-*•]\s+(.*)$');
   static final _numbered = RegExp(r'^\s*(\d+)[.)]\s+(.*)$');
-  static final _inline = RegExp(r'(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)');
+  // Tek yıldız yalnızca kelime sınırında italiktir: "2*3*4" bir çarpmadır.
+  static final _inline =
+      RegExp(r'(\*\*[^*]+\*\*|`[^`]+`|(?<![\p{L}\d*])\*[^*\s][^*]*\*(?![\p{L}\d*]))', unicode: true);
 
   @override
   Widget build(BuildContext context) {

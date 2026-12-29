@@ -1,4 +1,5 @@
 {
+  "id": "asistan-01-chat",
   "name": "01-chat",
   "nodes": [
     {
@@ -14,7 +15,7 @@
         "width": 900,
         "height": 220
       },
-      "id": "8787bae6-6dc3-41b9-b238-c590595840d9"
+      "id": "b182f41b-454a-532e-8f85-fec0409b2815"
     },
     {
       "name": "500 Sunucu hatası",
@@ -39,7 +40,7 @@
           }
         }
       },
-      "id": "3fbf2295-728d-4b41-80a9-d6b2ba86f6ab"
+      "id": "e54c94d0-4df3-5834-aa0a-26d05527f7c3"
     },
     {
       "name": "POST /chat/send",
@@ -49,14 +50,14 @@
         0,
         0
       ],
-      "webhookId": "75a80f47-0f16-479f-bb81-51947a420735",
+      "webhookId": "a4e41362-fa8a-5ffb-8c2c-751d41738fcf",
       "parameters": {
         "httpMethod": "POST",
         "path": "chat/send",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "b21f82a7-da97-4e87-b6da-c2f2bde1f36a"
+      "id": "a356d27c-cbc4-5e7f-a2f4-d2e47a1e371d"
     },
     {
       "name": "Soru: token özeti",
@@ -70,7 +71,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /chat/send').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "14b9d8ab-b461-4228-8889-72b54ede08d1"
+      "id": "04d7bd73-233a-56ca-905a-f478d77dfaff"
     },
     {
       "name": "Soru: oturum",
@@ -83,7 +84,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -97,7 +98,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "1f9603f1-df5f-45c0-a5ed-3ad71f52e94d"
+      "id": "b246f0c8-95c1-5dec-b6d1-3cae56b7fe53"
     },
     {
       "name": "Soru: oturum geçerli mi?",
@@ -116,7 +117,7 @@
           },
           "conditions": [
             {
-              "id": "5bf771bb-9808-48bf-9f54-29dea97ef4c6",
+              "id": "6f0ed57a-6568-5c40-b193-c92f9232a0b4",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -130,7 +131,7 @@
         },
         "options": {}
       },
-      "id": "eef189ca-8209-4a36-8866-d745ce7b3b77"
+      "id": "cfc51f50-ebc9-5bea-8dfa-08745afa1a40"
     },
     {
       "name": "Soru: 401",
@@ -155,7 +156,7 @@
           }
         }
       },
-      "id": "2545d83e-e070-4b8f-b7c7-bcd125401594"
+      "id": "fbf4fd84-c58e-5524-9241-acfe0da23f2a"
     },
     {
       "name": "Soru: doğrula",
@@ -169,7 +170,7 @@
         "jsCode": "// Soru isteğini doğrular.\nconst b = $('POST /chat/send').first().json.body || {};\nconst user_id = $('Soru: oturum').first().json.user_id;\nconst s = (v) => (v === null || v === undefined ? '' : String(v).trim());\nconst message = s(b.message);\nif (!message || message.length > 4000) {\n  return [{ json: { valid: false, response: { ok: false, error: { code: 'VALIDATION_ERROR', message: 'Mesaj 1-4000 karakter arasında olmalıdır.' } } } }];\n}\nreturn [{\n  json: {\n    valid: true,\n    user_id,\n    message,\n    conversation_id: s(b.conversation_id) || null,\n    course_id: s(b.course_id) || null,\n    model: s(b.model) || null,\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "533c9896-f204-4a93-b6d5-605685b12597"
+      "id": "82ba6669-7ce1-5783-9216-dd493cc69223"
     },
     {
       "name": "Soru: mesaj geçerli mi?",
@@ -188,7 +189,7 @@
           },
           "conditions": [
             {
-              "id": "b8543c4c-b8f5-490a-b0be-236ea6aef1ef",
+              "id": "04fc9849-18c7-5617-8e5a-c7c6cbb355b3",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -202,7 +203,7 @@
         },
         "options": {}
       },
-      "id": "46a70622-cf47-4ce3-8975-fb393a483b8e"
+      "id": "5c061194-cdb8-54d2-911e-624c48156a73"
     },
     {
       "name": "400 Geçersiz mesaj",
@@ -227,7 +228,7 @@
           }
         }
       },
-      "id": "3949116b-2462-4f2c-a611-9f0b55be8dea"
+      "id": "1f437e16-7084-5835-b45c-6d6954b236b2"
     },
     {
       "name": "Soru: sohbet bul",
@@ -240,7 +241,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -254,7 +255,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "e841837b-9274-486f-956f-9b3a06330d10"
+      "id": "e1c1c42c-88c1-57e0-a431-e730f1c8f433"
     },
     {
       "name": "Soru: ders bul",
@@ -267,7 +268,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -282,7 +283,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "ab2d8af2-ba61-471e-af53-c78c9b8043b1"
+      "id": "0cb04734-0691-5bbf-acf4-5d5381c775f6"
     },
     {
       "name": "Soru: notlar",
@@ -295,7 +296,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -311,7 +312,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "ff020de6-0d16-4fca-8786-93a2f013e9d4"
+      "id": "9f9f7ef2-586c-50b7-80ac-114e086d2826"
     },
     {
       "name": "Soru: geçmiş",
@@ -324,7 +325,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -340,7 +341,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "fbdddf06-8bcf-456c-8c75-59454072e23c"
+      "id": "999ddd5d-ab51-5936-856e-fab8e16f2b9a"
     },
     {
       "name": "Soru: hazırla",
@@ -351,10 +352,10 @@
         -140
       ],
       "parameters": {
-        "jsCode": "// Sohbeti çözer (var olan / yeni), modele gidecek mesajları ve kaydedilecek belgeleri hazırlar.\nconst crypto = require('crypto');\nconst v = $('Soru: doğrula').first().json;\nconst conv = $('Soru: sohbet bul').first().json || {};\nconst course = $('Soru: ders bul').first().json || {};\nconst notes = $('Soru: notlar').all().map((i) => i.json).filter((d) => d && d.id);\nconst history = $('Soru: geçmiş').all().map((i) => i.json).filter((d) => d && d.id)\n  .sort((a, b) => a.seq - b.seq);\n\nconst notFound = (message) => [{ json: { valid: false, response: { ok: false, error: { code: 'NOT_FOUND', message } } } }];\nif (v.conversation_id && !conv.id) return notFound('Sohbet bulunamadı.');\nif (!v.conversation_id && v.course_id && !course.id) return notFound('Ders bulunamadı.');\n\nconst isNew = !conv.id;\nconst courseId = isNew ? (course.id || null) : (conv.course_id || null);\nconst courseName = courseId && course.id === courseId ? course.name : null;\n\n// Ders notları bağlamı: özet varsa özet, yoksa not metni; en fazla 6000 karakter\nconst noteText = (n) => (n.summary && n.summary.short)\n  ? [n.summary.short, ...(n.summary.key_points || []).map((p) => '- ' + p)].join('\\n')\n  : n.content;\nconst notesContext = notes.map((n) => `### ${n.title}\\n${noteText(n)}`).join('\\n\\n').slice(0, 6000);\n\nlet system = [\n  'Sen üniversite öğrencilerine ders çalışmada yardım eden bir yapay zekâ asistanısın.',\n  'KURALLAR:',\n  '1. Yanıtını YALNIZCA Türkçe yaz. Çince, Japonca, Korece veya Kiril alfabesinden tek bir karakter bile kullanma.',\n  '2. Açık, doğru ve öğretici ol; gerekiyorsa kısa bir örnek ver.',\n  '3. Emin olmadığın bilgiyi uydurma; bilmiyorsan bunu açıkça söyle.',\n  '4. Yanıtın en fazla 250 kelime olsun.',\n  '5. Terimleri ders ve akademik anlamıyla yorumla (ör. \"zincir kuralı\" türevde bir kuraldır); soru belirsizse en olası akademik anlamı seç.',\n  '6. Matematiksel ifadeleri LaTeX kullanmadan düz metinle yaz (ör. f\\'(x) = 3x^2, lim (h→0), (a + b)/c). \\\\frac, \\\\[ gibi komutlar kullanma.',\n].join('\\n');\nif (notesContext) {\n  system += `\\n\\nAşağıda öğrencinin \"${courseName}\" dersine ait notları var. ` +\n    'Soruyu öncelikle bu notlara dayanarak yanıtla. Notlarda olmayan bir bilgi verirsen bunun ' +\n    `genel bilgi olduğunu belirt.\\n\\n<notlar>\\n${notesContext}\\n</notlar>`;\n}\n\n// Otomatik model seçimi (kullanıcı elle seçmediyse):\n// matematik / kod / sayısal sorular → akıl yürütmesi güçlü model (qwen2.5:7b),\n// Türkçe anlatım → Türkçesi doğal model (gemma3:4b). Model adları .env'den gelir.\nconst REASONING_WORDS = ['türev', 'integral', 'limit', 'denklem', 'hesapla', 'matris', 'olasılık', 'fonksiyon',\n  'ispat', 'formül', 'matematik', 'geometri', 'fizik', 'kimya', 'istatistik', 'algoritma', 'python', 'java',\n  'dart', 'sql', 'kod', 'program'];\nconst haystack = `${v.message} ${courseName || ''}`.toLocaleLowerCase('tr');\nconst mathLike = /\\d\\s*[-+*/^=×÷]\\s*[\\d(a-z]|[a-z]\\s*\\^\\s*\\d|f\\(x\\)|√|∫|```/i.test(v.message);\nconst hit = REASONING_WORDS.find((w) => haystack.includes(w));\nconst route = mathLike || hit ? 'reasoning' : 'text';\nconst route_reason = v.model\n  ? 'elle seçildi'\n  : route === 'reasoning' ? (mathLike ? 'matematiksel ifade' : `${hit} konusu`) : 'Türkçe anlatım';\n\nconst textModel = $env.LLM_MODEL || 'gemma3:4b';\nconst reasoningModel = $env.LLM_MODEL_REASONING || textModel;\nconst primary = v.model || (route === 'reasoning' ? reasoningModel : textModel);\n\nconst now = Date.now();\nconst nowIso = new Date(now).toISOString();\nconst conversation = isNew\n  ? { id: crypto.randomUUID(), user_id: v.user_id, course_id: courseId,\n      title: v.message.replace(/\\s+/g, ' ').slice(0, 60), created_at: nowIso, updated_at: nowIso }\n  : { id: conv.id, updated_at: nowIso };\n\nreturn [{\n  json: {\n    valid: true,\n    is_new: isNew,\n    conversation,\n    user_message: { id: crypto.randomUUID(), conversation_id: conversation.id, user_id: v.user_id,\n      role: 'user', content: v.message, model: null, seq: now, created_at: nowIso },\n    model: v.model, // null ise otomatik: route'a göre LLM_MODEL veya LLM_MODEL_REASONING\n    route,\n    route_reason,\n    // 1. ve 2. deneme birincil modelle; 3. deneme diğer modelle (yedek) yapılır\n    primary_model: primary,\n    fallback_model: primary === textModel ? reasoningModel : textModel,\n    messages: [\n      { role: 'system', content: system },\n      ...history.map((m) => ({ role: m.role, content: m.content })),\n      // Dil hatırlatması son mesaja eklenir (küçük modeller sistem mesajındaki dil kuralını uzun yanıtta unutabiliyor).\n      // Veritabanına kullanıcının yazdığı metin olduğu gibi kaydedilir.\n      { role: 'user', content: `${v.message}\\n\\n(Yanıtını yalnızca Türkçe yaz; Çince veya başka bir alfabe kullanma.)` },\n    ],\n  },\n}];\n"
+        "jsCode": "// Sohbeti çözer (var olan / yeni), modele gidecek mesajları ve kaydedilecek belgeleri hazırlar.\nconst crypto = require('crypto');\nconst v = $('Soru: doğrula').first().json;\nconst conv = $('Soru: sohbet bul').first().json || {};\nconst course = $('Soru: ders bul').first().json || {};\nconst notes = $('Soru: notlar').all().map((i) => i.json).filter((d) => d && d.id);\nconst history = $('Soru: geçmiş').all().map((i) => i.json).filter((d) => d && d.id)\n  .sort((a, b) => a.seq - b.seq);\n\nconst notFound = (message) => [{ json: { valid: false, response: { ok: false, error: { code: 'NOT_FOUND', message } } } }];\nif (v.conversation_id && !conv.id) return notFound('Sohbet bulunamadı.');\nif (!v.conversation_id && v.course_id && !course.id) return notFound('Ders bulunamadı.');\n\nconst isNew = !conv.id;\nconst courseId = isNew ? (course.id || null) : (conv.course_id || null);\nconst courseName = courseId && course.id === courseId ? course.name : null;\n\n// Ders notları bağlamı: özet varsa özet, yoksa not metni; en fazla 6000 karakter\nconst noteText = (n) => (n.summary && n.summary.short)\n  ? [n.summary.short, ...(n.summary.key_points || []).map((p) => '- ' + p)].join('\\n')\n  : n.content;\nconst notesContext = notes.map((n) => `### ${n.title}\\n${noteText(n)}`).join('\\n\\n').slice(0, 6000);\n\nlet system = [\n  'Sen üniversite öğrencilerine ders çalışmada yardım eden bir yapay zekâ asistanısın.',\n  'KURALLAR:',\n  '1. Yanıtını YALNIZCA Türkçe yaz. Çince, Japonca, Korece veya Kiril alfabesinden tek bir karakter bile kullanma.',\n  '2. Açık, doğru ve öğretici ol; gerekiyorsa kısa bir örnek ver.',\n  '3. Emin olmadığın bilgiyi uydurma; bilmiyorsan bunu açıkça söyle.',\n  '4. Yanıtın en fazla 250 kelime olsun.',\n  '5. Terimleri ders ve akademik anlamıyla yorumla (ör. \"zincir kuralı\" türevde bir kuraldır); soru belirsizse en olası akademik anlamı seç.',\n  '6. Matematiksel ifadeleri LaTeX kullanmadan düz metinle yaz (ör. f\\'(x) = 3x^2, lim (h→0), (a + b)/c). \\\\frac, \\\\[ gibi komutlar kullanma.',\n].join('\\n');\nif (notesContext) {\n  system += `\\n\\nAşağıda öğrencinin \"${courseName}\" dersine ait notları var. ` +\n    'Soruyu öncelikle bu notlara dayanarak yanıtla. Notlarda olmayan bir bilgi verirsen bunun ' +\n    `genel bilgi olduğunu belirt.\\n\\n<notlar>\\n${notesContext}\\n</notlar>`;\n}\n\n// Otomatik model seçimi (kullanıcı elle seçmediyse):\n// matematik / kod / sayısal sorular → akıl yürütmesi güçlü model (qwen2.5:7b),\n// Türkçe anlatım → Türkçesi doğal model (gemma3:4b). Model adları .env'den gelir.\n// Kelimeler yalnızca sözcük başında aranır: \"standart\" içindeki \"dart\" sayılmaz, \"türevi\" sayılır.\n// \"program\" listede yoktur, çünkü \"çalışma programı\" bir kod sorusu değildir.\nconst REASONING_WORDS = ['türev', 'integral', 'limit', 'denklem', 'hesapla', 'matris', 'olasılık', 'fonksiyon',\n  'ispat', 'formül', 'matematik', 'geometri', 'fizik', 'kimya', 'istatistik', 'algoritma', 'python', 'java',\n  'dart', 'sql', 'mysql', 'postgresql', 'kod', 'programlama'];\nconst haystack = `${v.message} ${courseName || ''}`.toLocaleLowerCase('tr');\nconst hit = REASONING_WORDS.find((w) => new RegExp(`(^|[^\\\\p{L}])${w}`, 'u').test(haystack));\n// İşlem işareti: solunda sayı ya da tek harfli değişken, sağında sayı, parantez ya da tek harfli değişken.\nconst formula = /(?:\\d|(?<!\\p{L})\\d*[a-z])\\s*[+*^=×÷]\\s*(?:[-\\d(√]|[a-z](?!\\p{L}))|f\\(x\\)|√|∫|```/iu.test(v.message);\n// \"5-10 dakika\", \"2026-2027\" ve \"24/7\" işlem değildir; \"-\" ve \"/\" ancak bir sonuç soruluyorsa işlem sayılır.\nconst asksResult = /\\d\\s*[-/]\\s*[\\d(]/.test(v.message) && /(^|[^\\p{L}])(kaç eder|kaçtır|sonuc|çöz)/u.test(haystack);\nconst mathLike = formula || asksResult;\nconst route = mathLike || hit ? 'reasoning' : 'text';\nconst route_reason = v.model\n  ? 'elle seçildi'\n  : route === 'reasoning' ? (mathLike ? 'matematiksel ifade' : `${hit} konusu`) : 'Türkçe anlatım';\n\nconst textModel = $env.LLM_MODEL || 'gemma3:4b';\nconst reasoningModel = $env.LLM_MODEL_REASONING || textModel;\nconst primary = v.model || (route === 'reasoning' ? reasoningModel : textModel);\n\nconst now = Date.now();\nconst nowIso = new Date(now).toISOString();\nconst conversation = isNew\n  ? { id: crypto.randomUUID(), user_id: v.user_id, course_id: courseId,\n      title: v.message.replace(/\\s+/g, ' ').slice(0, 60), created_at: nowIso, updated_at: nowIso }\n  : { id: conv.id, updated_at: nowIso };\n\nreturn [{\n  json: {\n    valid: true,\n    is_new: isNew,\n    conversation,\n    user_message: { id: crypto.randomUUID(), conversation_id: conversation.id, user_id: v.user_id,\n      role: 'user', content: v.message, model: null, seq: now, created_at: nowIso },\n    model: v.model, // null ise otomatik: route'a göre LLM_MODEL veya LLM_MODEL_REASONING\n    route,\n    route_reason,\n    // 1. ve 2. deneme birincil modelle; 3. deneme diğer modelle (yedek) yapılır\n    primary_model: primary,\n    fallback_model: primary === textModel ? reasoningModel : textModel,\n    messages: [\n      { role: 'system', content: system },\n      ...history.map((m) => ({ role: m.role, content: m.content })),\n      // Dil hatırlatması son mesaja eklenir (küçük modeller sistem mesajındaki dil kuralını uzun yanıtta unutabiliyor).\n      // Veritabanına kullanıcının yazdığı metin olduğu gibi kaydedilir.\n      { role: 'user', content: `${v.message}\\n\\n(Yanıtını yalnızca Türkçe yaz; Çince veya başka bir alfabe kullanma.)` },\n    ],\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "a37c4757-aaed-490c-9cb9-30532e44c131"
+      "id": "c8470b05-dafb-5548-91c3-134b16ca2025"
     },
     {
       "name": "Soru: sohbet/ders bulundu mu?",
@@ -373,7 +374,7 @@
           },
           "conditions": [
             {
-              "id": "b084f5ac-3a9b-4cb2-bb30-97500770013a",
+              "id": "0bfaeb4f-f173-5ca6-8e7c-fd9d81b9194e",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -387,7 +388,7 @@
         },
         "options": {}
       },
-      "id": "3a080cea-e85c-4664-b72f-01996ae541aa"
+      "id": "6147d980-df1e-55de-be72-85a74d208d90"
     },
     {
       "name": "404 Sohbet/ders yok",
@@ -412,7 +413,7 @@
           }
         }
       },
-      "id": "7d29526f-d207-4038-95d9-2535d879d291"
+      "id": "484402a3-c7f7-5655-af39-8f9d9dd22a49"
     },
     {
       "name": "Ollama /api/chat",
@@ -433,7 +434,7 @@
           "timeout": 120000
         }
       },
-      "id": "3d00cc65-4050-4cbb-aa43-9558922637a5"
+      "id": "d046477e-24ef-5822-a25e-b1bb5a9aa705"
     },
     {
       "name": "503 Yapay zekâ erişilemez",
@@ -458,7 +459,7 @@
           }
         }
       },
-      "id": "8c60e9f5-2753-4f74-a622-02b6dad04191"
+      "id": "bb49c96f-e4c1-5cb2-ba96-a1b9528f879d"
     },
     {
       "name": "Yanıtı doğrula",
@@ -469,9 +470,9 @@
         -220
       ],
       "parameters": {
-        "jsCode": "// Ollama yanıtını doğrular. $runIndex: bu düğümün bu çalıştırmadaki kaçıncı turu (0'dan başlar).\nconst r = $input.first().json;\nlet content = (r.message && typeof r.message.content === 'string') ? r.message.content.trim() : '';\n// Çince/Japonca/Korece ve Kiril karakterleri\nconst foreign = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;\nconst foreignAll = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/g;\n// Uzun bir yanıtta yalnızca birkaç yabancı karakter kaçmışsa (ör. tek bir Çince kelime) yanıt\n// çöpe atılmaz; o karakterler silinir. Yoğunsa yanıt reddedilir ve yeniden üretilir.\n// Modeller bazen LaTeX yazar; uygulama LaTeX göstermediği için düz metne çevrilir.\nconst unlatex = (t) => {\n  let s = t.replace(/\\\\\\[|\\\\\\]|\\\\\\(|\\\\\\)/g, '');\n  for (let k = 0; k < 3; k++) s = s.replace(/\\\\frac\\{([^{}]*)\\}\\{([^{}]*)\\}/g, '($1)/($2)');\n  return s\n    .replace(/\\\\sqrt\\{([^{}]*)\\}/g, '√($1)')\n    .replace(/\\\\lim_\\{([^{}]*)\\}/g, 'lim ($1)')\n    .replace(/\\\\text\\{([^{}]*)\\}/g, '$1')\n    .replace(/\\\\(left|right)\\b/g, '')\n    .replace(/\\\\(cdot|times)\\b/g, (m, c) => (c === 'cdot' ? '·' : '×'))\n    .replace(/\\\\to\\b/g, '→').replace(/\\\\infty\\b/g, '∞').replace(/\\\\pi\\b/g, 'π')\n    .replace(/\\\\(leq|le)\\b/g, '≤').replace(/\\\\(geq|ge)\\b/g, '≥').replace(/\\\\neq\\b/g, '≠')\n    .replace(/\\\\(quad|qquad|,|;|!)/g, ' ')\n    .replace(/\\\\(sin|cos|tan|ln|log)\\b/g, '$1')\n    .replace(/[ \\t]{2,}/g, ' ');\n};\nif (/\\\\[a-zA-Z\\[\\(]/.test(content)) content = unlatex(content);\nlet cleaned = 0;\nconst n = (content.match(foreignAll) || []).length;\nif (n > 0 && n <= 6 && content.length >= 80) {\n  content = content.replace(foreignAll, '').replace(/[ \\t]{2,}/g, ' ').trim();\n  cleaned = n;\n}\n\nlet problem = null;\nif (!content) problem = 'boş yanıt';\nelse if (foreign.test(content)) problem = 'Türkçe dışı karakter';\n\nreturn [{\n  json: { valid: problem === null, problem, attempt: $runIndex + 1, content, model: r.model || null, cleaned },\n}];\n"
+        "jsCode": "// Ollama yanıtını doğrular. $runIndex: bu düğümün bu çalıştırmadaki kaçıncı turu (0'dan başlar).\nconst r = $input.first().json;\nlet content = (r.message && typeof r.message.content === 'string') ? r.message.content.trim() : '';\n// Çince/Japonca/Korece ve Kiril karakterleri\nconst foreign = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;\nconst foreignAll = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/g;\n// Uzun bir yanıtta yalnızca birkaç yabancı karakter kaçmışsa (ör. tek bir Çince kelime) yanıt\n// çöpe atılmaz; o karakterler silinir. Yoğunsa yanıt reddedilir ve yeniden üretilir.\n// Kod bloklarına ve `satır içi koda` dokunulmaz: girinti ve \"\\n\" gibi kaçışlar kodun parçasıdır.\nconst outsideCode = (t, fn) => t.split(/(```[\\s\\S]*?(?:```|$)|`[^`\\n]+`)/g)\n  .map((part, i) => (i % 2 ? part : fn(part))).join('');\n// Modeller bazen LaTeX yazar; uygulama LaTeX göstermediği için düz metne çevrilir.\nconst unlatex = (t) => {\n  let s = t.replace(/\\\\\\[|\\\\\\]|\\\\\\(|\\\\\\)/g, '');\n  for (let k = 0; k < 3; k++) s = s.replace(/\\\\frac\\{([^{}]*)\\}\\{([^{}]*)\\}/g, '($1)/($2)');\n  return s\n    .replace(/\\\\sqrt\\{([^{}]*)\\}/g, '√($1)')\n    .replace(/\\\\lim_\\{([^{}]*)\\}/g, 'lim ($1)')\n    .replace(/\\\\text\\{([^{}]*)\\}/g, '$1')\n    .replace(/\\\\(left|right)\\b/g, '')\n    .replace(/\\\\(cdot|times)\\b/g, (m, c) => (c === 'cdot' ? '·' : '×'))\n    .replace(/\\\\to\\b/g, '→').replace(/\\\\infty\\b/g, '∞').replace(/\\\\pi\\b/g, 'π')\n    .replace(/\\\\(leq|le)\\b/g, '≤').replace(/\\\\(geq|ge)\\b/g, '≥').replace(/\\\\neq\\b/g, '≠')\n    .replace(/\\\\(quad|qquad|,|;|!)/g, ' ')\n    .replace(/\\\\(sin|cos|tan|ln|log)\\b/g, '$1')\n    .replace(/[ \\t]{2,}/g, ' ');\n};\ncontent = outsideCode(content, (t) => (/\\\\[a-zA-Z\\[\\(]/.test(t) ? unlatex(t) : t));\nlet cleaned = 0;\nconst n = (content.match(foreignAll) || []).length;\nif (n > 0 && n <= 6 && content.length >= 80) {\n  content = outsideCode(content.replace(foreignAll, ''), (t) => t.replace(/[ \\t]{2,}/g, ' ')).trim();\n  cleaned = n;\n}\n\nlet problem = null;\nif (!content) problem = 'boş yanıt';\nelse if (foreign.test(content)) problem = 'Türkçe dışı karakter';\n\nreturn [{\n  json: { valid: problem === null, problem, attempt: $runIndex + 1, content, model: r.model || null, cleaned },\n}];\n"
       },
-      "id": "e56960c7-ba66-4831-b94c-62e0f0fe8152"
+      "id": "eeef7d57-9c64-555d-9db9-4ca56b27114d"
     },
     {
       "name": "Yanıt geçerli mi?",
@@ -490,7 +491,7 @@
           },
           "conditions": [
             {
-              "id": "a08c311d-6a3d-4bb7-9563-dde735140c60",
+              "id": "eb2cecf2-58d5-584b-8efc-7c918695fbea",
               "leftValue": "={{ $json.valid }}",
               "rightValue": "",
               "operator": {
@@ -504,7 +505,7 @@
         },
         "options": {}
       },
-      "id": "c7f7913b-4cd9-4f42-a75e-6789e686a140"
+      "id": "a13a0515-51fa-5a03-9c18-4d2698604cd4"
     },
     {
       "name": "Tekrar denensin mi?",
@@ -523,7 +524,7 @@
           },
           "conditions": [
             {
-              "id": "b0189a1f-4043-4ac8-96ee-8cf143fb316e",
+              "id": "d4bb456b-3e09-5284-a879-c18964cfcaed",
               "leftValue": "={{ $json.attempt }}",
               "rightValue": 3,
               "operator": {
@@ -536,7 +537,7 @@
         },
         "options": {}
       },
-      "id": "f34b3b27-21b1-4141-97a4-9cf2516fe4e0"
+      "id": "3e0d1fd5-c008-5fe7-a115-1ba5250f71a0"
     },
     {
       "name": "502 Geçersiz model yanıtı",
@@ -561,7 +562,7 @@
           }
         }
       },
-      "id": "2197f883-d717-4593-ad3c-d1e2775752ec"
+      "id": "f8b951cc-b8af-5c63-8803-785dce996087"
     },
     {
       "name": "Soru: sohbet belgesi",
@@ -574,7 +575,7 @@
       "parameters": {
         "jsCode": "// Kaydedilecek sohbet belgesi + doğrulanmış model yanıtı (sonraki düğüm için)\nconst p = $('Soru: hazırla').first().json;\nconst r = $input.first().json; // \"Yanıtı doğrula\" çıktısı\nreturn [{ json: { ...p.conversation, _reply: { content: r.content, model: r.model } } }];\n"
       },
-      "id": "49dcacda-4e92-48b8-abb9-6ff8ac237d22"
+      "id": "20c1d774-df5b-54e8-bc41-88eb49e6e012"
     },
     {
       "name": "Soru: yeni sohbet mi?",
@@ -593,7 +594,7 @@
           },
           "conditions": [
             {
-              "id": "11690f87-55d4-402d-9157-e27a3f820984",
+              "id": "2b7eba26-eab9-5920-af7e-305aa6f36dd6",
               "leftValue": "={{ $('Soru: hazırla').first().json.is_new }}",
               "rightValue": "",
               "operator": {
@@ -607,7 +608,7 @@
         },
         "options": {}
       },
-      "id": "261fe66b-4cc8-45d0-acdb-c5dec8c9dd6c"
+      "id": "5eafe549-67af-5c68-9cef-c40e188c36a6"
     },
     {
       "name": "Soru: sohbet ekle",
@@ -620,7 +621,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -632,7 +633,7 @@
           "dateFields": "created_at,updated_at"
         }
       },
-      "id": "44e4f930-ea8c-4eeb-a4a4-1f4faf874134"
+      "id": "2627c0b6-8a82-50db-9ee1-07e4422c8ad7"
     },
     {
       "name": "Soru: sohbet güncelle",
@@ -645,7 +646,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -659,7 +660,7 @@
         }
       },
       "executeOnce": true,
-      "id": "3bcf4243-8350-4217-a8e7-33fffc2b8093"
+      "id": "4bd400c1-e106-5f5e-ac32-b4fb920a2d8d"
     },
     {
       "name": "Soru: mesaj belgeleri",
@@ -673,7 +674,7 @@
         "jsCode": "// Kullanıcı ve asistan mesaj belgelerini (2 öğe) ve istemci yanıtını hazırlar.\nconst crypto = require('crypto');\nconst p = $('Soru: hazırla').first().json;\nconst reply = $('Soru: sohbet belgesi').first().json._reply;\nconst userMsg = p.user_message;\nconst now = Date.now();\nconst assistant = {\n  id: crypto.randomUUID(), conversation_id: p.conversation.id, user_id: userMsg.user_id,\n  role: 'assistant', content: reply.content, model: reply.model || null,\n  seq: Math.max(now, userMsg.seq + 1), created_at: new Date(now).toISOString(),\n};\nconst response = {\n  ok: true,\n  data: {\n    conversation_id: p.conversation.id,\n    reply: { id: assistant.id, role: 'assistant', content: assistant.content,\n             model: assistant.model, model_reason: (reply.model && p.primary_model && reply.model !== p.primary_model)\n               ? 'yedek model' : (p.route_reason || null), created_at: assistant.created_at },\n  },\n};\nreturn [{ json: { ...userMsg, response } }, { json: assistant }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "53e87894-fa31-4a1f-b28f-a0915f5c3b8d"
+      "id": "4ac7365e-504a-5436-8ba2-3c258a1aec7c"
     },
     {
       "name": "Soru: mesajları ekle",
@@ -686,7 +687,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -698,7 +699,7 @@
           "dateFields": "created_at"
         }
       },
-      "id": "cbd06164-aa73-47cd-8b7c-c069f2fed9d2"
+      "id": "39d51ddc-3c4e-5796-8e47-f1cf24f83d1b"
     },
     {
       "name": "200 Yanıt",
@@ -723,7 +724,7 @@
           }
         }
       },
-      "id": "749f0aa8-59e1-4754-82da-0f4873f68897"
+      "id": "68700413-18de-53ab-9caf-2cbf105b24bd"
     },
     {
       "name": "POST /chat/conversations",
@@ -733,14 +734,14 @@
         0,
         700
       ],
-      "webhookId": "ad5a8f49-c463-4646-9469-aebfb1ae231b",
+      "webhookId": "2c9684ee-2d8f-5ace-9cd6-ea5f8073fb36",
       "parameters": {
         "httpMethod": "POST",
         "path": "chat/conversations",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "576980f8-73d4-498b-a720-5696204da63e"
+      "id": "25b62266-d226-593b-ba39-ec93c7c91eb6"
     },
     {
       "name": "Sohbetler: token özeti",
@@ -754,7 +755,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /chat/conversations').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "33a59c51-8eba-466d-a1e6-1d493b98d969"
+      "id": "9be1db74-bb22-55a2-a356-b182d5d3de4b"
     },
     {
       "name": "Sohbetler: oturum",
@@ -767,7 +768,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -781,7 +782,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "98b39e31-15cc-445a-b1e6-d5ba3e86a92b"
+      "id": "e3414c17-456e-57d5-b7c9-a0f9c3419aae"
     },
     {
       "name": "Sohbetler: oturum geçerli mi?",
@@ -800,7 +801,7 @@
           },
           "conditions": [
             {
-              "id": "88bf2109-5853-4ad0-9e0e-48285302c23b",
+              "id": "3cb7c29e-4071-5fac-80e2-2d51f2b5d3e9",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -814,7 +815,7 @@
         },
         "options": {}
       },
-      "id": "90778256-7aaa-463f-bb4b-103c53047514"
+      "id": "0af01fca-12c7-55b4-a93f-886394630f16"
     },
     {
       "name": "Sohbetler: 401",
@@ -839,7 +840,7 @@
           }
         }
       },
-      "id": "cd9116ac-3c56-4b6c-a805-330120b0eefc"
+      "id": "8da1fba2-89e3-516f-a0c4-e3d2e6662db2"
     },
     {
       "name": "Sohbetler: filtre",
@@ -852,7 +853,7 @@
       "parameters": {
         "jsCode": "// Sohbet listesi sorgusu (isteğe bağlı ders filtresi)\nconst b = $('POST /chat/conversations').first().json.body || {};\nconst user_id = $('Sohbetler: oturum').first().json.user_id;\nconst course_id = b.course_id ? String(b.course_id).trim() : '';\nreturn [{ json: { user_id, query: course_id ? { user_id, course_id } : { user_id } } }];\n"
       },
-      "id": "56149f7f-2a09-406b-bf0e-83d75435a1ba"
+      "id": "6126ec4b-3dd7-5cc6-bb72-b990853ddb57"
     },
     {
       "name": "Sohbetler: sohbetler",
@@ -865,7 +866,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -880,7 +881,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "e2ca420a-4c5c-4398-9eb6-845ea97ad405"
+      "id": "4f460cf3-3fdb-5ef0-9d74-d27608850db3"
     },
     {
       "name": "Sohbetler: dersler",
@@ -893,7 +894,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -907,7 +908,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "dad43ba0-4822-4720-9fd6-d58ffd86b6b9"
+      "id": "b8542e02-8a8c-5f91-8e52-eed2d41255c3"
     },
     {
       "name": "Sohbetler: mesajlar",
@@ -920,7 +921,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -936,7 +937,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "ac7167f1-5943-4865-951f-f760dbb78b01"
+      "id": "d29c0a4b-db00-5a0d-b1f4-6b65074d0b31"
     },
     {
       "name": "Sohbetler: birleştir",
@@ -950,7 +951,7 @@
         "jsCode": "// Sohbetleri ders adı, mesaj sayısı ve son mesajla birleştirir.\nconst iso = (v) => (v ? new Date(v).toISOString() : null);\nconst rows = (node) => $(node).all().map((i) => i.json).filter((d) => d && d.id);\nconst courses = Object.fromEntries(rows('Sohbetler: dersler').map((c) => [c.id, c.name]));\nconst msgs = rows('Sohbetler: mesajlar');\n\nconst conversations = rows('Sohbetler: sohbetler').map((c) => {\n  const m = msgs.filter((x) => x.conversation_id === c.id).sort((a, b) => b.seq - a.seq);\n  return {\n    id: c.id,\n    title: c.title,\n    course_id: c.course_id ?? null,\n    course_name: c.course_id ? (courses[c.course_id] ?? null) : null,\n    message_count: m.length,\n    last_message: m.length ? String(m[0].content).slice(0, 120) : null,\n    updated_at: iso(c.updated_at),\n  };\n}).sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));\n\nreturn [{ json: { response: { ok: true, data: { conversations } } } }];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "8fbee001-adae-4b4f-976e-a7ef85f261dc"
+      "id": "743be270-cdc4-543e-acfe-fa897793ee50"
     },
     {
       "name": "200 Sohbet listesi",
@@ -975,7 +976,7 @@
           }
         }
       },
-      "id": "176f0bca-794c-4156-9559-de5a896cc2e4"
+      "id": "dd40f4dd-9d85-5baf-9214-be2f23a8f82b"
     },
     {
       "name": "POST /chat/history",
@@ -985,14 +986,14 @@
         0,
         1100
       ],
-      "webhookId": "9d3de519-697b-4aa5-a4a2-77cb3e5369f2",
+      "webhookId": "e1260aef-6f62-5b0a-a12c-d79b681bc987",
       "parameters": {
         "httpMethod": "POST",
         "path": "chat/history",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "4965fe57-73fe-47aa-9b44-b90ecfffded4"
+      "id": "945ee7bc-ac9d-5f00-b954-57d9e66d1ffb"
     },
     {
       "name": "Geçmiş: token özeti",
@@ -1006,7 +1007,7 @@
         "jsCode": "// Authorization: Bearer <token> başlığındaki anahtarın SHA-256 özetini çıkarır.\n// Veritabanında yalnızca özet saklanır; ham anahtar sadece istemcide bulunur.\nconst crypto = require('crypto');\nconst headers = $('POST /chat/history').first().json.headers || {};\nconst raw = String(headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();\nreturn [{\n  json: {\n    token_hash: raw ? crypto.createHash('sha256').update(raw).digest('hex') : '-',\n    now_ms: Date.now(),\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "490b04dc-5a28-4aa1-b9be-85c766a60cd9"
+      "id": "ab45834f-fedd-565c-b306-7d06e7949c9a"
     },
     {
       "name": "Geçmiş: oturum",
@@ -1019,7 +1020,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1033,7 +1034,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "f2983b1c-0f58-40da-81bd-18fc0a7575f8"
+      "id": "c4a64823-f4ce-5194-8b8d-095150e3d299"
     },
     {
       "name": "Geçmiş: oturum geçerli mi?",
@@ -1052,7 +1053,7 @@
           },
           "conditions": [
             {
-              "id": "fe9ae505-d8d6-4c63-9877-2bf4eb12a784",
+              "id": "edfd7d92-b69e-5c1a-a942-c6d9107e0a04",
               "leftValue": "={{ !!$json.user_id }}",
               "rightValue": "",
               "operator": {
@@ -1066,7 +1067,7 @@
         },
         "options": {}
       },
-      "id": "8c42361b-f5d4-4f63-8df6-6a55be2a00dc"
+      "id": "7cfa32bd-49b0-5eaa-8b2a-e091454558b3"
     },
     {
       "name": "Geçmiş: 401",
@@ -1091,7 +1092,7 @@
           }
         }
       },
-      "id": "c2e80b7a-8a47-4100-bc51-09eb3f039d8e"
+      "id": "f423b17e-bdfd-5cde-857c-faf7ada057c7"
     },
     {
       "name": "Geçmiş: sohbet",
@@ -1104,7 +1105,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1118,7 +1119,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "0bf301ab-5b39-4439-8df2-a19f53b527c8"
+      "id": "6f3be077-5bd1-5d90-9541-d1dec3a3d59b"
     },
     {
       "name": "Geçmiş: sohbet var mı?",
@@ -1137,7 +1138,7 @@
           },
           "conditions": [
             {
-              "id": "d0dafdbb-a151-403f-9d19-1bd3e9e78a6b",
+              "id": "35fdb8c2-42b9-5c8e-b33e-18fdd74621ce",
               "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
@@ -1151,7 +1152,7 @@
         },
         "options": {}
       },
-      "id": "2b763a97-4f42-4b9e-bf40-d0aab38049e5"
+      "id": "931d145d-795a-599f-b997-cbc948d40c5f"
     },
     {
       "name": "404 Sohbet yok",
@@ -1176,7 +1177,7 @@
           }
         }
       },
-      "id": "d5a61e51-6c90-4eb9-9dd4-ce1666959987"
+      "id": "b4721b4e-0e61-5582-a59e-c31cf2d749bd"
     },
     {
       "name": "Geçmiş: mesajlar",
@@ -1189,7 +1190,7 @@
       "onError": "continueErrorOutput",
       "credentials": {
         "mongoDb": {
-          "id": "FgLEfSazu2hgNgcG",
+          "id": "asistanMongoCredential",
           "name": "Asistan Mongo"
         }
       },
@@ -1205,7 +1206,7 @@
       },
       "alwaysOutputData": true,
       "executeOnce": true,
-      "id": "38e3801c-8596-444b-86e0-c5662fbaf666"
+      "id": "0614c33d-4e60-51fe-85fb-82f764a9d1e7"
     },
     {
       "name": "Geçmiş: birleştir",
@@ -1219,7 +1220,7 @@
         "jsCode": "// Bir sohbetin mesajlarını eskiden yeniye döndürür.\nconst iso = (v) => (v ? new Date(v).toISOString() : null);\nconst c = $('Geçmiş: sohbet').first().json;\nconst messages = $input.all().map((i) => i.json).filter((d) => d && d.id)\n  .sort((a, b) => a.seq - b.seq)\n  .map((m) => ({ id: m.id, role: m.role, content: m.content, model: m.model ?? null, created_at: iso(m.created_at) }));\nreturn [{\n  json: {\n    response: {\n      ok: true,\n      data: { conversation: { id: c.id, title: c.title, course_id: c.course_id ?? null }, messages },\n    },\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
-      "id": "00c7d278-3e0a-4a0c-a1f4-bf5f9458094e"
+      "id": "1c0c53de-b2e9-5354-ace9-2815358eb8e1"
     },
     {
       "name": "200 Sohbet geçmişi",
@@ -1244,7 +1245,7 @@
           }
         }
       },
-      "id": "a0be17b7-e1b4-490d-90c7-c54fc6ca97b8"
+      "id": "96e37675-7dcf-5773-86ba-2829838d3407"
     }
   ],
   "connections": {

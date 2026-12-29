@@ -1,6 +1,5 @@
 """Tüm n8n workflow JSON'larını üretir: python tools/n8n-gen/build.py
-Çıktı: n8n/workflows/*.json (credential kimliği yer tutucudur; içe aktarmadan önce
-scripts/set-credential-id.ps1 ile kendi credential kimliğinizi yazın)."""
+Çıktı: n8n/workflows/*.json. docker compose bu dosyaları n8n/init.sh ile n8n'e yükler."""
 import os
 import subprocess
 import sys

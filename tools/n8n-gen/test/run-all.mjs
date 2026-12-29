@@ -10,6 +10,7 @@ const suites = [
   ['sim_test3.mjs', 'Öneri kuralları, soru kalitesi, dengeli şıklar'],
   ['sim_test4.mjs', 'Ders düzenle/sil, otomatik model, geçmiş analizi, istatistik, hap bilgi'],
   ['sim_test5.mjs', 'PDF yükleme, not silme'],
+  ['sim_test6.mjs', 'Model seçiminde sözcük sınırı, kod bloklarının korunması'],
 ];
 let failed = 0;
 for (const [file, title] of suites) {
