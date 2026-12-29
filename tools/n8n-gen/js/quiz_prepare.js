@@ -52,7 +52,9 @@ const low = n.content.toLocaleLowerCase('tr');
 const symbolRatio = (n.content.match(/[=^+*/×÷√∫<>]/g) || []).length / Math.max(n.content.length, 1);
 const hits = ['türev', 'integral', 'limit', 'denklem', 'matris', 'olasılık', 'fonksiyon', 'formül', 'algoritma', 'kod']
   .filter((w) => low.includes(w)).length;
-const route = symbolRatio > 0.01 || hits >= 2 ? 'reasoning' : 'text';
+// Uzun bir metinde birkaç formül oranı düşük tutar (ör. Ohm yasası), bu yüzden eşitlikler ayrıca sayılır
+const equations = (n.content.match(/[\p{L}\d)']\s*=\s*[-\p{L}\d(√]/gu) || []).length;
+const route = symbolRatio > 0.01 || hits >= 2 || equations >= 2 ? 'reasoning' : 'text';
 
 return [{
   json: {

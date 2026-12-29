@@ -1,0 +1,497 @@
+[
+ {
+  "model": "gemma3:4b",
+  "item": "Türev kuralları",
+  "run": 1,
+  "question": "Aşağıdakilerden hangisi türev kavramının temel tanımıyla en iyi şekilde ilişkilidir?",
+  "marked": "Fonksiyonun değişim oranını ölçer.",
+  "problem": "birden çok doğru şık",
+  "why": "Teğetin eğimi de türevin tanımıdır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Türev kuralları",
+  "run": 1,
+  "question": "Çarpım kuralına göre (f·g)' = f'·g + f·g' ifadesi neyi ifade eder?",
+  "marked": "f'nin g'ye göre türevini ve g'nin f'ye göre türevini.",
+  "problem": "yanlış anahtar",
+  "why": "İfade, çarpımın türevidir."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "run": 1,
+  "question": "Ohm yasası hangi fiziksel ilişkiyi ifade eder?",
+  "marked": "Gerilim, akımın çarpımına eşittir.",
+  "problem": "anlaşılmaz",
+  "why": "\"Gerilim, akımın çarpımına eşittir\": direnç eksik."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "run": 1,
+  "question": "Paralel bağlı iki direncin eşdeğer direncini hesaplarken hangi bilgi kullanılır?",
+  "marked": "Dirençlerin çarpımı.",
+  "problem": "birden çok doğru şık",
+  "why": "Hesapta hem çarpım hem toplam kullanılır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Fotosentez",
+  "run": 1,
+  "question": "Klorofilin hangi renkleri soğurur?",
+  "marked": "Yeşil ve mavi",
+  "problem": "yanlış anahtar",
+  "why": "Klorofil yeşili değil, kırmızı ve maviyi soğurur."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Mitoz ve mayoz",
+  "run": 1,
+  "question": "Aşağıdakilerden hangisi mitozun temel işlevlerinden biridir?",
+  "marked": "Yaraları onarmayı sağlama",
+  "problem": "birden çok doğru şık",
+  "why": "Hücre sayısını artırma da mitozun işlevidir."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Süreçler ve iş parçacıkları",
+  "run": 1,
+  "question": "Aşağıdakilerden hangisi bir sürecin özelliklerinden biri değildir?",
+  "marked": "Belleği ve açık dosyaları paylaşır",
+  "problem": "birden çok doğru şık",
+  "why": "Üç şık da iş parçacığının özelliği."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "A ve B olayları bağımsız ise, P(A|B) olasılığı nasıl bulunur?",
+  "marked": "P(A)·P(B) ile",
+  "problem": "yanlış anahtar",
+  "why": "Bağımsızlıkta P(A|B) = P(A); şıklarda yok."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "Sağlıklı kişilerde yanlış pozitif oranı yüzde 9 ise, bu oran neyi ifade eder?",
+  "marked": "Testin hasta kişide pozitif sonuç verme olasılığı",
+  "problem": "yanlış anahtar",
+  "why": "Yanlış pozitif, sağlıklı kişide pozitif sonuçtur."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "Bayes teoremi, hangi durumu anlamamıza yardımcı olur?",
+  "marked": "Hastalık nadir olduğunda pozitif bir testin tek başına yeterli olmadığını gösterir",
+  "problem": "birden çok doğru şık",
+  "why": "Olasılık hesaplamayı sağlaması da doğru."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Arz ve talep",
+  "run": 1,
+  "question": "Arz yasasına göre, bir malın fiyatı arttığında ne olur?",
+  "marked": "Arz edilen miktar azalır",
+  "problem": "yanlış anahtar",
+  "why": "Fiyat artınca arz edilen miktar artar."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Arz ve talep",
+  "run": 1,
+  "question": "Talemin fiyat esnekliğini hesaplarken hangi oranı kullanırız?",
+  "marked": "Fiyattaki yüzde değişimi / Miktardaki yüzde değişimi",
+  "problem": "yanlış anahtar",
+  "why": "Oran ters."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki cümlelerin hangisinde ‘de’ bağlacı doğru kullanılmıştır?",
+  "marked": "Ben de yemek yedim.",
+  "problem": "birden çok doğru şık",
+  "why": "\"de\" dört şıkta da doğru yazılmış."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki ifadelerden hangisinde bulunma durumu eki '-de' doğru kullanılmıştır?",
+  "marked": "Kitap çantada.",
+  "problem": "birden çok doğru şık",
+  "why": "Dört şık da doğru."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki cümlelerin hangisinde ‘ki’ bağlacı doğru kullanılmıştır?",
+  "marked": "Duydum ki gitmişsin.",
+  "problem": "birden çok doğru şık",
+  "why": "\"Duydum ki gitmişsiniz.\" de doğru."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki kelimelerden hangisi kalıplaşmış bir sözcük olup bitişik yazılması gerekir?",
+  "marked": "Her şey",
+  "problem": "yanlış anahtar",
+  "why": "\"Her şey\" ayrı yazılır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki cümlelerin hangisinde soru eki ‘mi’ doğru kullanılmıştır?",
+  "marked": "Geliyor musun?",
+  "problem": "birden çok doğru şık",
+  "why": "\"Geliyor musunuz?\" da doğru."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Türev kuralları",
+  "run": 2,
+  "question": "Aşağıdakilerden hangisi türevin temel tanımını en iyi şekilde ifade eder?",
+  "marked": "Bir fonksiyonun belirli bir noktadaki değişim hızını gösterir.",
+  "problem": "birden çok doğru şık",
+  "why": "Teğetin eğimi de türevin tanımıdır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Türev kuralları",
+  "run": 2,
+  "question": "Çarpım kuralını uygulayarak (3x+1)^2 fonksiyonunun türevini hesaplarken hangi ifade doğru bir şekilde kullanılır?",
+  "marked": "f'(x) = 6x, g'(x) = 2(3x+1)",
+  "problem": "yanlış anahtar",
+  "why": "Doğru ifade şıklarda yok."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "run": 2,
+  "question": "Ohm yasası hangi fiziksel ilişkiyi ifade eder?",
+  "marked": "Gerilim, akımın çarpımına eşittir",
+  "problem": "anlaşılmaz",
+  "why": "\"Gerilim, akımın çarpımına eşittir\": direnç eksik."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "run": 2,
+  "question": "Paralel bağlı iki direncin eşdeğer direnci nasıl hesaplanır?",
+  "marked": "Dirençlerin çarpımı",
+  "problem": "yanlış anahtar",
+  "why": "Çarpım tek başına yetmez, toplama bölünür."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "run": 2,
+  "question": "Kirchhoff'un gerilim yasası hangi duruma işaret eder?",
+  "marked": "Düğüm noktalarındaki gerilimler toplamı sıfırdır",
+  "problem": "yanlış anahtar",
+  "why": "Yasa düğüm için değil, kapalı çevre içindir."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Fotosentez",
+  "run": 2,
+  "question": "Işığa bağımlı tepkimeler hangi organelde gerçekleşir?",
+  "marked": "Tilakoit zarda",
+  "problem": "birden çok doğru şık",
+  "why": "Organel kloroplasttır; o da şıklarda var."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Mitoz ve mayoz",
+  "run": 2,
+  "question": "Mayoz bölünme sürecinde kromozom sayısının azalmasının temel nedeni nedir?",
+  "marked": "Kromozomların birbirine yapışması",
+  "problem": "yanlış anahtar",
+  "why": "Neden, homolog kromozomların ayrılmasıdır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Mitoz ve mayoz",
+  "run": 2,
+  "question": "İnsanda vücut hücreleri ile üreme hücreleri arasındaki kromozom sayısı farkı nedir?",
+  "marked": "46",
+  "problem": "yanlış anahtar",
+  "why": "Fark 46 değil, 23."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Süreçler ve iş parçacıkları",
+  "run": 2,
+  "question": "İş parçacıkları arasında geçiş yapmanın, süreçler arasında geçiş yapmaktan daha ucuz olmasının nedeni nedir?",
+  "marked": "İş parçacıkları kendi yığınlarını ve program sayacını kullanır",
+  "problem": "yanlış anahtar",
+  "why": "Neden, belleğin paylaşılmasıdır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "SQL sorguları",
+  "run": 2,
+  "question": "Aşağıdakilerden hangisi INNER JOIN'in temel işlevidir?",
+  "marked": "İki tabloda bulunan tüm satırları getirir.",
+  "problem": "yanlış anahtar",
+  "why": "INNER JOIN tüm satırları değil, eşleşenleri getirir."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "Verilen notlara göre, bir testin sonuçları hangi faktöre bağlı olarak değişebilir?",
+  "marked": "Testin özgüllüğüne",
+  "problem": "birden çok doğru şık",
+  "why": "Duyarlılık da sonucu etkiler."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "Bir hastalığın görülme sıklığı %1 iken, testin hasta kişilerde %90 olasılıkla pozitif çıkması ne anlama gelir?",
+  "marked": "Testin düşük özgüllük değerine sahip olduğunu gösterir",
+  "problem": "yanlış anahtar",
+  "why": "Yüksek duyarlılığı gösterir."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki cümlelerden hangisinde ‘de’ bağlacı doğru kullanılmıştır?",
+  "marked": "O da gelmek istedi.",
+  "problem": "birden çok doğru şık",
+  "why": "\"sonucunda da\" da doğru."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki kelimelerden hangisi bitişik yazılması gereken kelimelerden biridir?",
+  "marked": "Sanki bir rüya.",
+  "problem": "birden çok doğru şık",
+  "why": "Oysaki ve belki de bitişik yazılır."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki cümlelerden hangisinde ‘mi’ eki doğru kullanılmıştır?",
+  "marked": "Geliyor musun?",
+  "problem": "birden çok doğru şık",
+  "why": "Dört şıkta da \"mi\" doğru yazılmış."
+ },
+ {
+  "model": "gemma3:4b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki kelimelerden hangisi ayrı yazılması gereken kelimelerden biridir?",
+  "marked": "Her şey mümkün.",
+  "problem": "birden çok doğru şık",
+  "why": "Üç şıkta \"şey\" ayrı yazılmış."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Mitoz ve mayoz",
+  "run": 1,
+  "question": "Mitoz ve mayoz arasındaki temel fark nedir?",
+  "marked": "Kromozom sayısı yarıya iner, dört hücre oluşur",
+  "problem": "anlaşılmaz",
+  "why": "Şıklar farkı değil, bölünmelerden birini anlatıyor."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Süreçler ve iş parçacıkları",
+  "run": 1,
+  "question": "Round Robin zamanlamasında zaman diliminin neye bağlı olarak ayarlanmalı?",
+  "marked": "İş parçacıklarının gereksinimlerine",
+  "problem": "yanlış anahtar",
+  "why": "Notta geçen etken geçiş maliyetidir."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "Bir hastalığın görülme sıklığı yüzde 1 olsun. Test, hasta kişilerde yüzde 90 olasılıkla pozitif çıksın. Sağlıklı kişilerde yanlış pozitif oranı yüzde 9 olsun. Testi pozitif çıkan bir kişinin gerçekten hasta olma olasılığı nedir?",
+  "marked": "Yüzde 9,09",
+  "problem": "yanlış anahtar",
+  "why": "Nottaki değer yaklaşık yüzde 9."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "Bir hastalığın görülme sıklığı ve test sonuçları verildiğinde, bir test pozitif çıkan bir kişinin gerçekten hasta olma olasılığı nedir? Bu durumda test pozitif sonuçlarının sadece hastalık olma durumundan kaynaklanmadığı gösterilir.",
+  "marked": "Hayır",
+  "problem": "anlaşılmaz",
+  "why": "Soru ile şıklar uyuşmuyor."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Arz ve talep",
+  "run": 1,
+  "question": "İkame malları arasındaki ilişki nedir?",
+  "marked": "Talep artar, arz azalır",
+  "problem": "yanlış anahtar",
+  "why": "İkame mallarda birinin fiyatı artınca diğerinin talebi artar."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Arz ve talep",
+  "run": 1,
+  "question": "Tamamlayıcı malları arasındaki ilişki nedir?",
+  "marked": "Talep azalır, arz azalır",
+  "problem": "yanlış anahtar",
+  "why": "Tamamlayıcı mallarda birinin fiyatı artınca diğerinin talebi azalır."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Arz ve talep",
+  "run": 1,
+  "question": "Talebin fiyat esnekliği nedir?",
+  "marked": "Fiyattaki yüzde değişimin miktardaki yüzde değişime oranı",
+  "problem": "yanlış anahtar",
+  "why": "Oran ters."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Bağlaç olan 'ki' hangi durumlarda bitişik yazılır?",
+  "marked": "Sıfat yapan '-ki' ile bitişik yazılan kelimeler",
+  "problem": "yanlış anahtar",
+  "why": "Sıfat yapan \"-ki\" bağlaç değildir."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Bağlaç olan 'de' hangi durumda ayrı yazılır?",
+  "marked": "Ben de geldim.",
+  "problem": "anlaşılmaz",
+  "why": "Şık, sorulan durumu değil bir örneği veriyor."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Türev kuralları",
+  "run": 2,
+  "question": "f(x) = 3x + 2 ve g(x) = x^2 fonksiyonlarının çarpımının türevi nasıl hesaplanır?",
+  "marked": "(3x + 2)·2x + (3x + 2)·x^2",
+  "problem": "yanlış anahtar",
+  "why": "Doğrusu 3·x^2 + (3x + 2)·2x; şıklarda yok."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Fotosentez",
+  "run": 2,
+  "question": "Fotosentez hızını hangi faktörler etkiler?",
+  "marked": "Işık şiddeti, karbondioksit derişimi, ve sıcaklık",
+  "problem": "birden çok doğru şık",
+  "why": "Dört şıktaki etkenlerin hepsi doğru."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Mitoz ve mayoz",
+  "run": 2,
+  "question": "Mitozun hangi süreçlerden oluşur?",
+  "marked": "Profaz, Metafaz, Anafaz, Telofaz",
+  "problem": "birden çok doğru şık",
+  "why": "Şıklar aynı evrelerin Türkçe ve İngilizce adları."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Süreçler ve iş parçacıkları",
+  "run": 2,
+  "question": "Kilitlenme (deadlock) durumunun oluşması için hangi koşullardan en az biri sağlanmamalıdır?",
+  "marked": "Kaynakların zorla geri alınamaması",
+  "problem": "birden çok doğru şık",
+  "why": "Dört şık da kilitlenme koşulu."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "Aşağıdakilerden hangisi P(A|B) = P(B|A)·P(A) / P(B) ifadesinin bir örneğidir?",
+  "marked": "Bir hastalığın görülme sıklığı %1 ve hastalığa sahip olma olasılığı %90 olan bir testi pozitif çıkan bir kişinin gerçekten hastalıktan olma olasılığı %0.009.",
+  "problem": "yanlış anahtar",
+  "why": "Doğrusu yüzde 9."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "B ve A olaylarının bağımlı olduğunda P(A|B) hesaplamak için hangi formül kullanılır?",
+  "marked": "P(B|A)·P(A) / P(B)",
+  "problem": "birden çok doğru şık",
+  "why": "P(A ve B) / P(B) de doğru."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "Bir hastalığın görülme sıklığı %1 ve hastalığa sahip olma olasılığı %90 olan bir testi pozitif çıkan bir kişinin gerçekten hastalıktan olma olasılığı nedir?",
+  "marked": "%0.009",
+  "problem": "yanlış anahtar",
+  "why": "Doğrusu yüzde 9."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Arz ve talep",
+  "run": 2,
+  "question": "Malın kendi fiyatı değişken olunca eğri üzerinde hangi hareket olur?",
+  "marked": "Sağa doğru",
+  "problem": "anlaşılmaz",
+  "why": "Yön, fiyatın artıp azalmasına bağlı."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Bağlaç olan",
+  "marked": "de -",
+  "problem": "anlaşılmaz",
+  "why": "Soru yarım."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Sıfat yapan eki olan",
+  "marked": "-ki -",
+  "problem": "anlaşılmaz",
+  "why": "Soru yarım."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Belki, çünkü, sanki, oysaki, mademki, hâlbuki ve illaki sözcükleri",
+  "marked": "bitişik yazılır -",
+  "problem": "birden çok doğru şık",
+  "why": "İki şık aynı anlamda."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Soru eki olan",
+  "marked": "mi -",
+  "problem": "anlaşılmaz",
+  "why": "Soru yarım."
+ },
+ {
+  "model": "qwen2.5:7b",
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Bitişik yazılmayan eki olan",
+  "marked": "-şey -",
+  "problem": "birden çok doğru şık",
+  "why": "\"şey\" ve \"mi\" ayrı yazılır."
+ }
+]

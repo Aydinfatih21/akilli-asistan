@@ -146,6 +146,9 @@ class ResultScreen extends StatelessWidget {
 
           // ---------------------------------------------------------- soru soru
           Text('Soru soru inceleme', style: tt.titleMedium),
+          const SizedBox(height: 4),
+          Text('Soruları yapay zekâ yazdı, cevap anahtarı hatalı olabilir. Emin olamadığında notuna bak.',
+              style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 8),
           for (final q in quiz.questions)
             if (byId[q.id] != null) _ReviewCard(question: q, result: byId[q.id]!),

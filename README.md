@@ -29,9 +29,9 @@ flowchart LR
 Models with 4 to 7 billion parameters fit on a laptop, but their output cannot be trusted. Most of the work in this project
 deals with that.
 
-- **Every reply is checked in code.** The model gets a JSON schema, but that does not stop it from writing Chinese characters
-  in a Turkish sentence, repeating an option or giving away the answer in the question. Each question is checked on its own.
-  The model writes two more than needed, so one bad question does not waste the whole test.
+- **Every reply is checked in code.** The model gets a JSON schema, but that does not stop it from repeating a question,
+  marking an answer that is not among the options or slipping into Chinese. Each question is checked on its own. The model
+  writes two more than needed, so one bad question does not waste the whole test.
 - **There is always a way out.** The third attempt uses the other model. If the advice still fails, a rule-based text takes its
   place, so the student gets a score even when Ollama is down.
 - **Code does the counting.** Grading, weak topics and statistics never touch the model. Correct answers stay on the server
@@ -39,13 +39,31 @@ deals with that.
 - **The question picks the model.** Maths and code go to `qwen2.5:7b`, explanations in Turkish to `gemma3:4b`. The app shows
   which model answered and why.
 
-<!-- evaluation -->
+## How good is the output?
+
+Both models worked through ten study notes and ten chat questions, twice each, with the prompts and checks of the app
+([inputs, outputs and verdicts](tools/n8n-gen/eval)).
+
+| | `gemma3:4b` | `qwen2.5:7b` |
+|---|---|---|
+| Summaries, tests and chat replies that passed the checks at once | 59 of 60 | 59 of 60 |
+| Passed within three attempts | 60 of 60 | 60 of 60 |
+| Single test questions removed by the checks | 10 of 110 | 10 of 112 |
+| **Accepted test questions that are really sound** | **67 of 100** | **78 of 100** |
+
+The last row matters most. The form is nearly always right, yet more than a quarter of the accepted questions have a wrong
+answer key, a second correct option or no clear meaning. Code cannot see that. Questions about dates in history were all
+sound, questions about spelling rules almost never. On notes with formulas `qwen2.5:7b` did better (24 of 30 against 16 of 30),
+so the app sends those to it. The result screen now tells students that the answer key can be wrong.
+
+Claude, the AI assistant used in this project, compared all 200 questions with their notes
+([list of faulty questions](tools/n8n-gen/eval/faulty.json)). No human expert has checked these verdicts.
 
 ## Tests
 
 | What | How | Size |
 |---|---|---|
-| n8n workflows | A small simulator runs the workflow files with their real JavaScript, an in-memory database and scripted model replies | 174 scenarios |
+| n8n workflows | A small simulator runs the workflow files with their real JavaScript, an in-memory database and scripted model replies | 176 scenarios |
 | Whole system | Real n8n and MongoDB in Docker, with only the language model replaced: accounts, chat, notes, PDF upload, tests, error codes | 44 checks |
 | Flutter app | HTTP client, Markdown view, data models | 20 tests |
 
@@ -82,7 +100,8 @@ docs/                    API contract, model comparison, sample notes (Turkish)
 
 ## Limits
 
-- The checks look at form and language. They cannot tell whether a well-formed question has the right answer key.
+- About one in four generated questions is faulty, see above. A next step would be to let the other model solve each question
+  and to drop those where the answers differ.
 - The setup is for one computer: plain HTTP, no rate limits, no backups.
 - PDF upload reads selectable text only. Scanned pages need OCR, which is not included.
 - Notes are passed to the chat as text, up to 6,000 characters per course. There is no search over larger collections.

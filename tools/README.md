@@ -12,11 +12,13 @@
 | `js/*.js` | Code düğümlerinin JavaScript'i (doğrulama, prompt, puanlama, öneri, istatistik) |
 | `test/sim.mjs` | Mini n8n simülatörü: workflow JSON'larını gerçek Code düğümü kodu ve ifadelerle, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırır |
 | `test/fake_ollama.mjs` | Sahte model yanıtları; simülatör ve GitHub'daki uçtan uca test kullanır |
-| `test/sim_test*.mjs` | 173 senaryo |
+| `test/sim_test*.mjs` | 176 senaryo |
+| `eval/` | Gerçek modellerle ölçüm: notlar ve sorular, çalıştırıcı, bütün çıktılar, hatalı soruların listesi |
 
 ```bash
 python tools/n8n-gen/build.py          # n8n/workflows/*.json dosyalarını üretir
-node tools/n8n-gen/test/run-all.mjs    # 173 senaryoyu çalıştırır
+node tools/n8n-gen/test/run-all.mjs    # 176 senaryoyu çalıştırır
+node tools/n8n-gen/eval/report.mjs     # kayıtlı ölçümün tablolarını basar
 ```
 
 Gereksinimler: Python 3.10+, Node.js 18+ (ek paket gerekmez).

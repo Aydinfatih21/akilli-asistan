@@ -150,7 +150,7 @@ Ayarlar → Gelişmiş'ten model elle de seçilebilir.
 ### n8n iş akışları koddan üretilir
 
 Workflow JSON'ları elle değil, [tools/n8n-gen](tools/n8n-gen) altındaki Python üreticilerle oluşturulur;
-Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 174 senaryoyla** ve
+Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 176 senaryoyla** ve
 GitHub'da **gerçek n8n ile MongoDB üzerinde** otomatik test edilir (bkz. [Testler](#testler)). Kimlikler addan
 türetildiği için kaynak değişmediyse üretilen dosyalar da değişmez.
 
@@ -208,7 +208,7 @@ Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna izin verin ve uygulamay
 
 | Katman | Nasıl | Kapsam |
 |---|---|---|
-| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 174 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, silme, PDF) |
+| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 176 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, silme, PDF) |
 | Uçtan uca | `scripts/*.ps1` | 44 kontrol: çalışan sistem üzerinde kayıt, dersler, sohbet, not → özet → test → değerlendirme, PDF ve hata kodları |
 | Flutter | `cd mobile && flutter test` | 20 test: HTTP istemcisi (oturum, hata, zaman aşımı), Markdown görüntüleyici, JSON → model dönüşümleri |
 | Gerçek modeller | `node tools/n8n-gen/eval/run.mjs` | Model çıktısının doğrulamadan geçme oranı ([sonuçlar](docs/model-karsilastirma.md)) |
@@ -233,7 +233,7 @@ akilli-asistan/
 ## Bilinen sınırlamalar
 
 - Yerel geliştirme kurulumudur: HTTP (HTTPS değil), tek makine; üretim için TLS, hız sınırlama ve yedekleme gerekir.
-- Küçük yerel modeller her zaman kusursuz değildir; doğrulama ve yeniden deneme hataların çoğunu kullanıcıya yansıtmadan yakalar, ama içerik doğruluğu garanti değildir.
+- **Üretilen test sorularının yaklaşık dörtte biri hatalıdır.** Kod denetimi biçimi ve dili yakalar, içeriği yakalayamaz: denetimden geçen 200 sorunun 145'i gerçekten doğruydu ([ölçüm](docs/model-karsilastirma.md)). Sonuç ekranı öğrenciyi bu konuda uyarır.
 - PDF'ten yalnızca seçilebilir metin okunur; taranmış (resim) PDF'ler için OCR yoktur.
 
 ## Hazırlayan
