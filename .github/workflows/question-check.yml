@@ -1,0 +1,54 @@
+# Lets a model solve the stored test questions without the answer key (see docs/model-karsilastirma.md).
+# To measure again, push a branch whose name starts with check/. The answers are committed to that branch.
+name: question check
+on:
+  push:
+    branches: ["check/**"]
+    paths: ["tools/n8n-gen/eval/solve.mjs", ".github/workflows/question-check.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: question-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  solve:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["gemma3:4b", "qwen2.5:7b"]
+        format: [tek, hepsi, gerekce]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start Ollama and download the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 120 sh -c 'until ollama list > /dev/null 2>&1; do sleep 1; done'
+          ollama pull "${{ matrix.model }}"
+      - run: node tools/n8n-gen/eval/solve.mjs "${{ matrix.model }}" ${{ matrix.format }} solved-${{ strategy.job-index }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solved-${{ strategy.job-index }}
+          path: solved-*.json
+  collect:
+    needs: solve
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          merge-multiple: true
+      - name: Commit the answers
+        run: |
+          jq -s 'add' /tmp/parts/*.json | jq -c '.[]' | jq -s '.' --indent 1 > tools/n8n-gen/eval/solved.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/n8n-gen/eval/solved.json
+          git commit -m "Answers of question check ${{ github.run_id }}"
+          git push
