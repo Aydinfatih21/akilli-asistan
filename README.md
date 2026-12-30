@@ -50,7 +50,7 @@ Both models worked through ten study notes and ten chat questions, twice each, w
 | Passed within three attempts | 60 of 60 | 60 of 60 |
 | Single test questions removed by the checks | 10 of 110 | 10 of 112 |
 | Test questions that pass the checks and are really sound | 67 of 100 | 78 of 100 |
-| **After every question is solved a second time** | **58 of 71** | **74 of 80** |
+| The same questions after a second solution | 58 of 71 | 74 of 80 |
 
 The form is nearly always right, yet more than a quarter of the accepted questions had a wrong answer key, a second correct
 option or no clear meaning. Checks on the form cannot see that, so the app now lets `qwen2.5:7b` solve every question again
@@ -66,16 +66,20 @@ only if that is exactly the option in the key. If too few are left, rejected one
 
 Twelve rules were compared ([full table](docs/model-karsilastirma.md), Turkish). The rule was chosen on the first half, by sound minus
 faulty questions left, and tested on the second. It removes 36 of the 55 faulty questions and loses 13 of the 145 sound ones.
-Asking both models is stricter, but throws away half of all questions. These numbers come from questions generated before the
-change; tests made with the new step have not been judged again.
+Asking both models is stricter, but throws away half of all questions.
 
-Questions about dates in history were all
-sound, questions about spelling rules almost never, not even after the second solution (4 of 11). On notes with formulas `qwen2.5:7b` did better (24 of 30 against 16 of 30),
-so the app sends those to it. The result screen tells students that the answer key can be wrong.
+**In use the gain is much smaller.** The app then wrote 20 complete tests with the new step, and 79 of the 100 questions were sound.
+Before the change it was 75 of 100 with the same choice of models, so the difference may be chance. The second solution had
+approved 18 of the 21 faulty questions in these tests: the solver tends to accept what a similar model finds plausible, above all in probability and spelling.
+A model that cannot write a sound question is a weak judge of one.
 
-Claude, the AI assistant used in this project, compared all 200 questions with their notes
-([list of faulty questions](tools/n8n-gen/eval/faulty.json)). No human expert has checked these verdicts, and ten notes are a
-small sample.
+In the first 200 questions, those about dates in history were all sound. Those about spelling rules almost never were, and the
+second solution does not change that (3 of 10 in the new tests). On notes with formulas `qwen2.5:7b` did better (24 of 30 against
+16 of 30), so the app sends those to it. The result screen tells students that the answer key can be wrong.
+
+Claude, the AI assistant used in this project, compared all 300 questions with their notes, the last 100 without seeing the result
+of the second solution (faulty ones: [first 200](tools/n8n-gen/eval/faulty.json),
+[new tests](tools/n8n-gen/eval/faulty_new_tests.json)). No human expert has checked these verdicts, and ten notes are a small sample.
 
 ## Tests
 
@@ -118,7 +122,8 @@ docs/                    API contract, model comparison, sample notes (Turkish)
 
 ## Limits
 
-- About one in eight questions in a test is probably still faulty, see above, and far more on notes about spelling.
+- About one in five questions in a test is still faulty, see above, and most of those are about spelling or probability. A larger
+  model for the second solution is the next thing to try.
 - The setup is for one computer: plain HTTP, no rate limits, no backups.
 - PDF upload reads selectable text only. Scanned pages need OCR, which is not included.
 - Notes are passed to the chat as text, up to 6,000 characters per course. There is no search over larger collections.

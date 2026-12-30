@@ -1,0 +1,1848 @@
+[
+ {
+  "task": "test",
+  "item": "Türev kuralları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "qwen2.5:7b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   360,
+   33,
+   17,
+   23,
+   13,
+   18,
+   10,
+   16,
+   29
+  ],
+  "output": [
+   {
+    "question": "Aşağıdaki fonksiyonların türevlerinden hangisi x^4 fonksiyonun türevi olabilir?",
+    "options": [
+     "4x^3",
+     "3x^4",
+     "x^5",
+     "2x^4"
+    ],
+    "correct_index": 0,
+    "explanation": "Kuvvet kuralı f(x) = x^n ise f'(x) = n·x^(n-1) olduğundan, x^4 fonksiyonunun türevi 4·x^(4-1) = 4x^3 olur.",
+    "topic": "Kuvvet kuralı",
+    "checked": true
+   },
+   {
+    "question": "Hangi kuralın (f/g)' = (f'·g - f·g') / g^2 denklemini kullanır?",
+    "options": [
+     "Toplam kuralı",
+     "Zincir kuralı",
+     "Çarpım kuralı",
+     "Bölüm kuralı"
+    ],
+    "correct_index": 3,
+    "explanation": "Verilen denklem, bölme kuralının formülü olup, (f/g)' = (f'·g - f·g') / g^2 eşitliği ile ifade edilir.",
+    "topic": "Bölüm kuralı",
+    "checked": true
+   },
+   {
+    "question": "Hangi kuralın (3x+1)^2 fonksiyonunun türevini 6·(3x+1) olarak bulmamızı sağlar?",
+    "options": [
+     "Çarpım kuralı",
+     "Bölüm kuralı",
+     "Zincir kuralı",
+     "Toplam kuralı"
+    ],
+    "correct_index": 2,
+    "explanation": "Verilen fonksiyonun türevi, zincir kuralı kullanılarak 2·(3x+1)·3 = 6·(3x+1) olarak bulunur.",
+    "topic": "Zincir kuralı",
+    "checked": true
+   },
+   {
+    "question": "Türevin sıfır olduğu noktalar hangi durumlar için adaylardır?",
+    "options": [
+     "Fonksiyonun grafiğinin çizimi",
+     "Fonksiyonun teğet çizgisi bulma",
+     "Fonksiyonun artma ya da azalma durumları",
+     "Yerel maksimum ya da yerel minimum"
+    ],
+    "correct_index": 3,
+    "explanation": "Türevin sıfır olduğu noktalar, fonksiyonun yerel maksimum ya da yerel minimum olabileceği noktalar olabilir.",
+    "topic": "Türevin sıfır olduğu noktalar",
+    "checked": true
+   },
+   {
+    "question": "Hangi kuralın f(x) = x^n ise f'(x) = n·x^(n-1) denklemini kullanır?",
+    "options": [
+     "Bölüm kuralı",
+     "Kuvvet kuralı",
+     "Toplam kuralı",
+     "Çarpım kuralı"
+    ],
+    "correct_index": 1,
+    "explanation": "Verilen denklem, kuvvet kuralının formülü olup, f(x) = x^n ise f'(x) = n·x^(n-1) eşitliği ile ifade edilir.",
+    "topic": "Kuvvet kuralı",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "qwen2.5:7b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   279,
+   23,
+   18,
+   12,
+   20,
+   16,
+   20,
+   18,
+   10
+  ],
+  "output": [
+   {
+    "question": "Ohm yasasına göre, gerilimin birimi hangisidir?",
+    "options": [
+     "Ampere",
+     "Volt",
+     "Ohm",
+     "Joule"
+    ],
+    "correct_index": 1,
+    "explanation": "Ohm yasasına göre, gerilimin birimi volt'tur.",
+    "topic": "Ohm Yasası",
+    "checked": true
+   },
+   {
+    "question": "Seri bağlı iki 10 ohm direncin eşdeğeri kaç ohmdur?",
+    "options": [
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "correct_index": 2,
+    "explanation": "Seri bağlı dirençlerin toplamı, eşdeğeri olur.",
+    "topic": "Seri Bağlı Dirençler",
+    "checked": true
+   },
+   {
+    "question": "Paralel bağlı iki 10 ohm direncin eşdeğeri kaç ohmdur?",
+    "options": [
+     "30",
+     "10",
+     "20",
+     "5"
+    ],
+    "correct_index": 3,
+    "explanation": "Paralel bağlı iki 10 ohm direncin eşdeğeri 5 ohmdur.",
+    "topic": "Paralel Bağlı Dirençler",
+    "checked": true
+   },
+   {
+    "question": "Kirchhoff'un akım yasasına göre, bir düğüme giren akımların toplamı hangisine eşittir?",
+    "options": [
+     "Düğümünden giren akımların farkına",
+     "Düğümünden çıkan akımların farkına",
+     "Düğümünden çıkan akımların toplamına",
+     "Düğümünden giren akımların toplamına"
+    ],
+    "correct_index": 2,
+    "explanation": "Kirchhoff'un akım yasasına göre, bir düğüme giren akımların toplamı, düğümden çıkan akımların toplamına eşittir.",
+    "topic": "Kirchhoff'un Akım Yasası",
+    "checked": true
+   },
+   {
+    "question": "Kirchhoff'un gerilim yasasına göre, kapalı bir çevredeki gerilimlerin cebirsel toplamı nedir?",
+    "options": [
+     "Sıfır",
+     "Negatif",
+     "Birim",
+     "Pozitif"
+    ],
+    "correct_index": 0,
+    "explanation": "Kirchhoff'un gerilim yasasına göre, kapalı bir çevredeki gerilimlerin cebirsel toplamı sıfırdır.",
+    "topic": "Kirchhoff'un Gerilim Yasası",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Fotosentez",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   176,
+   23,
+   18,
+   16,
+   21,
+   11,
+   12,
+   14,
+   16
+  ],
+  "output": [
+   {
+    "question": "Fotosentez olayının temel amacı nedir?",
+    "options": [
+     "Işık enerjisini kimyasal enerjiye dönüştürmek",
+     "Besin üretmek",
+     "Enerji depolamak",
+     "Kimyasal enerjiyi ışık enerjisine dönüştürmek"
+    ],
+    "correct_index": 0,
+    "explanation": "Fotosentez, bitkilerin ışık enerjisini kullanarak kimyasal enerjiye dönüştürmesiyle tanımlanır.",
+    "topic": "Fotosentezin amacı",
+    "checked": true
+   },
+   {
+    "question": "Işığa bağımlı tepkimeler hangi yapıda gerçekleşir?",
+    "options": [
+     "Stromada",
+     "Tilakoit zarda",
+     "Kloroplastın dış yüzeyinde",
+     "Klorofilin içinde"
+    ],
+    "correct_index": 1,
+    "explanation": "Işığa bağımlı tepkimeler, bitki hücrelerindeki kloroplastların tilakoit zarında gerçekleşir.",
+    "topic": "Işığa bağımlı tepkimelerin yeri",
+    "checked": true
+   },
+   {
+    "question": "Calvin döngüsü hangi yapıda gerçekleşir?",
+    "options": [
+     "Kloroplastın dış yüzeyinde",
+     "Stromada",
+     "Tilakoit zarda",
+     "Klorofilin içinde"
+    ],
+    "correct_index": 1,
+    "explanation": "Calvin döngüsü, fotosentezin ikinci evresi olup kloroplastın stromasında gerçekleşir.",
+    "topic": "Calvin döngüsünün yeri",
+    "checked": true
+   },
+   {
+    "question": "Calvin döngüsünde hangi maddeler kullanılır?",
+    "options": [
+     "Klorofil ve karbondioksit",
+     "Şeker ve su",
+     "Karbondioksit, ATP ve NADPH",
+     "Su ve oksijen"
+    ],
+    "correct_index": 2,
+    "explanation": "Calvin döngüsü, karbondioksit, ATP ve NADPH kullanarak şekeri sentezlemek için kullanılır.",
+    "topic": "Calvin döngüsünde kullanılan maddeler",
+    "checked": true
+   },
+   {
+    "question": "Fotosentez hızını etkileyen faktörlerden biri aşağıdakilerden hangisidir?",
+    "options": [
+     "Toprak yapısı",
+     "Bitki boyutu",
+     "Rüzgar şiddeti",
+     "Sıcaklık"
+    ],
+    "correct_index": 3,
+    "explanation": "Fotosentez hızı, sıcaklıkla doğrudan ilişkilidir; optimum sıcaklık aralığında gerçekleşir.",
+    "topic": "Fotosentez hızını etkileyen faktörler",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Mitoz ve mayoz",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   182,
+   26,
+   12,
+   17,
+   11,
+   13,
+   20,
+   14,
+   13
+  ],
+  "output": [
+   {
+    "question": "Mitoz bölünme sürecinin temel amacı nedir?",
+    "options": [
+     "Yeni organlar oluşturmak",
+     "Yani hiçbiri",
+     "Organizmaları ikiye katlamak",
+     "Büyüme ve onarım sağlamak"
+    ],
+    "correct_index": 3,
+    "explanation": "Mitoz, hücrelerin büyümesini ve hasarlı hücrelerin onarılmasını sağlayarak bireysel organizmalarda yeni hücreler üretir.",
+    "topic": "Mitoz bölünme",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdakilerden hangisi mitoz bölünmenin evrelerinden biri değildir?",
+    "options": [
+     "Krossing over",
+     "Anafaz",
+     "Telofaz",
+     "Profaz"
+    ],
+    "correct_index": 0,
+    "explanation": "Krossing over (parça değişimi), mayoz bölünme sırasında homolog kromozomlar arasında gerçekleşen bir olaydır.",
+    "topic": "Mitoz evreleri",
+    "checked": true
+   },
+   {
+    "question": "Mayoz bölünmede görülen ‘krossing over’ (parça değişimi) ne işe yarar?",
+    "options": [
+     "Hiçbiri",
+     "Kromozomların daha hızlı ayrılmasını sağlar",
+     "Genetik çeşitliliği artırır",
+     "Hücrelerin enerji üretimine yardımcı olur"
+    ],
+    "correct_index": 2,
+    "explanation": "Krossing over, homolog kromozomlar arasındaki genetik materyalin değişmesini sağlayarak genetik çeşitliliği artırır.",
+    "topic": "Mayoz ve genetik çeşitlilik",
+    "checked": true
+   },
+   {
+    "question": "İnsanda vücut hücrelerinde kromozom sayısı kaçtır?",
+    "options": [
+     "23",
+     "46",
+     "12",
+     "92"
+    ],
+    "correct_index": 1,
+    "explanation": "Vücut hücreleri, vücudun normal fonksiyonlarını yerine getirmek için 46 kromozom taşır.",
+    "topic": "Kromozom sayıları",
+    "checked": true
+   },
+   {
+    "question": "Mitoz ve mayoz bölünmeler arasındaki temel fark nedir?",
+    "options": [
+     "Mitozda genetik çeşitlilik artarken, mayozda azalır",
+     "Hiçbiri",
+     "Mitozda hücre sayısı artarken, mayozda azalır",
+     "Mitozda kromozom sayısı artarken, mayozda azalır"
+    ],
+    "correct_index": 3,
+    "explanation": "Mitoz, kromozom sayısını koruyarak hücre çoğalmasını sağlarken, mayoz kromozom sayısını yarıya indirir.",
+    "topic": "Mitoz ve mayoz karşılaştırması",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Süreçler ve iş parçacıkları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   212,
+   29,
+   17,
+   28,
+   14,
+   16,
+   28,
+   35,
+   24
+  ],
+  "output": [
+   {
+    "question": "Aşağıdakilerden hangisi bir sürecin temel özelliğini tanımlar?",
+    "options": [
+     "Kendi adres alanına sahip olması",
+     "Sadece tek bir iş parçacığına sahip olması",
+     "Bellek alanına sahip olmaması",
+     "Diğer süreçlerle veri paylaşamaması"
+    ],
+    "correct_index": 0,
+    "explanation": "Ders notuna göre, bir süreç çalışmakta olan bir programdır ve kendi adres alanına sahiptir. Bu, sürecin diğer süreçlerden bağımsız olarak çalışabildiğini gösterir.",
+    "topic": "Süreç tanımı",
+    "checked": true
+   },
+   {
+    "question": "Aynı sürecin iş parçacıklarının temel özelliği nedir?",
+    "options": [
+     "Her birinin sürekli olarak aynı programı çalıştırması",
+     "Her birinin kendi işlemci çekirdeği olması",
+     "Her birinin tamamen farklı bir işletim sistemi kullanması",
+     "Belleği ve açık dosyaları paylaşabilmeleri ancak her birinin kendi yığını olması"
+    ],
+    "correct_index": 3,
+    "explanation": "Ders notunda, iş parçacıklarının aynı sürecin belleğini ve açık dosyalarını paylaşırken, her birinin kendi yığını ve program sayacının olduğunu belirtilir.",
+    "topic": "İş parçacığı özellikleri",
+    "checked": true
+   },
+   {
+    "question": "Kilitlenme (deadlock) durumunun oluşması için hangi koşulların birlikte sağlanması gerekir?",
+    "options": [
+     "Yüksek bellek kullanımı, çok sayıda açık dosya, işlemci yoğunluğu, ağ tıkanıklığı",
+     "Karşılıklı dışlama, tut ve bekle, kaynağın zorla geri alınamaması, döngüsel bekleme",
+     "Bellek yetersizliği, aşırı yüklenme, yüksek CPU kullanımı, sistem çökmesi",
+     "Süreçlerin aynı anda çalışması, kaynakların sınırlı olması, sistemin kararsız olması"
+    ],
+    "correct_index": 1,
+    "explanation": "Ders notunda, kilitlenmenin oluşması için bu dört koşulun birlikte sağlanması gerektiği açıkça belirtilir.",
+    "topic": "Kilitlenme koşulları",
+    "checked": true
+   },
+   {
+    "question": "Round Robin zamanlama yönteminde süreçlerin sırayla çalışması hangi temel prensibe dayanır?",
+    "options": [
+     "İlk gelen ilk çalışır (FCFS) yöntemi",
+     "Preemptif zamanlama",
+     "Sıralama ve önceliklendirme",
+     "Her süreç sırayla sabit bir zaman dilimi kadar çalışır"
+    ],
+    "correct_index": 3,
+    "explanation": "Ders notunda, Round Robin zamanlamasının her sürecin sırayla sabit bir zaman dilimi kadar çalıştığını belirtilir.",
+    "topic": "Round Robin zamanlama",
+    "checked": true
+   },
+   {
+    "question": "Round Robin zamanlama yönteminde zaman diliminin çok kısa seçilmesi hangi sonucu doğurur?",
+    "options": [
+     "Geçiş maliyetini azaltır",
+     "Performansı artırır",
+     "Geçiş maliyetini artar",
+     "Sistem kaynaklarını daha verimli kullanır"
+    ],
+    "correct_index": 2,
+    "explanation": "Ders notunda, çok kısa bir zaman dilimi seçilirse geçiş maliyetinin artacağı belirtilir. Çünkü her süreç için sık sık geçiş yapılması gerekir.",
+    "topic": "Round Robin zamanlama optimizasyonu",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "SQL sorguları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [
+     "3. soru: tekrar eden seçenek"
+    ],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   200,
+   19,
+   14,
+   16,
+   12,
+   14,
+   15,
+   15
+  ],
+  "output": [
+   {
+    "question": "Aşağıdakilerden hangisi INNER JOIN'in temel özelliğini en iyi tanımlar?",
+    "options": [
+     "Soldaki tablodan yalnızca eşleşen satırları getirir",
+     "İki tablodaki tüm satırları getirir",
+     "Sağdaki tablodan yalnızca eşleşen satırları getirir",
+     "Sadece NULL değerleri içeren satırları getirir"
+    ],
+    "correct_index": 0,
+    "explanation": "INNER JOIN, iki tabloda da aynı anahtar değerine sahip olan satırları döndürür; diğer tüm satırlar filtrelenir.",
+    "topic": "JOIN türleri",
+    "checked": true
+   },
+   {
+    "question": "LEFT JOIN sorgusunda, sağdaki tabloda eşleşen bir anahtar yoksa hangi sütunlar NULL olur?",
+    "options": [
+     "Sadece anahtar sütunlar",
+     "Sağdaki tablonun bütün sütunları",
+     "Sadece NULL olan sütunlar",
+     "Soldaki tablonun bütün sütunları"
+    ],
+    "correct_index": 1,
+    "explanation": "LEFT JOIN, soldaki tablonun tüm satırlarını getirir ve sağdaki tablodaki eşleşen satırları da getirir; eşleşme yoksa sağdaki tablonun sütunları NULL olur.",
+    "topic": "JOIN türleri",
+    "checked": true
+   },
+   {
+    "question": "COUNT(*) ve COUNT(sütun) arasındaki fark nedir?",
+    "options": [
+     "COUNT(*) tüm satırları sayar, COUNT(sütun) ise yalnızca NULL olmayan değerleri sayar",
+     "COUNT(*) yalnızca NULL olmayan değerleri sayar, COUNT(sütun) ise tüm satırları sayar",
+     "Her ikisi de yalnızca NULL olmayan değerleri sayar",
+     "Her ikisi de tüm satırları sayar"
+    ],
+    "correct_index": 0,
+    "explanation": "COUNT(*) tüm satırları sayarken, COUNT(sütun) yalnızca belirtilen sütunda NULL olmayan değerleri sayar.",
+    "topic": "SQL toplama fonksiyonları",
+    "checked": true
+   },
+   {
+    "question": "Birincil anahtarın temel amacı nedir?",
+    "options": [
+     "Tablolar arasındaki ilişkiyi tanımlamak",
+     "Sütunların veri türünü belirtmek",
+     "Verilerin sıralamasını sağlamak",
+     "Satırları benzersiz bir şekilde tanımlamak"
+    ],
+    "correct_index": 3,
+    "explanation": "Birincil anahtar, her satırı benzersiz bir şekilde tanımlayan bir sütun veya sütunların kombinasyonudur.",
+    "topic": "İndeksleme ve anahtarlar",
+    "checked": true
+   },
+   {
+    "question": "Yabancı anahtarın temel işlevi nedir?",
+    "options": [
+     "Sütunların veri türünü tanımlamak",
+     "Sadece NULL değerleri içermek",
+     "Tablolar arasında bir ilişki kurmak",
+     "Verilerin sıralamasını sağlamak"
+    ],
+    "correct_index": 2,
+    "explanation": "Yabancı anahtar, başka bir tablodaki bir anahtara başvurarak tablolar arasındaki ilişkiyi korur.",
+    "topic": "İlişkisel veritabanları",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "qwen2.5:7b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   425,
+   32,
+   18,
+   46,
+   20,
+   22,
+   61,
+   23,
+   13
+  ],
+  "output": [
+   {
+    "question": "Aşağıdakilerden hangisi P(A|B) = P(B|A)·P(A) / P(B) formülünün bir örneğidir?",
+    "options": [
+     "Bir hastalığın görülme sıklığı %1, hastalığa sahip kişilerde test pozitif %90, sağlık dolu kişilerde %9 yanlış pozitif ise, test pozitif olan bir kişinin hastalık olma olasılığı %9'dur.",
+     "A ve B bağımsız olduğunda P(A|B) = P(A) olur",
+     "P(A)·P(B) = P(A ve B) formülü",
+     "B olayının gerçekleştiği bilindiğinde A olayının olasılığı P(A|B) = P(A ve B) / P(B) ile bulunur."
+    ],
+    "correct_index": 0,
+    "explanation": "Bu örnekte Bayes teoremi kullanılarak bir kişinin hastalık olma olasılığı hesaplanmıştır.",
+    "topic": "Bayes teoremi",
+    "checked": true
+   },
+   {
+    "question": "A olayının olasılığı P(A) ve B olayının olasılığı P(B) verildiğinde P(A ve B) hesaplamak için hangi formülü kullanırız?",
+    "options": [
+     "P(A|B) = P(B|A)·P(A) / P(B)",
+     "P(A ve B) = P(A)·P(B)",
+     "P(A|B) = P(A ve B) / P(B)",
+     "P(A) + P(B) = P(A ve B)"
+    ],
+    "correct_index": 1,
+    "explanation": "A ve B bağımsız olduğunda P(A ve B) = P(A)·P(B) formülü kullanılır.",
+    "topic": "Bağımsız olaylar",
+    "checked": true
+   },
+   {
+    "question": "A olayının olasılığı P(A) ve B olayının olasılığı P(B) verildiğinde P(A|B) hesaplamak için hangi formülü kullanırız?",
+    "options": [
+     "P(A)·P(B) = P(A ve B)",
+     "P(A|B) = P(B|A)·P(A) / P(B)",
+     "P(A) + P(B) = P(A|B)",
+     "P(A|B) = P(A ve B) / P(B)"
+    ],
+    "correct_index": 3,
+    "explanation": "B olayının gerçekleştiği bilindiğinde A olayının olasılığı P(A|B) = P(A ve B) / P(B) formülü kullanılır.",
+    "topic": "Koşullu olasılık",
+    "checked": true
+   },
+   {
+    "question": "A ve B bağımsız olaylar olduğunda P(A|B) nedir?",
+    "options": [
+     "P(A) / P(B)",
+     "P(A) + P(B)",
+     "P(A)",
+     "P(A)·P(B)"
+    ],
+    "correct_index": 2,
+    "explanation": "A ve B bağımsız olduğunda P(A|B) = P(A) olur.",
+    "topic": "Bağımsız olaylar",
+    "checked": true
+   },
+   {
+    "question": "A olayının ve B olayının gerçekleştiği bilindiğinde A olayının olasılığını hesaplamak için hangi formülü kullanırız?",
+    "options": [
+     "P(A|B) = P(B|A)·P(A) / P(B)",
+     "P(A|B) = P(A ve B) / P(B)",
+     "P(A)·P(B) = P(A ve B)",
+     "P(A) + P(B) = P(A ve B)"
+    ],
+    "correct_index": 1,
+    "explanation": "B olayının gerçekleştiği bilindiğinde A olayının olasılığı P(A|B) = P(A ve B) / P(B) formülü kullanılır.",
+    "topic": "Koşullu olasılık",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Osmanlı yenileşme hareketleri",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   186,
+   22,
+   14,
+   15,
+   22,
+   24,
+   19,
+   18,
+   21
+  ],
+  "output": [
+   {
+    "question": "Tanzimat Fermanı'nın ilan edildiği tarih ve yeri aşağıdakilerden hangisidir?",
+    "options": [
+     "1876, Divan-ı Hümayun",
+     "3 Kasım 1839, Gülhane Parkı",
+     "1908, Paşa Bahiyesi",
+     "1856, İstanbul Sarayı"
+    ],
+    "correct_index": 1,
+    "explanation": "Tanzimat Fermanı, 3 Kasım 1839’da Mustafa Reşit Paşa tarafından Gülhane Parkı’nda okundu.",
+    "topic": "Tanzimat Fermanı",
+    "checked": true
+   },
+   {
+    "question": "Islahat Fermanı hangi önemli değişikliği öngörmüştür?",
+    "options": [
+     "Gayrimüslimlerin haklarının genişletilmesini",
+     "Padişahın yargıda yetkilerinin azaltılmasını",
+     "Vergi sisteminin tamamen kaldırılmasını",
+     "Askerlik görevlerinin süresinin uzatılmasını"
+    ],
+    "correct_index": 0,
+    "explanation": "Islahat Fermanı, özellikle gayrimüslimlerin haklarını genişletmeyi amaçlamıştır.",
+    "topic": "Islahat Fermanı",
+    "checked": true
+   },
+   {
+    "question": "Birinci Meşrutiyet'in başlamasına yol açan temel olay nedir?",
+    "options": [
+     "Kanun-i Esasi'nin ilan edilmesi",
+     "Tanzimat Fermanı'nın imzası",
+     "Meclis-i Mebusan'ın açılması",
+     "Islahat Fermanı'nın ilan edilmesi"
+    ],
+    "correct_index": 0,
+    "explanation": "Birinci Meşrutiyet, ilk anayasa olan Kanun-i Esasi'nin ilan edilmesiyle başlamıştır.",
+    "topic": "Birinci Meşrutiyet",
+    "checked": true
+   },
+   {
+    "question": "Meclis-i Mebusan'ın faaliyet gösterme dönemi hangi padişahın saltanatı sırasında gerçekleşmiştir?",
+    "options": [
+     "I. Ahmed",
+     "III. Selim",
+     "II. Abdülhamid",
+     "II. Mahmut"
+    ],
+    "correct_index": 2,
+    "explanation": "Meclis-i Mebusan, II. Abdülhamid döneminde faaliyet göstermiştir.",
+    "topic": "Meclis-i Mebusan",
+    "checked": true
+   },
+   {
+    "question": "İkinci Meşrutiyet'in ilan edildiği yıl hangisidir?",
+    "options": [
+     "1839",
+     "1856",
+     "1876",
+     "1908"
+    ],
+    "correct_index": 3,
+    "explanation": "İkinci Meşrutiyet, 1908 yılında ilan edilmiştir.",
+    "topic": "İkinci Meşrutiyet",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Arz ve talep",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   198,
+   20,
+   19,
+   14,
+   13,
+   13,
+   22,
+   20,
+   17
+  ],
+  "output": [
+   {
+    "question": "Talep yasasına göre, bir malın fiyatı arttığında ne olur?",
+    "options": [
+     "Arz edilen miktar azalır",
+     "Arz edilen miktar artar",
+     "Talep edilen miktar azalır",
+     "Talep edilen miktar artar"
+    ],
+    "correct_index": 2,
+    "explanation": "Talep yasası, diğer koşullar aynı kalırken bir malın fiyatının artması durumunda talep edilen miktarın da azaldığını belirtir.",
+    "topic": "Talep yasası",
+    "checked": true
+   },
+   {
+    "question": "Fiyat dengesi oluştuğunda arz ve talep arasındaki ilişki nasıl tanımlanır?",
+    "options": [
+     "Arz ve talep eşit olur",
+     "Arz ve talep arasında herhangi bir ilişki yoktur",
+     "Arz her zaman talebi aşar",
+     "Talep her zaman arzı aşar"
+    ],
+    "correct_index": 0,
+    "explanation": "İki eğrinin kesiştiği noktada denge fiyatı oluşur; bu noktada arz edilen miktar, talep edilen miktarla aynıdır.",
+    "topic": "Denge analizi",
+    "checked": true
+   },
+   {
+    "question": "İkame malların fiyatındaki bir artış, talep edilen mallar üzerindeki etkisini nasıl belirler?",
+    "options": [
+     "Talep değişmez",
+     "Arz artar",
+     "Talep azalır",
+     "Talep artar"
+    ],
+    "correct_index": 3,
+    "explanation": "İkame mallarda birinin fiyatı arttığında, tüketiciler alternatif olarak diğerine yönelir, bu da talebin artmasına neden olur.",
+    "topic": "İkame mallar",
+    "checked": true
+   },
+   {
+    "question": "Talebin fiyat esnekliğini hesaplarken hangi oranı kullanırız?",
+    "options": [
+     "Fiyattaki yüzde değişimi / Miktardaki yüzde değişimi",
+     "Fiyattaki yüzde değişimi - Miktardaki yüzde değişimi",
+     "Miktardaki yüzde değişimi / Fiyattaki yüzde değişimi",
+     "Miktardaki yüzde değişimi - Fiyattaki yüzde değişimi"
+    ],
+    "correct_index": 0,
+    "explanation": "Talebin fiyat esnekliği, fiyattaki yüzde değişimin miktardaki yüzde değişime bölünmesiyle hesaplanır.",
+    "topic": "Talebin esnekliği",
+    "checked": true
+   },
+   {
+    "question": "Talebin fiyat esnekliği için mutlak değeri 1'den büyükse ne anlama gelir?",
+    "options": [
+     "Talep kısıtlı esnekliğe sahiptir",
+     "Talep esnektir",
+     "Talep sabit esnekliğe sahiptir",
+     "Talep dar olur"
+    ],
+    "correct_index": 1,
+    "explanation": "Talebin fiyat esnekliği 1'den büyükse, fiyat değişikliklerine karşı talep oldukça hassastır ve esnektir.",
+    "topic": "Talebin esnekliği",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Yazım kuralları: de, ki, mi",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   208,
+   24,
+   13,
+   13,
+   22,
+   14,
+   9,
+   11,
+   14
+  ],
+  "output": [
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde ‘ki’ bağlacı doğru kullanılmıştır?",
+    "options": [
+     "O ki gelmek istiyor.",
+     "Kimi ki doğru yolu bulur.",
+     "Duydum ki gitmişsin.",
+     "Ben ki doğru söylüyorum."
+    ],
+    "correct_index": 2,
+    "explanation": "‘Ki’ bağlacı, bir durum veya bilgiyi belirtirken her zaman ayrı yazılır. ‘Duydum ki gitmişsin’ cümlesi, bir duygunun ifadesini doğru bir şekilde yansıtıyor.",
+    "topic": "Ki bağlacı kullanımı",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde ‘mi’ soru eki doğru kullanılmıştır?",
+    "options": [
+     "Geliyor musun mi?",
+     "Geliyor musun mü?",
+     "Geliyor musun mu?",
+     "Geliyor musun?"
+    ],
+    "correct_index": 3,
+    "explanation": "Soru eki ‘mi’ her zaman ayrı yazılır ve kendisinden sonra gelen ekler ona bitişik yazılır. ‘Geliyor musun?’ cümlesi bu kurala uygundur.",
+    "topic": "Mi soru eki kullanımı",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde ‘seninki’ kelimesi doğru kullanılmıştır?",
+    "options": [
+     "Seninki daha yeni.",
+     "Evdeki hesap açık.",
+     "Benim arabaşı benim.",
+     "Oyuncağı çok pahalı."
+    ],
+    "correct_index": 0,
+    "explanation": "'Seninki' sıfat yapan '-ki' ile ilgi zamiri olan '-ki' bitişik yazılır. ‘Seninki daha yeni’ cümlesi, ‘seninki’ kelimesinin doğru kullanımını gösterir.",
+    "topic": "Seninki kelimesinin kullanımı",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde ‘de’ bağlacı doğru kullanılmıştır?",
+    "options": [
+     "Ben de onu tanıyorum.",
+     "Ben’de bir sorun yok.",
+     "Dün akşam de televizyon izledik.",
+     "O da gelmek istedi."
+    ],
+    "correct_index": 3,
+    "explanation": "‘De’ bağlacı, cümlede bir ayrıklık veya ek bilgi belirtirken ayrı yazılır. ‘O da gelmek istedi’ cümlesinde ‘de’ bağlacı, ‘o’ kelimesinden sonra bir ekleme işlevi görüyor.",
+    "topic": "De bağlacı kullanımı",
+    "checked": false
+   },
+   {
+    "question": "Aşağıdaki ifadelerden hangisinde ‘-de’ durumu eki doğru kullanılmıştır?",
+    "options": [
+     "Evde bir sorun var.",
+     "Kitap masada.",
+     "Çanta yerde.",
+     "Buzdolabında meyve var."
+    ],
+    "correct_index": 1,
+    "explanation": "“-de” durumu eki, bir nesnenin belirli bir yerde bulunmasını belirtirken bitişik yazılır. ‘Kitap masada’ cümlesi, kitabın masanın üzerinde olduğunu doğru bir şekilde ifade ediyor.",
+    "topic": "Durum eki kullanımı (-de)",
+    "checked": false
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Türev kuralları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "qwen2.5:7b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   257,
+   21,
+   14,
+   18,
+   8,
+   12,
+   39,
+   17,
+   12
+  ],
+  "output": [
+   {
+    "question": "f(x) = x^3 fonksiyonunun türevi nedir?",
+    "options": [
+     "2x^2",
+     "3x^3",
+     "x^2",
+     "3x^2"
+    ],
+    "correct_index": 3,
+    "explanation": "Kuvvet kuralı gereği, f(x) = x^n ise f'(x) = n·x^(n-1) olur.",
+    "topic": "Kuvvet kuralı",
+    "checked": true
+   },
+   {
+    "question": "f(x) = 5 fonksiyonunun türevi nedir?",
+    "options": [
+     "1",
+     "5x",
+     "0",
+     "5"
+    ],
+    "correct_index": 2,
+    "explanation": "Sabit bir sayının türevi sıfırdır.",
+    "topic": "Sabit fonksiyonların türevi",
+    "checked": true
+   },
+   {
+    "question": "(f·g)' = f'·g + f·g' formülünde, f ve g fonksiyonlar hangi kuralı ifade eder?",
+    "options": [
+     "Çarpım kuralı",
+     "Zincir kuralı",
+     "Bölüm kuralı",
+     "Toplam kuralı"
+    ],
+    "correct_index": 0,
+    "explanation": "Çarpım kuralı (f·g)' = f'·g + f·g' biçimindedir.",
+    "topic": "Çarpım kuralı",
+    "checked": true
+   },
+   {
+    "question": "f(x) = 2x^2 + 3x + 1 fonksiyonunun türevi nedir?",
+    "options": [
+     "2x + 3",
+     "4x + 1",
+     "2x + 1",
+     "4x + 3"
+    ],
+    "correct_index": 3,
+    "explanation": "Kuvvet kuralı gereği, f(x) = x^n ise f'(x) = n·x^(n-1) olur. Bu fonksiyonun türevi 4x + 3 olur.",
+    "topic": "Toplamın türevi",
+    "checked": true
+   },
+   {
+    "question": "f/g fonksiyonunun türevi hangi formülle hesaplanır?",
+    "options": [
+     "(f'·g + f·g') / g",
+     "(f'·g - f·g') / g^2",
+     "(f'·g + f·g') / g^2",
+     "(f'·g - f·g') / g"
+    ],
+    "correct_index": 1,
+    "explanation": "Bölüm kuralı (f/g)' = (f'·g - f·g') / g^2 biçimindedir.",
+    "topic": "Bölüm kuralı",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Ohm ve Kirchhoff yasaları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "qwen2.5:7b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   202,
+   17,
+   13,
+   10,
+   15,
+   13,
+   11,
+   10,
+   13
+  ],
+  "output": [
+   {
+    "question": "Ohm yasasına göre, gerilim (V) ile akım (I) arasındaki ilişki hangi ifadeyle ifade edilir?",
+    "options": [
+     "V = I·R",
+     "V = I + R",
+     "V = I / R",
+     "V = I - R"
+    ],
+    "correct_index": 0,
+    "explanation": "Ohm yasasına göre, gerilim, akım ile dirençin çarpımıdır.",
+    "topic": "Ohm Yasası",
+    "checked": true
+   },
+   {
+    "question": "Seri bağlı iki 10 ohm direncin toplam direnci kaç ohmdır?",
+    "options": [
+     "15",
+     "5",
+     "10",
+     "20"
+    ],
+    "correct_index": 3,
+    "explanation": "Seri bağlı dirençlerin toplam direnci, dirençlerin toplamına eşittir.",
+    "topic": "Seri Bağlı Dirençler",
+    "checked": true
+   },
+   {
+    "question": "Paralel bağlı iki 10 ohm direncin eşdeğeri kaç ohmdur?",
+    "options": [
+     "20",
+     "15",
+     "5",
+     "10"
+    ],
+    "correct_index": 2,
+    "explanation": "Paralel bağlı iki 10 ohm direncin eşdeğeri 5 ohmdur.",
+    "topic": "Paralel Bağlı Dirençler",
+    "checked": true
+   },
+   {
+    "question": "Kirchhoff'un akım yasasına göre, bir düğüme giren akımların toplamı hangi akımların toplamına eşittir?",
+    "options": [
+     "Düğümün içinden geçen akımlar",
+     "Düğümde giren akımlar",
+     "Düğümün etrafındaki akımlar",
+     "Düğümde çıkan akımlar"
+    ],
+    "correct_index": 3,
+    "explanation": "Kirchhoff'un akım yasasına göre, bir düğüme giren akımların toplamı, düğümden çıkan akımların toplamına eşittir.",
+    "topic": "Kirchhoff'un Akım Yasası",
+    "checked": true
+   },
+   {
+    "question": "Kirchhoff'un gerilim yasasına göre, bir kapalı çevredeki gerilimlerin cebirsel toplamı ne olur?",
+    "options": [
+     "1",
+     "Sıfır",
+     "2",
+     "3"
+    ],
+    "correct_index": 1,
+    "explanation": "Kirchhoff'un gerilim yasasına göre, bir kapalı çevredeki gerilimlerin cebirsel toplamı sıfırdır.",
+    "topic": "Kirchhoff'un Gerilim Yasası",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Fotosentez",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [
+     "6. soru: doğru cevap seçeneklerde yok"
+    ],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   158,
+   19,
+   10,
+   13,
+   11,
+   9,
+   12,
+   14
+  ],
+  "output": [
+   {
+    "question": "Fotosentez olayının temel amacı nedir?",
+    "options": [
+     "Bitkilerin solunum yapmasını kolaylaştırmak",
+     "Bitkilerin ağırlık kazanmasını sağlamak",
+     "Işık enerjisini kimyasal enerjiye dönüştürmek",
+     "Bitkilerin su ihtiyacını karşılamak"
+    ],
+    "correct_index": 2,
+    "explanation": "Fotosentez, bitkilerin ışık enerjisini kullanarak kimyasal enerjiye, yani şekere dönüştürme işlemidir.",
+    "topic": "Fotosentezin amacı",
+    "checked": true
+   },
+   {
+    "question": "Işığa bağımlı tepkimeler hangi yapıda gerçekleşir?",
+    "options": [
+     "Kloroplastın merkezinde",
+     "Tilakoit zarda",
+     "Kloroplastın dış yüzeyinde",
+     "Stromada"
+    ],
+    "correct_index": 1,
+    "explanation": "Işığa bağımlı tepkimeler, bitkisel hücrelerde bulunan tilakoit zarda gerçekleşir.",
+    "topic": "Işığa bağımlı tepkimelerin yeri",
+    "checked": true
+   },
+   {
+    "question": "Işığa bağımlı tepkimeler sırasında açığa çıkan ürünler nelerdir?",
+    "options": [
+     "Şeker ve oksijen",
+     "ATP ve NADPH",
+     "Su ve karbondioksit",
+     "Klorofil ve su"
+    ],
+    "correct_index": 1,
+    "explanation": "Işığa bağımlı tepkimelerin sonucunda ATP ve NADPH gibi enerji taşıyıcı moleküller üretilir.",
+    "topic": "Işığa bağımlı tepkimelerin ürünleri",
+    "checked": true
+   },
+   {
+    "question": "Calvin döngüsü hangi bölgede gerçekleşir?",
+    "options": [
+     "Kloroplastın merkezinde",
+     "Kloroplastın dış yüzeyinde",
+     "Tilakoit zarda",
+     "Stromada"
+    ],
+    "correct_index": 3,
+    "explanation": "Calvin döngüsü, klorofilin bulunduğu stromada gerçekleşir.",
+    "topic": "Calvin döngüsünün yeri",
+    "checked": true
+   },
+   {
+    "question": "Fotosentez hızını etkileyen faktörlerden biri aşağıdakilerden hangisidir?",
+    "options": [
+     "Işık şiddeti",
+     "Toprak türü",
+     "Bitkilerin yaprak rengi",
+     "Bitkilerin kök derinliği"
+    ],
+    "correct_index": 0,
+    "explanation": "Fotosentez hızı, ışık şiddeti arttıkça artar, çünkü daha fazla enerji elde edilir.",
+    "topic": "Fotosentez hızını etkileyen faktörler",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Mitoz ve mayoz",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [
+     "5. soru: doğru cevap seçeneklerde yok"
+    ],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   210,
+   28,
+   23,
+   26,
+   13,
+   11,
+   13,
+   13
+  ],
+  "output": [
+   {
+    "question": "Mitoz bölünme sürecinde ortaya çıkan hücre sayısı ve kromozom sayısı hakkında aşağıdakilerden hangisi doğrudur?",
+    "options": [
+     "Bir hücreden dört hücre oluşur ve kromozom sayısı artar.",
+     "Bir hücreden iki hücre oluşur ve kromozom sayısı yarıya iner.",
+     "Bir hücreden üç hücre oluşur ve kromozom sayısı artar.",
+     "Bir hücreden iki hücre oluşur ve kromozom sayısı aynı kalır."
+    ],
+    "correct_index": 3,
+    "explanation": "Mitoz bölünmede bir hücreden iki yeni hücre oluşur ve her iki hücrenin kromozom sayısı, ana hücreyle aynıdır.",
+    "topic": "Mitoz bölünme",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdakilerden hangisi mitoz bölünmenin temel bir işlevidir?",
+    "options": [
+     "Yaralanmış dokuların onarılması",
+     "Yabani otların yayılması",
+     "Bitkilerin hızlı büyümesi",
+     "Organizmaların üreme yoluyla çoğalması"
+    ],
+    "correct_index": 0,
+    "explanation": "Mitoz, hasarlı veya ölü hücrelerin yerlerini alarak vücudun onarım süreçlerinde rol oynar.",
+    "topic": "Mitoz bölünmenin işlevleri",
+    "checked": true
+   },
+   {
+    "question": "Mayoz bölünme sürecinde homolog kromozomlar arasında görülen parça değişimi (krossing over) ne işe yarar?",
+    "options": [
+     "Kardeş kromatitlerin eşitlenmesini sağlar",
+     "Hücrenin enerji depolamasını sağlar",
+     "Genetik çeşitliliği artırır",
+     "Hücrenin büyümesini hızlandırır"
+    ],
+    "correct_index": 2,
+    "explanation": "Krossing over, homolog kromozomlar arasındaki genetik materyalin değişmesine neden olarak genetik çeşitliliği artırır.",
+    "topic": "Mayoz bölünme ve genetik çeşitlilik",
+    "checked": true
+   },
+   {
+    "question": "Mitoz bölünmenin hangi evresinde kromozomlar hücrenin merkezine dizilir?",
+    "options": [
+     "Anafaz",
+     "Telofaz",
+     "Metafaz",
+     "Profaz"
+    ],
+    "correct_index": 2,
+    "explanation": "Metafazda kromozomlar hücrenin merkezine, hücrenin ortasında dizilirler.",
+    "topic": "Mitoz evreleri",
+    "checked": true
+   },
+   {
+    "question": "Mayoz bölünmenin ilk fazında homolog kromozomlar arasında görülen parça değişimi (krossing over) hangi evrede meydana gelir?",
+    "options": [
+     "Telofaz I",
+     "Profaz I",
+     "Metafaz",
+     "Anafaz"
+    ],
+    "correct_index": 1,
+    "explanation": "Krossing over, mayozun ilk fazı olan Profaz I'de homolog kromozomlar arasında gerçekleşir.",
+    "topic": "Mayoz I ve krossing over",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Süreçler ve iş parçacıkları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [
+     "6. soru: doğru cevap seçeneklerde yok"
+    ],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   176,
+   23,
+   14,
+   17,
+   34,
+   9,
+   19,
+   13
+  ],
+  "output": [
+   {
+    "question": "Aşağıdakilerden hangisi bir sürecin temel özelliğini ifade eder?",
+    "options": [
+     "Sadece belirli bir işletim sisteminde çalışabilmek",
+     "Kendi adres alanına sahip olmak",
+     "Bellek ayırması yapmak",
+     "Sadece bir iş parçacığı çalıştırmak"
+    ],
+    "correct_index": 1,
+    "explanation": "Bir süreç, çalışmakta olan bir programdır ve kendi adres alanına sahiptir; bu alan, sürecin belleği ve diğer kaynakları yönetmek için kullanılır.",
+    "topic": "Süreç tanımı",
+    "checked": true
+   },
+   {
+    "question": "Aynı sürecin iş parçacıkları arasında aşağıdakilerden hangisi paylaşılır?",
+    "options": [
+     "Sadece kendi adres alanı",
+     "Her birinin kendi yığını",
+     "Her birinin kendi program sayacı",
+     "Bellek ve açık dosyalar"
+    ],
+    "correct_index": 3,
+    "explanation": "İş parçacıkları aynı süreci paylaşır, bu nedenle aynı belleği ve açık dosyaları kullanabilirler; bu da iletişimi ve veri paylaşımını kolaylaştırır.",
+    "topic": "İş parçacığı özellikleri",
+    "checked": true
+   },
+   {
+    "question": "İş parçacıkları arasında geçiş yapmanın, süreçler arasında geçiş yapmaktan daha ucuz olmasının temel nedeni nedir?",
+    "options": [
+     "İş parçacıkları daha fazla bellek kullanır",
+     "İş parçacıkları daha karmaşık bir yapıya sahiptir",
+     "İş parçacıkları farklı işlemcilere sahiptir",
+     "İş parçacıkları aynı belleği ve dosyaları paylaşır"
+    ],
+    "correct_index": 3,
+    "explanation": "İş parçacıkları aynı belleği ve dosyaları paylaştıkları için, geçiş maliyeti daha düşüktür çünkü yeni bir süreç oluşturmak yerine mevcut bir belleğe erişilir.",
+    "topic": "İş parçacığı performansı",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdakilerden hangisi kilitlenmenin (deadlock) oluşması için gerekli koşullardan biri değildir?",
+    "options": [
+     "Kaynakların zorla geri alınamaması",
+     "Tut ve bekle",
+     "Karşılıklı dışlama",
+     "Döngüsel bekleme"
+    ],
+    "correct_index": 0,
+    "explanation": "Kilitlenme, kaynakların zorla geri alınamaması koşuluyla oluşmaz; bu koşul, kilitlenmenin çözülmesine yardımcı olur.",
+    "topic": "Kilitlenme koşulları",
+    "checked": true
+   },
+   {
+    "question": "Round Robin zamanlama yönteminde süreçler sırayla nasıl çalışır?",
+    "options": [
+     "Süreçler kullanıcı tarafından seçilir",
+     "Süreçler önceliklendirilerek çalışır",
+     "Her süreç sabit bir zaman dilimi kadar çalışır",
+     "En yüksek öncelikli süreç çalışır"
+    ],
+    "correct_index": 2,
+    "explanation": "Round Robin zamanlama yönteminde, her süreç sırayla sabit bir zaman dilimi kadar çalışır; bu, adil bir zamanlama sağlar.",
+    "topic": "Zamanlama yöntemleri",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "SQL sorguları",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [
+     "3. soru: tekrar eden seçenek"
+    ],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   173,
+   14,
+   15,
+   11,
+   11,
+   9,
+   15,
+   11
+  ],
+  "output": [
+   {
+    "question": "Aşağıdakilerden hangisi INNER JOIN'in temel işlevidir?",
+    "options": [
+     "Satırları gruplar halinde döndürmek",
+     "Satırları sıralamak",
+     "İki tabloda eşleşen satırları döndürmek",
+     "Sadece soldaki tablodaki satırları döndürmek"
+    ],
+    "correct_index": 2,
+    "explanation": "INNER JOIN, iki tabloda da aynı anahtar değerlerine sahip satırları birleştirerek sonuç kümesinde döndürür.",
+    "topic": "JOIN türleri",
+    "checked": true
+   },
+   {
+    "question": "LEFT JOIN'in temel özelliği nedir?",
+    "options": [
+     "Sadece sağdaki tablodaki satırları döndürmek",
+     "Soldaki tablonun tüm satırlarını ve sağdaki tabloda eşleşen satırları döndürmek",
+     "Sadece NULL değerleri döndürmek",
+     "Sadece ortak sütunları döndürmek"
+    ],
+    "correct_index": 1,
+    "explanation": "LEFT JOIN, soldaki tablodaki tüm satırları ve sağdaki tabloda eşleşen satırları döndürür; eşleşme yoksa sağdaki tabloda ilgili sütunlar NULL olur.",
+    "topic": "JOIN türleri",
+    "checked": true
+   },
+   {
+    "question": "COUNT(*) fonksiyonu ne işe yarar?",
+    "options": [
+     "Sadece NULL olmayan değerleri sayar",
+     "Sadece satır sayısını sayar",
+     "Sadece sütun sayısını sayar",
+     "Sadece belirli bir sütundaki NULL olmayan değerleri sayar"
+    ],
+    "correct_index": 1,
+    "explanation": "COUNT(*) fonksiyonu, sorgu sonucunda bulunan tüm satırların sayısını sayar.",
+    "topic": "SQL fonksiyonları",
+    "checked": true
+   },
+   {
+    "question": "Birincil anahtarın temel özelliği nedir?",
+    "options": [
+     "Sadece bir tablodaki sütunları tanımlar",
+     "Yabancı bir tabloya başvurur",
+     "NULL değer alabilir",
+     "Her satırı benzersiz bir şekilde tanımlar"
+    ],
+    "correct_index": 3,
+    "explanation": "Birincil anahtar, bir tablodaki her satırı benzersiz bir şekilde tanımlayan ve NULL değer almaması gereken bir sütundur.",
+    "topic": "Anahtar türleri",
+    "checked": true
+   },
+   {
+    "question": "İndekslerin temel amacı nedir?",
+    "options": [
+     "Sorgu performansını artırmak",
+     "Ekleme işlemlerini hızlandırmak",
+     "Güncelleme işlemlerini yavaşlatmak",
+     "Satır sayısını azaltmak"
+    ],
+    "correct_index": 0,
+    "explanation": "İndeksler, veritabanı yönetim sisteminin (DBMS) sorguları daha hızlı bir şekilde tamamlamasına yardımcı olur.",
+    "topic": "Veritabanı optimizasyonu",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "qwen2.5:7b",
+    "valid": true,
+    "problem": null,
+    "rejected": [
+     "2. soru: doğru cevap seçeneklerde yok",
+     "6. soru: doğru cevap seçeneklerde yok"
+    ],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   315,
+   28,
+   22,
+   38,
+   13,
+   25,
+   16
+  ],
+  "output": [
+   {
+    "question": "B olayının gerçekleştiği bilindiğinde A olayının olasılığı P(A|B) = P(A ve B) / P(B) ile bulunur. Bu ifade hangi durumda kullanılır?",
+    "options": [
+     "A ve B bağımlı olduğunda",
+     "B olayının olma olasılığı 1 olduğunda",
+     "A olayının olma olasılığı 0 olduğunda",
+     "A ve B bağımsız olduğunda"
+    ],
+    "correct_index": 0,
+    "explanation": "Bağımlı olaylar için P(A ve B) = P(A)·P(B|A) olup, P(A|B) = P(B|A)·P(A) / P(B) olur.",
+    "topic": "Koşullu olasılık formülü",
+    "checked": true
+   },
+   {
+    "question": "Bayes teoremi P(A|B) = P(B|A)·P(A) / P(B) ile ifade edilir. Bu teorem hangi durumlar için kullanılır?",
+    "options": [
+     "A ve B bağımsız olduğunda",
+     "A olayının olma olasılığı 0 olduğunda",
+     "A ve B bağımlı olduğunda",
+     "B olayının olma olasılığı 1 olduğunda"
+    ],
+    "correct_index": 2,
+    "explanation": "Bağımlı olaylar için Bayes teoremi kullanılır.",
+    "topic": "Bayes teoremi",
+    "checked": true
+   },
+   {
+    "question": "Bir hastalığın görülme sıklığı %1 olmak üzere, hastalıktan olan kişilerde testin pozitif olma olasılığı %90, sağlıklı kişilerde testin pozitif olma olasılığı %9 olarak verildiğinde, testi pozitif çıkan bir kişinin gerçekten hastalıktan olma olasılığı nedir?",
+    "options": [
+     "99%",
+     "9%",
+     "90%",
+     "0.9%"
+    ],
+    "correct_index": 1,
+    "explanation": "0.009 / (0.009 + 0.0891) = 0.09 hesaplanır.",
+    "topic": "Bayes teoremi uygulaması",
+    "checked": true
+   },
+   {
+    "question": "Bayes teoremi P(A|B) = P(B|A)·P(A) / P(B) formülüne göre, P(B|A) ifadesi hangi olasılığı ifade eder?",
+    "options": [
+     "A olayının B olayı olmaya olan olasılığı",
+     "B olayının A olayı olmaya olan olasılığı",
+     "B olayının A olayı olma koşuluyla olma olasılığı",
+     "A olayının B olayı olma koşuluyla olma olasılığı"
+    ],
+    "correct_index": 2,
+    "explanation": "P(B|A) ifadesi A olayının B olayı olma koşuluyla olma olasılığını ifade eder.",
+    "topic": "Bayes teoremi",
+    "checked": true
+   },
+   {
+    "question": "Bir hastalığın görülme sıklığı %1 ve bir testin pozitif olma olasılığı %90 ve %9 olarak verildiğinde, testi pozitif çıkan bir kişinin gerçekten hastalıktan olma olasılığı %9.09 olarak hesaplanmıştır. Bu durumda testin pozitif olma olasılığı %90 ve %9 verilmesi ne durumu ifade eder?",
+    "options": [
+     "Testin hassasiyeti yüksek",
+     "Testin hassasiyeti düşük",
+     "Hastalığın görülme sıklığı yüksek",
+     "Hastalığın görülme sıklığı düşük"
+    ],
+    "correct_index": 3,
+    "explanation": "Hastalığın görülme sıklığı düşük olduğunda pozitif bir test tek başına yeterli değildir.",
+    "topic": "Bayes teoremi uygulaması",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Osmanlı yenileşme hareketleri",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   201,
+   18,
+   11,
+   12,
+   15,
+   20,
+   16,
+   23,
+   22
+  ],
+  "output": [
+   {
+    "question": "Tanzimat Fermanı'nın ilan edildiği tarih ve yeri aşağıdakilerden hangisinde doğru olarak verilmiştir?",
+    "options": [
+     "1876, İstanbul Beyaz Sarayı",
+     "10 Mart 1856, Edirne Sarayı",
+     "3 Kasım 1839, Gülhane Parkı",
+     "1908, Dolmabahçe Sarayı"
+    ],
+    "correct_index": 2,
+    "explanation": "Tanzimat Fermanı, 3 Kasım 1839'da Gülhane Parkı'nda Mustafa Reşit Paşa tarafından okundu.",
+    "topic": "Tanzimat Fermanı",
+    "checked": true
+   },
+   {
+    "question": "Islahat Fermanı'nın temel amacı hangi gruba yönelik hakların genişletilmesini sağlamaktı?",
+    "options": [
+     "Sıradan halk",
+     "Osmanlı askerleri",
+     "Dışişleri Bakanlığı",
+     "Gayrimüslimler"
+    ],
+    "correct_index": 3,
+    "explanation": "Islahat Fermanı, özellikle gayrimüslimlerin haklarını genişletmeyi amaçlamıştır.",
+    "topic": "Islahat Fermanı",
+    "checked": true
+   },
+   {
+    "question": "Meclis-i Mebusan'ın açılış ve tatil tarihleri arasındaki ilişki aşağıdakilerden hangisiyle ifade edilmiştir?",
+    "options": [
+     "1839'da açıldı, 1840'da tatil edildi",
+     "1877'de açıldı, 1878'de tatil edildi",
+     "1856'da açıldı, 1857'de tatil edildi",
+     "1876'da açıldı, 1877'de tatil edildi"
+    ],
+    "correct_index": 1,
+    "explanation": "Meclis-i Mebusan, 1877'de açılmış ve ardından 1878'de tatil edilmiştir.",
+    "topic": "Meclis-i Mebusan",
+    "checked": true
+   },
+   {
+    "question": "İkinci Meşrutiyet'in ilan edildiği yıl aşağıdakilerden hangisidir?",
+    "options": [
+     "1908",
+     "1839",
+     "1876",
+     "1856"
+    ],
+    "correct_index": 0,
+    "explanation": "İkinci Meşrutiyet, 1908 yılında ilan edilmiştir.",
+    "topic": "İkinci Meşrutiyet",
+    "checked": true
+   },
+   {
+    "question": "Tanzimat Fermanı'nda yer alan ‘verginin gelire göre alınması’ ilkesi neyi ifade etmektedir?",
+    "options": [
+     "Yüksek gelirli kişilerden daha fazla vergi alınması",
+     "Vergi gelirlerinin eşit olarak dağıtılması",
+     "Gelire göre belirlenen vergi oranlarının uygulanması",
+     "Düşük gelirli kişilerden daha fazla vergi alınması"
+    ],
+    "correct_index": 2,
+    "explanation": "Bu ilke, vergi gelirlerinin gelir düzeyine göre belirlenen oranlara göre toplanmasını öngörmüştür.",
+    "topic": "Vergi Sistemi",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Arz ve talep",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   186,
+   16,
+   11,
+   12,
+   13,
+   22,
+   19,
+   14,
+   18
+  ],
+  "output": [
+   {
+    "question": "Talep yasasına göre, bir malın fiyatı arttığında talep edilen miktar nasıl değişir?",
+    "options": [
+     "Artar",
+     "Rastgele değişir",
+     "Değişmez",
+     "Azalır"
+    ],
+    "correct_index": 3,
+    "explanation": "Talep yasası, diğer koşullar sabit tutulduğunda, bir malın fiyatının artmasıyla talep edilen miktarın azaldığını belirtir.",
+    "topic": "Talep Yasası",
+    "checked": true
+   },
+   {
+    "question": "Arz yasasına göre, bir malın fiyatı arttığında arz edilen miktar nasıl değişir?",
+    "options": [
+     "Tamamen ortadan kaybolur",
+     "Artar",
+     "Değişmez",
+     "Azalır"
+    ],
+    "correct_index": 1,
+    "explanation": "Arz yasası, fiyat artışının arz edilen miktarı artırdığını ifade eder.",
+    "topic": "Arz Yasası",
+    "checked": true
+   },
+   {
+    "question": "Talep eğrisinin kaymasına neden olabilecek faktörlerden biri aşağıdakilerden hangisidir?",
+    "options": [
+     "İlgili malların fiyatlarındaki değişiklikler",
+     "Talabın artması",
+     "Malın kalitesinin artması",
+     "Üretim maliyetlerinin düşmesi"
+    ],
+    "correct_index": 0,
+    "explanation": "Gelir, zevkler veya ilgili malların fiyatlarındaki değişiklikler talep eğrisinin kaymasına neden olabilir.",
+    "topic": "Talep Eğrisi Kayması",
+    "checked": true
+   },
+   {
+    "question": "İkame mallar örneği olarak çay ve kahve arasındaki ilişkiyi açıklayan ifade hangisidir?",
+    "options": [
+     "Birinin fiyatı arttıkça diğerine olan talep azalır",
+     "Talep ve arz birbirine bağlı değildir",
+     "Birinin fiyatı arttıkça diğerine olan talep artar",
+     "Sadece kahve talep görür"
+    ],
+    "correct_index": 2,
+    "explanation": "İkame mallar, birinin fiyatı arttığında diğerine olan talebin artmasıyla ilişkilidir.",
+    "topic": "İkame Mallar",
+    "checked": true
+   },
+   {
+    "question": "Tamamlayıcı mallar örneği olarak yazıcı ve kartuş arasındaki ilişkiyi açıklayan ifade hangisidir?",
+    "options": [
+     "Birinin fiyatı arttıkça diğerine olan talep artar",
+     "Talep ve arz birbirine bağlı değildir",
+     "Sadece kartuş talep görür",
+     "Birinin fiyatı arttıkça diğerine olan talep azalır"
+    ],
+    "correct_index": 3,
+    "explanation": "Tamamlayıcı mallar, birinin fiyatı arttığında diğerine olan talebin azalmasıyla ilişkilidir.",
+    "topic": "Tamamlayıcı Mallar",
+    "checked": true
+   }
+  ]
+ },
+ {
+  "task": "test",
+  "item": "Yazım kuralları: de, ki, mi",
+  "model": "otomatik",
+  "attempts": [
+   {
+    "model": "gemma3:4b",
+    "valid": true,
+    "problem": null,
+    "rejected": [],
+    "examined": 8
+   }
+  ],
+  "seconds": [
+   177,
+   21,
+   16,
+   4,
+   9,
+   14,
+   11,
+   11,
+   13
+  ],
+  "output": [
+   {
+    "question": "Aşağıdaki kelimelerden hangisi bitişik yazılması gereken kelimelerden biridir?",
+    "options": [
+     "Sanki",
+     "Oysaki",
+     "Her şey",
+     "Belki"
+    ],
+    "correct_index": 2,
+    "explanation": "‘Belki’, ‘oysaki’, ‘sanki’ gibi sözcükler kalıplaşmış olup bitişik yazılmaları gerekir. ‘Her şey’ ise ayrı yazılan bir sözcük örneğidir.",
+    "topic": "Bitişik yazılması gereken kelimeler",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde bağlaçların kullanımı doğru değildir?",
+    "options": [
+     "Her şey yolunda.",
+     "Oysaki, sen gelmek istemiyorsun.",
+     "Duydum ki gitmişsin.",
+     "Ben de geldim."
+    ],
+    "correct_index": 1,
+    "explanation": "‘Oysaki’ kalıplaşmış bir sözcük olup bitişik yazılması gerekirken, burada ayrı yazılmıştır. Diğer seçenekler doğru kullanımlardır.",
+    "topic": "Yanlış kullanım örnekleri",
+    "checked": true
+   },
+   {
+    "question": "‘Seninki’ kelimesi hangi yazım kuralına örnektir?",
+    "options": [
+     "Sıfat yapan ‘-ki’ ile ilgi zamiri olan ‘-ki’nin kullanımı",
+     "‘Ki’ bağlacının kullanımı",
+     "‘Mi’ soru eki kullanımı",
+     "‘De’ bağlacının kullanımı"
+    ],
+    "correct_index": 0,
+    "explanation": "'Seninki' kelimesi, sıfat yapan '-ki' ile ilgi zamiri olan '-ki'nin bitişik yazılmasına örnektir.",
+    "topic": "Sıfat yapan '-ki' kullanımı",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde ünlü uyumu kuralları doğru uygulanmıştır?",
+    "options": [
+     "Geliyor musun?",
+     "Geliyor mü?",
+     "Geliyor mu?",
+     "Geliyor mi?"
+    ],
+    "correct_index": 0,
+    "explanation": "‘Mi’ soru eki, ünlü uyumuna göre ‘mu’ veya ‘mü’ biçimini alır. ‘Geliyor musun?’ yapısı, doğru bir ünlü uyumu örneğidir.",
+    "topic": "Ünlü uyumu kullanımı",
+    "checked": true
+   },
+   {
+    "question": "Aşağıdaki cümlelerin hangisinde ‘de’ bağlacı doğru kullanılmıştır?",
+    "options": [
+     "Onu da gördüm.",
+     "O da gelmek istedi.",
+     "Ben de onu gördüm.",
+     "Ben’de bir sorun yok."
+    ],
+    "correct_index": 3,
+    "explanation": "‘De’ bağlacı, cümlenin yapısını bozmadan ayrı yazılmalıdır. ‘Ben’de’ ifadesi, ‘ben’ kelimesinden ayrı bir isim tamlaması oluşturur.",
+    "topic": "De bağlacı kullanımı",
+    "checked": false
+   }
+  ]
+ }
+]

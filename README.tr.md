@@ -121,8 +121,8 @@ Bu yüzden her yapay zekâ çağrısı aynı desenle korunur:
    Modelin yazdığı LaTeX (`\frac`, `\lim`, `\[ \]`) uygulamada okunabilsin diye düz metne çevrilir.
 4. **İkinci çözüm:** `qwen2.5:7b` her test sorusunu cevap anahtarını görmeden yeniden çözer. Önce kısa bir gerekçe yazar, sonra doğru
    olabilecek bütün şıkları işaretler. Yalnızca anahtardaki şıkkı işaretlediyse soru teste girer. Yeterli soru kalmazsa elenenlerle
-   tamamlanır ve sonuç ekranı bunları belirtir. Kayıtlı 200 soruda sağlam soru oranı böylece %73'ten %87'ye çıktı
-   ([ölçüm](docs/model-karsilastirma.md)).
+   tamamlanır ve sonuç ekranı bunları belirtir. Kayıtlı 200 soruda sağlam soru oranı %73'ten %87'ye çıktı; baştan
+   üretilen 20 testte ise kazanç çok daha küçüktü: önce 75, şimdi 79 / 100 ([ölçüm](docs/model-karsilastirma.md)).
 5. Ollama kapalıysa `503 AI_UNAVAILABLE` ve kullanıcıya Türkçe mesaj.
 
 Test sorularında doğru cevabın konumu **dengeli dağıtılır** (her 4 soruda A/B/C/D birer kez):
@@ -237,7 +237,7 @@ akilli-asistan/
 ## Bilinen sınırlamalar
 
 - Yerel geliştirme kurulumudur: HTTP (HTTPS değil), tek makine; üretim için TLS, hız sınırlama ve yedekleme gerekir.
-- **Testteki soruların yaklaşık sekizde biri büyük olasılıkla hâlâ hatalıdır.** Biçim denetiminden geçen 200 sorunun 145'i sağlamdı; ikinci çözümden sonra kalan 151 sorunun 132'si sağlam ([ölçüm](docs/model-karsilastirma.md)). Yazım kuralları gibi notlarda oran çok daha düşüktür. Sonuç ekranı öğrenciyi uyarır.
+- **Testteki soruların yaklaşık beşte biri hâlâ hatalıdır.** İkinci çözümle üretilen 100 sorunun 79'u sağlamdı ([ölçüm](docs/model-karsilastirma.md)). Yazım kuralları gibi notlarda soruların çoğu hatalıdır. Sonuç ekranı öğrenciyi uyarır. Denenecek ilk şey, ikinci çözüm için daha büyük bir model.
 - PDF'ten yalnızca seçilebilir metin okunur; taranmış (resim) PDF'ler için OCR yoktur.
 
 ## Hazırlayan

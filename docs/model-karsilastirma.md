@@ -80,8 +80,26 @@ anahtarlı 24 sorudan 7'si, birden çok doğru şıklı 22 sorudan 8'i, anlaşı
 - Yazım kurallarında ikinci çözüm de yetmiyor: kalan 11 sorudan yalnızca 4'ü sağlam.
 - Bedeli: ekran kartsız GitHub bilgisayarında soru başına ortalama 17 sn.
 
-Sayılar, değişiklikten önce üretilmiş sorularla ölçüldü. Yeni adımla üretilen testler ayrıca değerlendirilmedi. Tablo
-`node tools/n8n-gen/eval/check.mjs` ile yeniden basılır.
+### Uygulamada ne kadar işe yarıyor?
+
+Yukarıdaki sayılar, değişiklikten önce üretilmiş sorulardan geliyor. Uygulama daha sonra aynı 10 nottan, modeli nota göre kendisi
+seçerek ve yeni adımı kullanarak 20 test üretti
+([çalıştırma](https://github.com/Aydinfatih21/akilli-asistan/actions/runs/52662313980)). Sorular, ikinci çözümün kararı görülmeden
+notlarla karşılaştırıldı.
+
+| | Sağlam soru |
+|---|---|
+| Önce, aynı model seçimiyle | 75 / 100 |
+| İkinci çözümle üretilen testler | **79 / 100** |
+
+Kazanç, kayıtlı sorulardaki kadar büyük değil; bu fark rastlantı da olabilir. Testlere giren 21 hatalı sorunun 18'ini ikinci çözüm onaylamıştı. En çok hata
+yazım kurallarında (10 sorudan 7'si) ve Bayes teoreminde (10 sorudan 6'sı). Küçük bir model, sağlam soru yazamadığı konuda iyi bir
+denetçi de olmuyor. Adım yine de duruyor, çünkü kayıtlı sorularda ayrılan yarıda işe yaradı ve ekran kartıyla bedeli küçük. Denenecek
+ilk şey, ikinci çözümü daha büyük bir modele yaptırmak.
+
+Veriler: [yeni testler](../tools/n8n-gen/eval/results_new_tests.json),
+[hatalı bulunanlar](../tools/n8n-gen/eval/faulty_new_tests.json). Tablolar `node tools/n8n-gen/eval/check.mjs` ile, testler
+`node tools/n8n-gen/eval/run.mjs otomatik` ile yeniden üretilir.
 
 **Sınırlar:** 10 not küçük bir örneklemdir. Soruları notlarla karşılaştıran, projede kullanılan yapay zekâ asistanı Claude'dur; kararları
 bir öğretmen denetlemedi. Hatalı soruların listesi ve gerekçeleri [faulty.json](../tools/n8n-gen/eval/faulty.json) dosyasındadır.

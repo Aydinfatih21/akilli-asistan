@@ -41,3 +41,9 @@ for (const rule of Object.keys(rules)) {
 }
 console.log('\nSoru başına ortalama süre (GitHub, ekran kartsız):');
 for (const [name, s] of Object.entries(seconds)) console.log(`- ${name}: ${(s.reduce((a, b) => a + b, 0) / s.length).toFixed(1)} sn`);
+
+// Yeni adımla baştan üretilen testler: model nota göre seçildi, sorular ikinci çözümden geçti
+const fresh = read('results_new_tests.json').flatMap((r) => r.output);
+const wrong = read('faulty_new_tests.json');
+const routed = questions.filter((q) => (q.model === 'qwen2.5:7b') === ['Türev kuralları', 'Ohm ve Kirchhoff yasaları', 'Koşullu olasılık ve Bayes teoremi'].includes(q.item));
+console.log(`\nUygulamadaki model seçimiyle: önce ${routed.filter((q) => q.sound).length} / ${routed.length}, yeni adımla üretilen testlerde ${fresh.length - wrong.length} / ${fresh.length} sağlam.`);

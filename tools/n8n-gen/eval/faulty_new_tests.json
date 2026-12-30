@@ -1,0 +1,191 @@
+[
+ {
+  "item": "Fotosentez",
+  "run": 1,
+  "question": "Fotosentez olayının temel amacı nedir?",
+  "marked": "Işık enerjisini kimyasal enerjiye dönüştürmek",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "Besin üretmek de temel amaç sayılır."
+ },
+ {
+  "item": "Mitoz ve mayoz",
+  "run": 1,
+  "question": "Mitoz ve mayoz bölünmeler arasındaki temel fark nedir?",
+  "marked": "Mitozda kromozom sayısı artarken, mayozda azalır",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "Mitozda kromozom sayısı artmaz, aynı kalır."
+ },
+ {
+  "item": "SQL sorguları",
+  "run": 1,
+  "question": "Aşağıdakilerden hangisi INNER JOIN'in temel özelliğini en iyi tanımlar?",
+  "marked": "Soldaki tablodan yalnızca eşleşen satırları getirir",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "\"Sağdaki tablodan yalnızca eşleşen satırlar\" da aynı ölçüde doğru."
+ },
+ {
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "A olayının olasılığı P(A) ve B olayının olasılığı P(B) verildiğinde P(A ve B) hesaplamak için hangi formülü kullanırız?",
+  "marked": "P(A ve B) = P(A)·P(B)",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "P(A)·P(B) yalnızca bağımsız olaylarda geçerli; soru bunu söylemiyor."
+ },
+ {
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "A olayının olasılığı P(A) ve B olayının olasılığı P(B) verildiğinde P(A|B) hesaplamak için hangi formülü kullanırız?",
+  "marked": "P(A|B) = P(A ve B) / P(B)",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "Bayes formülü de P(A|B) verir."
+ },
+ {
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 1,
+  "question": "A olayının ve B olayının gerçekleştiği bilindiğinde A olayının olasılığını hesaplamak için hangi formülü kullanırız?",
+  "marked": "P(A|B) = P(A ve B) / P(B)",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "Bayes formülü de P(A|B) verir."
+ },
+ {
+  "item": "Arz ve talep",
+  "run": 1,
+  "question": "Talebin fiyat esnekliğini hesaplarken hangi oranı kullanırız?",
+  "marked": "Fiyattaki yüzde değişimi / Miktardaki yüzde değişimi",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "Oran ters."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki cümlelerin hangisinde ‘ki’ bağlacı doğru kullanılmıştır?",
+  "marked": "Duydum ki gitmişsin.",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "\"Ben ki\", \"O ki\" de ayrı ve doğru yazılmış."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki cümlelerin hangisinde ‘de’ bağlacı doğru kullanılmıştır?",
+  "marked": "O da gelmek istedi.",
+  "checked": false,
+  "problem": "birden çok doğru şık",
+  "why": "\"Ben de onu tanıyorum.\" da doğru."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 1,
+  "question": "Aşağıdaki ifadelerden hangisinde ‘-de’ durumu eki doğru kullanılmıştır?",
+  "marked": "Kitap masada.",
+  "checked": false,
+  "problem": "birden çok doğru şık",
+  "why": "Dört şık da doğru."
+ },
+ {
+  "item": "Mitoz ve mayoz",
+  "run": 2,
+  "question": "Aşağıdakilerden hangisi mitoz bölünmenin temel bir işlevidir?",
+  "marked": "Yaralanmış dokuların onarılması",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "Mitoz tek hücrelilerde çoğalmayı da sağlar."
+ },
+ {
+  "item": "Süreçler ve iş parçacıkları",
+  "run": 2,
+  "question": "Aşağıdakilerden hangisi kilitlenmenin (deadlock) oluşması için gerekli koşullardan biri değildir?",
+  "marked": "Kaynakların zorla geri alınamaması",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "Dört şık da kilitlenme koşulu."
+ },
+ {
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "B olayının gerçekleştiği bilindiğinde A olayının olasılığı P(A|B) = P(A ve B) / P(B) ile bulunur. Bu ifade hangi durumda kullanılır?",
+  "marked": "A ve B bağımlı olduğunda",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "Tanım bağımsız olaylarda da geçerli."
+ },
+ {
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "Bayes teoremi P(A|B) = P(B|A)·P(A) / P(B) ile ifade edilir. Bu teorem hangi durumlar için kullanılır?",
+  "marked": "A ve B bağımlı olduğunda",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "Teorem bağımsız olaylarda da geçerli."
+ },
+ {
+  "item": "Koşullu olasılık ve Bayes teoremi",
+  "run": 2,
+  "question": "Bir hastalığın görülme sıklığı %1 ve bir testin pozitif olma olasılığı %90 ve %9 olarak verildiğinde, testi pozitif çıkan bir kişinin gerçekten hastalıktan olma olasılığı %9.09 olarak hesaplanmıştır. Bu durumda testin pozitif olma olasılığı %90 ve %9 verilmesi ne durumu ifade eder?",
+  "marked": "Hastalığın görülme sıklığı düşük",
+  "checked": true,
+  "problem": "anlaşılmaz",
+  "why": "Verilen oranlar hastalığın sıklığını göstermez; soru anlaşılmıyor."
+ },
+ {
+  "item": "Osmanlı yenileşme hareketleri",
+  "run": 2,
+  "question": "Tanzimat Fermanı'nda yer alan ‘verginin gelire göre alınması’ ilkesi neyi ifade etmektedir?",
+  "marked": "Gelire göre belirlenen vergi oranlarının uygulanması",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "Yüksek gelirliden daha fazla vergi alınması da doğru."
+ },
+ {
+  "item": "Arz ve talep",
+  "run": 2,
+  "question": "Talep eğrisinin kaymasına neden olabilecek faktörlerden biri aşağıdakilerden hangisidir?",
+  "marked": "İlgili malların fiyatlarındaki değişiklikler",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "Kalitenin artması da zevkler üzerinden talebi kaydırır."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki kelimelerden hangisi bitişik yazılması gereken kelimelerden biridir?",
+  "marked": "Her şey",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "\"Her şey\" ayrı yazılır; öteki üçü bitişik."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki cümlelerin hangisinde bağlaçların kullanımı doğru değildir?",
+  "marked": "Oysaki, sen gelmek istemiyorsun.",
+  "checked": true,
+  "problem": "yanlış anahtar",
+  "why": "Şıkların hepsi doğru yazılmış."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki cümlelerin hangisinde ünlü uyumu kuralları doğru uygulanmıştır?",
+  "marked": "Geliyor musun?",
+  "checked": true,
+  "problem": "birden çok doğru şık",
+  "why": "\"Geliyor mu?\" da uyumlu."
+ },
+ {
+  "item": "Yazım kuralları: de, ki, mi",
+  "run": 2,
+  "question": "Aşağıdaki cümlelerin hangisinde ‘de’ bağlacı doğru kullanılmıştır?",
+  "marked": "Ben’de bir sorun yok.",
+  "checked": false,
+  "problem": "yanlış anahtar",
+  "why": "\"Ben’de\" yanlış; öteki üçü doğru."
+ }
+]
