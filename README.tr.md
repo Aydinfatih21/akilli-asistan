@@ -58,7 +58,7 @@ ve hatalarına göre — geçmiş testlerini de hesaba katarak — **kişisel ç
 |---|---|---|---|
 | 1 | **Soru-cevap** | `/chat/send` | Derse bağlı sohbette o dersin notları bağlam olarak verilir; son 10 mesaj geçmişi; yanıt Türkçe ve Markdown |
 | 2 | **Not özetleme** | `/notes/summarize` | JSON şemalı özet + hap bilgi kartları; özet saklanır, tekrar istenirse model çağrılmaz |
-| 3 | **Test oluşturma** | `/quizzes/generate` | JSON şeması ve soru bazında doğrulama; **doğru cevap istemciye gönderilmez**; şıklar dengeli dağıtılır |
+| 3 | **Test oluşturma** | `/quizzes/generate` | JSON şeması ve soru bazında doğrulama; her soru anahtarsız yeniden çözülür, uyuşmayan elenir; **doğru cevap istemciye gönderilmez**; şıklar dengeli dağıtılır |
 | 4 | **Performans değerlendirme** | `/quizzes/submit` | Puanlama kodla; zayıf + **tekrarlayan** konular; yapay zekâ önerisi, olmazsa kural tabanlı yedek öneri |
 
 ### Diğer özellikler
@@ -115,11 +115,15 @@ Bu yüzden her yapay zekâ çağrısı aynı desenle korunur:
 3. Kural bozulursa **en fazla 3 deneme**; sonra anlamlı bir hata (`502 AI_BAD_OUTPUT`) veya
    değerlendirmede kural tabanlı **yedek öneri** — puan her durumda döner.
    Tüm yapay zekâ çağrılarında 3. deneme **diğer modelle** yapılır (yedek model; sohbette yanıtın altında `yedek model` yazar).
-   Testte model istenenden **2 fazla soru** üretir; kurala uymayan sorular tek tek elenir, test bütünüyle reddedilmez.
+   Testte model istenenin **yarısı kadar fazla soru** üretir; kurala uymayan sorular tek tek elenir, test bütünüyle reddedilmez.
    Uzun bir sohbet yanıtına yalnızca birkaç yabancı karakter kaçmışsa yanıt çöpe atılmaz, o karakterler silinir.
    Sohbette yanıt Çince/Kiril içerirse 2. deneme hemen diğer modelle yapılır; dil kuralı son kullanıcı mesajına da hatırlatılır.
    Modelin yazdığı LaTeX (`\frac`, `\lim`, `\[ \]`) uygulamada okunabilsin diye düz metne çevrilir.
-4. Ollama kapalıysa `503 AI_UNAVAILABLE` ve kullanıcıya Türkçe mesaj.
+4. **İkinci çözüm:** `qwen2.5:7b` her test sorusunu cevap anahtarını görmeden yeniden çözer. Önce kısa bir gerekçe yazar, sonra doğru
+   olabilecek bütün şıkları işaretler. Yalnızca anahtardaki şıkkı işaretlediyse soru teste girer. Yeterli soru kalmazsa elenenlerle
+   tamamlanır ve sonuç ekranı bunları belirtir. Kayıtlı 200 soruda sağlam soru oranı böylece %73'ten %87'ye çıktı
+   ([ölçüm](docs/model-karsilastirma.md)).
+5. Ollama kapalıysa `503 AI_UNAVAILABLE` ve kullanıcıya Türkçe mesaj.
 
 Test sorularında doğru cevabın konumu **dengeli dağıtılır** (her 4 soruda A/B/C/D birer kez):
 modeller doğru cevabı hep ilk şıkka koyma eğiliminde olduğundan rastgele karıştırma yeterli değildir.
@@ -150,7 +154,7 @@ Ayarlar → Gelişmiş'ten model elle de seçilebilir.
 ### n8n iş akışları koddan üretilir
 
 Workflow JSON'ları elle değil, [tools/n8n-gen](tools/n8n-gen) altındaki Python üreticilerle oluşturulur;
-Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 176 senaryoyla** ve
+Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 185 senaryoyla** ve
 GitHub'da **gerçek n8n ile MongoDB üzerinde** otomatik test edilir (bkz. [Testler](#testler)). Kimlikler addan
 türetildiği için kaynak değişmediyse üretilen dosyalar da değişmez.
 
@@ -208,7 +212,7 @@ Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna izin verin ve uygulamay
 
 | Katman | Nasıl | Kapsam |
 |---|---|---|
-| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 176 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, silme, PDF) |
+| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 185 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, silme, PDF) |
 | Uçtan uca | `scripts/*.ps1` | 44 kontrol: çalışan sistem üzerinde kayıt, dersler, sohbet, not → özet → test → değerlendirme, PDF ve hata kodları |
 | Flutter | `cd mobile && flutter test` | 20 test: HTTP istemcisi (oturum, hata, zaman aşımı), Markdown görüntüleyici, JSON → model dönüşümleri |
 | Gerçek modeller | `node tools/n8n-gen/eval/run.mjs` | Model çıktısının doğrulamadan geçme oranı ([sonuçlar](docs/model-karsilastirma.md)) |
@@ -233,7 +237,7 @@ akilli-asistan/
 ## Bilinen sınırlamalar
 
 - Yerel geliştirme kurulumudur: HTTP (HTTPS değil), tek makine; üretim için TLS, hız sınırlama ve yedekleme gerekir.
-- **Üretilen test sorularının yaklaşık dörtte biri hatalıdır.** Kod denetimi biçimi ve dili yakalar, içeriği yakalayamaz: denetimden geçen 200 sorunun 145'i gerçekten doğruydu ([ölçüm](docs/model-karsilastirma.md)). Sonuç ekranı öğrenciyi bu konuda uyarır.
+- **Testteki soruların yaklaşık sekizde biri büyük olasılıkla hâlâ hatalıdır.** Biçim denetiminden geçen 200 sorunun 145'i sağlamdı; ikinci çözümden sonra kalan 151 sorunun 132'si sağlam ([ölçüm](docs/model-karsilastirma.md)). Yazım kuralları gibi notlarda oran çok daha düşüktür. Sonuç ekranı öğrenciyi uyarır.
 - PDF'ten yalnızca seçilebilir metin okunur; taranmış (resim) PDF'ler için OCR yoktur.
 
 ## Hazırlayan

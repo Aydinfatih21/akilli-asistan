@@ -38,6 +38,8 @@ void main() {
     });
     expect(r.percent, 60);
     expect(r.results.single.selectedIndex, isNull);
+    expect(r.results.single.doubtful, isFalse); // eski testlerde ikinci çözüm yok
+    expect(QuestionResult.fromJson({'question_id': 'a', 'checked': false}).doubtful, isTrue);
     expect(r.recommendationSource, 'fallback');
   });
 

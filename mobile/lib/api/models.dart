@@ -259,6 +259,7 @@ class QuestionResult {
     required this.correctIndex,
     required this.isCorrect,
     required this.explanation,
+    this.doubtful = false,
   });
 
   factory QuestionResult.fromJson(Map<String, dynamic> j) => QuestionResult(
@@ -267,6 +268,7 @@ class QuestionResult {
         correctIndex: asInt(j['correct_index']) ?? 0,
         isCorrect: j['is_correct'] == true,
         explanation: asStr(j['explanation']),
+        doubtful: j['checked'] == false,
       );
 
   final String questionId;
@@ -274,6 +276,7 @@ class QuestionResult {
   final int correctIndex;
   final bool isCorrect;
   final String explanation;
+  final bool doubtful; // ikinci çözüm cevap anahtarıyla uyuşmadı
 }
 
 class QuizResult {

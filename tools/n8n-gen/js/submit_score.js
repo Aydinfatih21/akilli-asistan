@@ -81,6 +81,7 @@ return [{
     results: graded.map((g) => ({
       question_id: g.q.id, selected_index: g.sel, correct_index: g.q.correct_index,
       is_correct: g.ok, explanation: g.q.explanation,
+      checked: g.q.checked ?? null, // false: ikinci çözüm anahtarla uyuşmadı
     })),
     weak_topics,
     recurring_topics,

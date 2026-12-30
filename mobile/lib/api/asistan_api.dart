@@ -88,7 +88,7 @@ class AsistanApi {
       Quiz.fromJson(await client.post(
         'quizzes/generate',
         body: {'note_id': noteId, 'question_count': count, 'difficulty': difficulty, 'model': model},
-        timeout: ApiClient.aiTimeout,
+        timeout: ApiClient.quizTimeout,
       ));
 
   /// [answers]: soru id → seçilen şık (0-3) veya boş bırakıldıysa null.

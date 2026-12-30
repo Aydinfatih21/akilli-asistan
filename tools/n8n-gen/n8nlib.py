@@ -170,12 +170,17 @@ class Workflow:
                          "position": pos, "onError": "continueErrorOutput",
                          "parameters": {"operation": "pdf", "binaryPropertyName": binary_prop, "options": {}}})
 
-    def http_json(self, name, url, body_expr, pos, timeout_ms=120000):
+    def http_json(self, name, url, body_expr, pos, timeout_ms=300000, one_by_one=False):
+        """one_by_one: gelen her öğe için sırayla istek atar; hata veren öğe de aynı çıkıştan, sırasını koruyarak çıkar."""
+        options = {"timeout": timeout_ms}
+        if one_by_one:
+            options["batching"] = {"batch": {"batchSize": 1, "batchInterval": 0}}
         return self.add({"name": name, "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2,
-                         "position": pos, "onError": "continueErrorOutput",
+                         "position": pos,
+                         "onError": "continueRegularOutput" if one_by_one else "continueErrorOutput",
                          "parameters": {"method": "POST", "url": url, "sendBody": True,
                                         "specifyBody": "json", "jsonBody": body_expr,
-                                        "options": {"timeout": timeout_ms}}})
+                                        "options": options}})
 
     # ------------------------------------------------------------ desenler
     def route_result(self, prefix, src, ok, errors, fallback, x, y):

@@ -139,7 +139,34 @@ ollama.replies.push(JSON.stringify({ questions: [good(1), bad1, good(2), bad2, g
 let qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);
 ok(qz.status === 201 || qz.status === 200, `7 sorudan 2'si kurala uymasa da test oluştu (${qz.status})`);
 ok(qz.json?.data?.questions?.length === 5 && ollama.requests.length === 1, 'kalan 5 geçerli soru alındı, yeniden deneme yok');
-ok(lastBody().format.properties.questions.minItems === 7, 'modelden 2 yedek soru istendi (5+2)');
+ok(lastBody().format.properties.questions.minItems === 8, 'modelden 3 yedek soru istendi (5+3)');
+console.log('--- test üretimi: soruyu anahtarsız çözdürme');
+const pickYear = (year) => (b) => JSON.stringify({ reason: 'x', correct: year.split('+').map((y) => b.messages[1].content.match(new RegExp(`^([A-D])\\) ${y}$`, 'm'))[1]) });
+const storedQuiz = (r) => db.quizzes.find((q) => q.id === r.json.data.quiz_id).questions;
+const eight = () => JSON.stringify({ questions: [1, 2, 3, 4, 5, 6, 7, 8].map(good) });
+ollama.checks.length = 0;
+ollama.solver = (b) => pickYear(/sorusu 1:/.test(b.messages[1].content) ? '1299' : /sorusu 2:/.test(b.messages[1].content) ? '1299+1453' : '1453')(b); // 1: başka şık, 2: iki doğru şık
+ollama.replies.push(eight());
+qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);
+ok(ollama.checks.length === 8 && ollama.checks.every((b) => b.model === 'qwen2.5:7b'), 'yedekler dahil 8 soru akıl yürütme modeline çözdürüldü');
+ok(ollama.checks.every((b) => !/correct_|anahtar|açıklama|Notta belirtilmiştir/i.test(JSON.stringify(b))), 'çözen modele anahtar ve açıklama verilmedi');
+ok(storedQuiz(qz).length === 5 && storedQuiz(qz).every((q) => q.checked && !/sorusu [12]:/.test(q.question)), 'çözümü uyuşmayan iki soru teste girmedi');
+ok(storedQuiz(qz).every((q) => q.options[q.correct_index] === '1453'), 'karıştırmadan sonra anahtar doğru şıkta');
+ollama.solver = (b) => pickYear(/sorusu [1-6]:/.test(b.messages[1].content) ? '1299' : '1453')(b);
+ollama.replies.push(eight());
+qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);
+ok(storedQuiz(qz).length === 5 && storedQuiz(qz).filter((q) => q.checked).length === 2, 'yeterli soru kalmazsa eksik, işaretlenen sorularla tamamlandı');
+ok(!/checked/.test(qz.text), 'öğrenci hangi sorunun şüpheli olduğunu testten önce görmez');
+const flagged = api('quizzes/submit', { quiz_id: qz.json.data.quiz_id, answers: [] }, A).json.data.results;
+ok(flagged.filter((x) => x.checked === false).length === 3 && flagged.filter((x) => x.checked).length === 2, 'sonuçta şüpheli sorular işaretli');
+ollama.solver = () => { throw new Error('zaman aşımı'); };
+ollama.replies.push(eight());
+qz = api('quizzes/generate', { note_id: nt, question_count: 5 }, A);
+ok(qz.json?.ok && storedQuiz(qz).length === 5 && storedQuiz(qz).every((q) => q.checked === false), 'çözen model yanıt vermezse test yine oluşur');
+ollama.solver = () => 'bozuk';
+ollama.replies.push(eight());
+ok(api('quizzes/generate', { note_id: nt, question_count: 5 }, A).json?.ok, 'çözen modelin bozuk yanıtı testi durdurmaz');
+ollama.solver = null;
 const tf = { question: "Soru eki 'mi' her zaman ayrı yazılır.", options: ['Doğru', "explanation: Soru eki 'mi' ayrı yazılır.", 'Yanlış', 'correct_answer: A) Doğru'],
   correct_answer: 'Doğru', explanation: 'Kural.', topic: 'Soru eki' };
 const tf2 = { ...good(8), options: ['Doğru', 'Yanlış', '1453', '1923'], correct_answer: 'Doğru' };

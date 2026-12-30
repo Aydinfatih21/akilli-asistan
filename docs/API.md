@@ -220,7 +220,8 @@ Notu, ondan üretilen testleri ve bu testlerin sonuçlarını siler; ders ve di�
 { "note_id": "…", "question_count": 5, "difficulty": "medium", "model": "qwen2.5:7b" }
 ```
 - `question_count`: 5–10 (varsayılan 5) · `difficulty`: `easy` | `medium` | `hard`
-- Modelden `question_count + 2` soru istenir; kurala uymayan sorular (cevabı soru metninde, doğru cevap şıklarda yok, tekrar, Türkçe dışı karakter…) elenir. Yeterli geçerli soru yoksa yeniden denenir; 3. deneme diğer modelle yapılır. 3 denemede de olmazsa `502 AI_BAD_OUTPUT`, elenme nedenleri `error.detail` alanında.
+- Modelden yarısı kadar fazla soru istenir (5 için 8, 10 için 15); kurala uymayan sorular (cevabı soru metninde, doğru cevap şıklarda yok, tekrar, Türkçe dışı karakter…) elenir. Yeterli geçerli soru yoksa yeniden denenir; 3. deneme diğer modelle yapılır. 3 denemede de olmazsa `502 AI_BAD_OUTPUT`, elenme nedenleri `error.detail` alanında.
+- Geçen her soru, cevap anahtarı gösterilmeden yeniden çözdürülür. Çözümü anahtarla uyuşanlar teste girer; yetmezse kalanlarla tamamlanır.
 
 **Yanıtta doğru cevap ve açıklama YOKTUR** (sunucuda saklanır, teslimden sonra döner):
 ```json
@@ -247,12 +248,13 @@ Notu, ondan üretilen testleri ve bu testlerin sonuçlarını siler; ders ve di�
   "attempt_id": "…", "score": 4, "total": 5, "percent": 80,
   "results": [
     { "question_id": "…", "selected_index": 1, "correct_index": 1, "is_correct": true,
-      "explanation": "Flutter, Dart dilini kullanır." } ],
+      "explanation": "Flutter, Dart dilini kullanır.", "checked": true } ],
   "weak_topics": ["Widget yaşam döngüsü"],
   "recurring_topics": [ { "topic": "Widget yaşam döngüsü", "previous": 2 } ],
   "recommendation": "Widget yaşam döngüsü konusunda eksiğin var. initState ve dispose…",
   "recommendation_source": "ai", "recommendation_issue": null } }
 ```
+- `checked`: ikinci çözüm cevap anahtarıyla uyuştu mu? `false` ise uygulama uyarı gösterir; bu özellikten önceki testlerde `null`.
 - `recurring_topics`: bu testte yanlış yapılan ve aynı dersin **önceki testlerinde de** hata yapılan konular (`previous`: kaç önceki testte). Öneri bu konuları ayrıca vurgular.
 - `recommendation_issue`: yedek öneri kullanıldıysa nedeni (teşhis için).
 

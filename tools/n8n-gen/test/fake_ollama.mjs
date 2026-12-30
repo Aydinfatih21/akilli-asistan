@@ -4,6 +4,10 @@ import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 
 export function fakeReply(body) {
+  if (body.format?.properties?.correct) { // soruyu anahtarsız çözme: sahte sorularda doğru şık "Dart"
+    const letter = body.messages[1].content.match(/^([A-D])\) Dart$/m);
+    return JSON.stringify({ reason: 'Notta yazıyor.', correct: [letter ? letter[1] : 'A'] });
+  }
   if (body.format?.properties?.questions) {
     const n = body.format.properties.questions.minItems;
     return JSON.stringify({ questions: Array.from({ length: n }, (_, i) => ({

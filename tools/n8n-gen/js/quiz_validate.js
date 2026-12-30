@@ -1,6 +1,5 @@
-// Model çıktısını case dokümanındaki şemaya göre doğrular, correct_answer'ı correct_index'e çevirir
-// ve şıkları karıştırır (modeller doğru cevabı hep aynı sıraya koyma eğilimindedir).
-const crypto = require('crypto');
+// Model çıktısını case dokümanındaki şemaya göre doğrular ve correct_answer'ı correct_index'e çevirir.
+// Geçen bütün sorular (yedekler dahil) çıkar; hangilerinin teste gireceğine "Test: soruları seç" karar verir.
 const r = $input.first().json;
 const req = $('Test: istek').first().json;
 const raw = (r.message && typeof r.message.content === 'string') ? r.message.content : '';
@@ -16,12 +15,11 @@ const check = () => {
   const qs = j && Array.isArray(j.questions) ? j.questions : null;
   if (!qs) return { problem: '"questions" dizisi yok' };
   // Her soru tek tek denetlenir; kurala uymayan soru elenir (model yedek sorular üretir).
-  // İstenen sayıda geçerli soru kalırsa test kabul edilir.
+  // En az istenen sayıda geçerli soru kalırsa test kabul edilir.
   const out = [];
   const rejected = [];
   const seen = new Set();
   for (const [i, q] of qs.entries()) {
-    if (out.length >= req.count) break;
     const no = i + 1;
     const question = clean(q && q.question);
     const options = Array.isArray(q && q.options) ? q.options.map(noLetter) : [];
@@ -54,20 +52,6 @@ const check = () => {
   if (out.length < req.count) {
     return { problem: `${out.length} geçerli soru (${req.count} gerekli); elenen: ${rejected.join('; ') || 'yok'}`, rejected, examined: qs.length };
   }
-
-  // Doğru cevap konumlarını DENGELİ dağıt: her 4 soruda A/B/C/D birer kez (sırası rastgele).
-  // Böylece "doğru cevap hep A" gibi bir örüntü oluşamaz; yanlış şıklar da karıştırılır.
-  const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const m = crypto.randomInt(k + 1); [a[k], a[m]] = [a[m], a[k]]; } return a; };
-  let slots = [];
-  while (slots.length < out.length) slots.push(...shuffle([0, 1, 2, 3]));
-  slots = shuffle(slots.slice(0, out.length));
-  out.forEach((q, i) => {
-    const correct = q.options[q.correct_index];
-    const others = shuffle(q.options.filter((_, k) => k !== q.correct_index));
-    others.splice(slots[i], 0, correct);
-    q.options = others;
-    q.correct_index = slots[i];
-  });
   return { questions: out, rejected, examined: out.length + rejected.length };
 };
 

@@ -431,7 +431,7 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ model: ($runIndex >= 2 || ($runIndex === 1 && $('Yanıtı doğrula').last().json.problem === 'Türkçe dışı karakter')) ? $('Soru: hazırla').first().json.fallback_model : $('Soru: hazırla').first().json.primary_model, messages: $('Soru: hazırla').first().json.messages, stream: false, options: { temperature: 0.3, num_ctx: 8192 } }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 300000
         }
       },
       "id": "d046477e-24ef-5822-a25e-b1bb5a9aa705"

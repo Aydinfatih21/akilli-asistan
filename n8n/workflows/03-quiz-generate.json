@@ -11,7 +11,7 @@
         -340
       ],
       "parameters": {
-        "content": "## 03-quiz-generate — Otomatik test oluşturma (Zorunlu 3)\nDers notundan 5-10 çoktan seçmeli soru. Ollama `format` ile JSON şeması zorlanır; çıktı case dokümanındaki şemaya göre doğrulanır (4 farklı şık, correct_answer şıklardan biri, açıklama, konu, Türkçe), şıklar karıştırılır, en fazla 3 deneme.\n**Doğru cevap ve açıklama istemciye gönderilmez**; testle birlikte veritabanında saklanır.",
+        "content": "## 03-quiz-generate — Otomatik test oluşturma (Zorunlu 3)\nDers notundan 5-10 çoktan seçmeli soru. Ollama `format` ile JSON şeması zorlanır; çıktı case dokümanındaki şemaya göre doğrulanır (4 farklı şık, correct_answer şıklardan biri, açıklama, konu, Türkçe), en fazla 3 deneme. Sonra her soru **anahtar gösterilmeden** yeniden çözdürülür; çözümü anahtarla uyuşmayan soru elenir. Şıklar karıştırılır.\n**Doğru cevap ve açıklama istemciye gönderilmez**; testle birlikte veritabanında saklanır.",
         "width": 1000,
         "height": 220
       },
@@ -325,16 +325,71 @@
         -220
       ],
       "parameters": {
-        "jsCode": "// Test üretimi için Ollama isteğini hazırlar. Şema, case dokümanındaki yapı + \"topic\".\nconst n = $('Test: not').first().json;\nconst r = $('Test: istek').first().json;\nconst level = {\n  easy: 'kolay (temel tanımlar ve kavramlar)',\n  medium: 'orta (kavramları anlama ve karşılaştırma)',\n  hard: 'zor (uygulama, analiz ve çıkarım)',\n}[r.difficulty];\n// Model birkaç fazla (yedek) soru üretir; kurallara uymayan sorular kodda elenir.\nconst ask = r.count + 2;\nconst schema = {\n  type: 'object',\n  properties: {\n    questions: {\n      type: 'array', minItems: ask, maxItems: ask,\n      items: {\n        type: 'object',\n        properties: {\n          question: { type: 'string' },\n          options: { type: 'array', items: { type: 'string' }, minItems: 4, maxItems: 4 },\n          correct_answer: { type: 'string' },\n          explanation: { type: 'string' },\n          topic: { type: 'string' },\n        },\n        required: ['question', 'options', 'correct_answer', 'explanation', 'topic'],\n      },\n    },\n  },\n  required: ['questions'],\n};\nconst system = [\n  'Sen üniversite öğrencileri için ders notlarından çoktan seçmeli test hazırlayan bir öğretim asistanısın.',\n  'KURALLAR:',\n  '1. YALNIZCA Türkçe yaz. Çince, Japonca, Korece veya Kiril alfabesinden tek bir karakter bile kullanma.',\n  `2. Tam olarak ${ask} soru üret. Zorluk düzeyi: ${level}.`,\n  '3. Sorular YALNIZCA verilen ders notundaki bilgilere dayansın.',\n  '4. Her sorunun tam 4 farklı seçeneği olsun ve yalnızca biri doğru olsun. Seçeneklerin başına \"A)\" gibi harf koyma.',\n  '5. \"correct_answer\", doğru seçeneğin metniyle BİREBİR aynı olsun.',\n  '6. \"explanation\", doğru cevabın neden doğru olduğunu 1-2 cümleyle açıklasın.',\n  '7. \"topic\", sorunun ölçtüğü konuyu 1-4 kelimeyle belirtsin (ör. \"Widget türleri\").',\n  '8. Aynı soruyu tekrarlama; \"Hepsi\" veya \"Hiçbiri\" seçeneğini kullanma.',\n  '9. Doğru cevabı soru metninin içinde verme; yanlış seçenekler de akla yatkın olsun.',\n  '10. Soruları dil bilgisi açısından düzgün, açık ve tek anlamlı yaz.',\n  '11. Doğru/Yanlış sorusu yazma; her soru gerçek bir soru cümlesi olsun ve 4 seçeneğin dördü de anlamlı birer cevap olsun.',\n  '12. Not kurallardan oluşuyorsa kuralı doğru/yanlış diye sorma; kuralı uygulatan bir soru sor. Örnek biçim: \"Aşağıdaki cümlelerin hangisinde soru eki doğru yazılmıştır?\" ve 4 seçenek olarak 4 farklı örnek cümle.',\n  '13. Seçeneklere yalnızca cevap metnini yaz; \"explanation\", \"correct_answer\" gibi alan adlarını seçenek olarak yazma.',\n  'Bir sorunun doğru biçimine örnek (içeriği nottan değil, yalnızca biçimi örnek al):',\n  '{\"question\": \"Aşağıdakilerden hangisi bir yazım kuralının amacıdır?\", \"options\": [\"Yazıda birliği sağlamak\", \"Cümleleri kısaltmak\", \"Yabancı kelimeleri çoğaltmak\", \"Noktalama işaretlerini kaldırmak\"], \"correct_answer\": \"Yazıda birliği sağlamak\", \"explanation\": \"Yazım kuralları yazıda ortak bir düzen ve birlik sağlar.\", \"topic\": \"Yazım kurallarının amacı\"}',\n].join('\\n');\n// Otomatik model seçimi: formül yoğun / sayısal notlar → akıl yürütme modeli, diğerleri → Türkçe anlatım modeli\nconst low = n.content.toLocaleLowerCase('tr');\nconst symbolRatio = (n.content.match(/[=^+*/×÷√∫<>]/g) || []).length / Math.max(n.content.length, 1);\nconst hits = ['türev', 'integral', 'limit', 'denklem', 'matris', 'olasılık', 'fonksiyon', 'formül', 'algoritma', 'kod']\n  .filter((w) => low.includes(w)).length;\n// Uzun bir metinde birkaç formül oranı düşük tutar (ör. Ohm yasası), bu yüzden eşitlikler ayrıca sayılır\nconst equations = (n.content.match(/[\\p{L}\\d)']\\s*=\\s*[-\\p{L}\\d(√]/gu) || []).length;\nconst route = symbolRatio > 0.01 || hits >= 2 || equations >= 2 ? 'reasoning' : 'text';\n\nreturn [{\n  json: {\n    route,\n    body: {\n      model: r.model,\n      stream: false,\n      format: schema,\n      options: { temperature: 0.4, num_ctx: 8192 },\n      messages: [\n        { role: 'system', content: system },\n        { role: 'user', content: `Ders notu başlığı: ${n.title}\\n\\nDers notu:\\n${n.content}` },\n      ],\n    },\n  },\n}];\n"
+        "jsCode": "// Test üretimi için Ollama isteğini hazırlar. Şema, case dokümanındaki yapı + \"topic\".\nconst n = $('Test: not').first().json;\nconst r = $('Test: istek').first().json;\nconst level = {\n  easy: 'kolay (temel tanımlar ve kavramlar)',\n  medium: 'orta (kavramları anlama ve karşılaştırma)',\n  hard: 'zor (uygulama, analiz ve çıkarım)',\n}[r.difficulty];\n// Model yarısı kadar fazla (yedek) soru üretir: kurallara uymayanları kod, hatalı görünenleri ikinci çözüm eler.\nconst ask = r.count + Math.ceil(r.count / 2);\nconst schema = {\n  type: 'object',\n  properties: {\n    questions: {\n      type: 'array', minItems: ask, maxItems: ask,\n      items: {\n        type: 'object',\n        properties: {\n          question: { type: 'string' },\n          options: { type: 'array', items: { type: 'string' }, minItems: 4, maxItems: 4 },\n          correct_answer: { type: 'string' },\n          explanation: { type: 'string' },\n          topic: { type: 'string' },\n        },\n        required: ['question', 'options', 'correct_answer', 'explanation', 'topic'],\n      },\n    },\n  },\n  required: ['questions'],\n};\nconst system = [\n  'Sen üniversite öğrencileri için ders notlarından çoktan seçmeli test hazırlayan bir öğretim asistanısın.',\n  'KURALLAR:',\n  '1. YALNIZCA Türkçe yaz. Çince, Japonca, Korece veya Kiril alfabesinden tek bir karakter bile kullanma.',\n  `2. Tam olarak ${ask} soru üret. Zorluk düzeyi: ${level}.`,\n  '3. Sorular YALNIZCA verilen ders notundaki bilgilere dayansın.',\n  '4. Her sorunun tam 4 farklı seçeneği olsun ve yalnızca biri doğru olsun. Seçeneklerin başına \"A)\" gibi harf koyma.',\n  '5. \"correct_answer\", doğru seçeneğin metniyle BİREBİR aynı olsun.',\n  '6. \"explanation\", doğru cevabın neden doğru olduğunu 1-2 cümleyle açıklasın.',\n  '7. \"topic\", sorunun ölçtüğü konuyu 1-4 kelimeyle belirtsin (ör. \"Widget türleri\").',\n  '8. Aynı soruyu tekrarlama; \"Hepsi\" veya \"Hiçbiri\" seçeneğini kullanma.',\n  '9. Doğru cevabı soru metninin içinde verme; yanlış seçenekler de akla yatkın olsun.',\n  '10. Soruları dil bilgisi açısından düzgün, açık ve tek anlamlı yaz.',\n  '11. Doğru/Yanlış sorusu yazma; her soru gerçek bir soru cümlesi olsun ve 4 seçeneğin dördü de anlamlı birer cevap olsun.',\n  '12. Not kurallardan oluşuyorsa kuralı doğru/yanlış diye sorma; kuralı uygulatan bir soru sor. Örnek biçim: \"Aşağıdaki cümlelerin hangisinde soru eki doğru yazılmıştır?\" ve 4 seçenek olarak 4 farklı örnek cümle.',\n  '13. Seçeneklere yalnızca cevap metnini yaz; \"explanation\", \"correct_answer\" gibi alan adlarını seçenek olarak yazma.',\n  'Bir sorunun doğru biçimine örnek (içeriği nottan değil, yalnızca biçimi örnek al):',\n  '{\"question\": \"Aşağıdakilerden hangisi bir yazım kuralının amacıdır?\", \"options\": [\"Yazıda birliği sağlamak\", \"Cümleleri kısaltmak\", \"Yabancı kelimeleri çoğaltmak\", \"Noktalama işaretlerini kaldırmak\"], \"correct_answer\": \"Yazıda birliği sağlamak\", \"explanation\": \"Yazım kuralları yazıda ortak bir düzen ve birlik sağlar.\", \"topic\": \"Yazım kurallarının amacı\"}',\n].join('\\n');\n// Otomatik model seçimi: formül yoğun / sayısal notlar → akıl yürütme modeli, diğerleri → Türkçe anlatım modeli\nconst low = n.content.toLocaleLowerCase('tr');\nconst symbolRatio = (n.content.match(/[=^+*/×÷√∫<>]/g) || []).length / Math.max(n.content.length, 1);\nconst hits = ['türev', 'integral', 'limit', 'denklem', 'matris', 'olasılık', 'fonksiyon', 'formül', 'algoritma', 'kod']\n  .filter((w) => low.includes(w)).length;\n// Uzun bir metinde birkaç formül oranı düşük tutar (ör. Ohm yasası), bu yüzden eşitlikler ayrıca sayılır\nconst equations = (n.content.match(/[\\p{L}\\d)']\\s*=\\s*[-\\p{L}\\d(√]/gu) || []).length;\nconst route = symbolRatio > 0.01 || hits >= 2 || equations >= 2 ? 'reasoning' : 'text';\n\nreturn [{\n  json: {\n    route,\n    body: {\n      model: r.model,\n      stream: false,\n      format: schema,\n      options: { temperature: 0.4, num_ctx: 8192 },\n      messages: [\n        { role: 'system', content: system },\n        { role: 'user', content: `Ders notu başlığı: ${n.title}\\n\\nDers notu:\\n${n.content}` },\n      ],\n    },\n  },\n}];\n"
       },
       "id": "3d43c248-5f8d-5e1a-b517-f3f262ba139d"
+    },
+    {
+      "name": "Test: çözüm istekleri",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        -300
+      ],
+      "parameters": {
+        "jsCode": "// Her soruyu cevap anahtarı OLMADAN yeniden çözdürecek istekleri hazırlar (soru başına bir öğe).\n// Çözüm anahtarla uyuşmuyorsa soru büyük olasılıkla hatalıdır. Ölçüm: docs/model-karsilastirma.md\nconst crypto = require('crypto');\nconst n = $('Test: not').first().json;\nconst LETTERS = ['A', 'B', 'C', 'D'];\n// Modeller doğru cevabı çoğunlukla ilk sıraya yazar; sıra ipucu vermesin diye şıklar karıştırılır.\nconst shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const m = crypto.randomInt(k + 1); [a[k], a[m]] = [a[m], a[k]]; } return a; };\nconst v = $input.first().json;\nreturn v.questions.map((q) => {\n  const correct = q.options[q.correct_index];\n  const options = shuffle([...q.options]);\n  return {\n    json: {\n      model: v.model, // soruları yazan model\n      question: { ...q, options, correct_index: options.indexOf(correct) },\n      body: {\n        model: $env.LLM_MODEL_REASONING || $env.LLM_MODEL,\n        stream: false,\n        format: {\n          type: 'object',\n          properties: {\n            reason: { type: 'string', maxLength: 400 },\n            correct: { type: 'array', items: { type: 'string', enum: LETTERS }, maxItems: 4 },\n          },\n          required: ['reason', 'correct'],\n        },\n        options: { temperature: 0, num_ctx: 8192, num_predict: 400, seed: 1 },\n        messages: [\n          { role: 'system', content: 'Sen dikkatli bir sınav denetçisisin. Önce \"reason\" alanında soruyu ders notuna göre en çok iki cümleyle çöz. Sonra \"correct\" alanına sorunun doğru cevabı olabilecek BÜTÜN seçeneklerin harflerini yaz. Hiçbiri doğru değilse boş liste ver.' },\n          { role: 'user', content: `Ders notu:\\n${n.content}\\n\\nSoru: ${q.question}\\n${options.map((o, k) => `${LETTERS[k]}) ${o}`).join('\\n')}` },\n        ],\n      },\n    },\n  };\n});\n"
+      },
+      "onError": "continueErrorOutput",
+      "id": "11f538c7-044c-5f51-b53d-73ce719d06f1"
+    },
+    {
+      "name": "Test: çöz",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        -300
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OLLAMA_URL }}/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "id": "073e830d-dd1c-5083-84e7-9361d57924bb"
+    },
+    {
+      "name": "Test: soruları seç",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        -300
+      ],
+      "parameters": {
+        "jsCode": "// Teste girecek soruları seçer: önce çözümü anahtarla uyuşanlar, yetmezse kalanlar (checked: false).\n// Çözen model yanıt vermezse test yine oluşur; o sorular da checked: false olur ve sonuç ekranında belirtilir.\nconst crypto = require('crypto');\nconst count = $('Test: istek').first().json.count;\nconst asked = $('Test: çözüm istekleri').all();\nconst replies = $input.all();\nconst all = asked.map(({ json: { question } }, i) => {\n  let correct = [];\n  try { correct = [...new Set(JSON.parse(replies[i].json.message.content).correct)]; } catch (e) { /* yanıt yok ya da bozuk */ }\n  // Çözen model birden çok şıkkı doğru buluyorsa soru tek cevaplı değildir\n  return { ...question, checked: correct.length === 1 && correct[0] === 'ABCD'[question.correct_index] };\n});\nconst out = [...all.filter((q) => q.checked), ...all.filter((q) => !q.checked)].slice(0, count);\n\n// Doğru cevap konumlarını DENGELİ dağıt: her 4 soruda A/B/C/D birer kez (sırası rastgele).\n// Böylece \"doğru cevap hep A\" gibi bir örüntü oluşamaz; yanlış şıklar da karıştırılır.\nconst shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const m = crypto.randomInt(k + 1); [a[k], a[m]] = [a[m], a[k]]; } return a; };\nlet slots = [];\nwhile (slots.length < out.length) slots.push(...shuffle([0, 1, 2, 3]));\nslots = shuffle(slots.slice(0, out.length));\nout.forEach((q, i) => {\n  const correct = q.options[q.correct_index];\n  const others = shuffle(q.options.filter((_, k) => k !== q.correct_index));\n  others.splice(slots[i], 0, correct);\n  q.options = others;\n  q.correct_index = slots[i];\n});\n\nreturn [{ json: { questions: out, model: asked[0].json.model, examined: all.length, disagreed: all.filter((q) => !q.checked).length } }];\n"
+      },
+      "onError": "continueErrorOutput",
+      "id": "6c2a9457-f6f2-5343-a337-c5894f477dcb"
     },
     {
       "name": "Test: belge",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2880,
+        3300,
         -300
       ],
       "parameters": {
@@ -359,7 +414,7 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify(Object.assign({}, $('Test: prompt hazırla').first().json.body, { model: $runIndex >= 2 ? (($('Test: prompt hazırla').first().json.body.model || ($('Test: prompt hazırla').first().json.route === 'reasoning' ? ($env.LLM_MODEL_REASONING || $env.LLM_MODEL) : $env.LLM_MODEL)) === $env.LLM_MODEL ? ($env.LLM_MODEL_REASONING || $env.LLM_MODEL) : $env.LLM_MODEL) : ($('Test: prompt hazırla').first().json.body.model || ($('Test: prompt hazırla').first().json.route === 'reasoning' ? ($env.LLM_MODEL_REASONING || $env.LLM_MODEL) : $env.LLM_MODEL)) })) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 300000
         }
       },
       "id": "b9675df5-ac36-5d74-b5ab-ae942a76bbeb"
@@ -373,7 +428,7 @@
         -220
       ],
       "parameters": {
-        "jsCode": "// Model çıktısını case dokümanındaki şemaya göre doğrular, correct_answer'ı correct_index'e çevirir\n// ve şıkları karıştırır (modeller doğru cevabı hep aynı sıraya koyma eğilimindedir).\nconst crypto = require('crypto');\nconst r = $input.first().json;\nconst req = $('Test: istek').first().json;\nconst raw = (r.message && typeof r.message.content === 'string') ? r.message.content : '';\nconst FOREIGN = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;\nconst clean = (v) => String(v ?? '').trim();\nconst noLetter = (v) => clean(v).replace(/^[A-Da-d][).:-]\\s+/, '');\nconst tr = (v) => v.toLocaleLowerCase('tr');\n\nconst check = () => {\n  let j;\n  try { j = JSON.parse(raw.trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '')); }\n  catch (e) { return { problem: 'geçersiz JSON' }; }\n  const qs = j && Array.isArray(j.questions) ? j.questions : null;\n  if (!qs) return { problem: '\"questions\" dizisi yok' };\n  // Her soru tek tek denetlenir; kurala uymayan soru elenir (model yedek sorular üretir).\n  // İstenen sayıda geçerli soru kalırsa test kabul edilir.\n  const out = [];\n  const rejected = [];\n  const seen = new Set();\n  for (const [i, q] of qs.entries()) {\n    if (out.length >= req.count) break;\n    const no = i + 1;\n    const question = clean(q && q.question);\n    const options = Array.isArray(q && q.options) ? q.options.map(noLetter) : [];\n    const answer = noLetter(q && q.correct_answer);\n    const explanation = clean(q && q.explanation);\n    const topic = clean(q && q.topic).slice(0, 100);\n    const why = (() => {\n      if (!question) return 'boş soru';\n      if (options.length !== 4 || options.some((o) => !o)) return '4 dolu seçenek yok';\n      if (new Set(options.map(tr)).size !== 4) return 'tekrar eden seçenek';\n      if (!explanation) return 'açıklama yok';\n      if (!topic) return 'konu yok';\n      if (seen.has(tr(question))) return 'tekrar eden soru';\n      // Model bazen JSON alan adlarını şık olarak yazar (\"explanation: ...\", \"correct_answer: A) ...\")\n      if (options.some((o) => /^(question|options?|correct_answer|explanation|topic|soru|cevap|açıklama|konu)\\s*:/i.test(o))) return 'şıkta alan adı var';\n      // Doğru/Yanlış sorusu 4 şıklı teste uymaz (2 şık gerçek, 2'si dolgu olur)\n      if (options.some((o) => /^doğru\\.?$/i.test(o)) && options.some((o) => /^yanlış\\.?$/i.test(o))) return 'doğru/yanlış sorusu';\n      if (options.some((o) => o.length > 200)) return 'şık çok uzun';\n      if (FOREIGN.test(question + options.join('') + explanation + topic)) return 'Türkçe dışı karakter';\n      return null;\n    })();\n    let ci = options.indexOf(answer);\n    if (ci < 0) ci = options.map(tr).indexOf(tr(answer));\n    const problem = why || (ci < 0 ? 'doğru cevap seçeneklerde yok'\n      : (options[ci].length >= 4 && tr(question).includes(tr(options[ci])) ? 'cevap soru metninde' : null));\n    if (problem) { rejected.push(`${no}. soru: ${problem}`); continue; }\n    seen.add(tr(question));\n    out.push({ question, options, correct_index: ci, explanation, topic });\n  }\n  if (out.length < req.count) {\n    return { problem: `${out.length} geçerli soru (${req.count} gerekli); elenen: ${rejected.join('; ') || 'yok'}`, rejected, examined: qs.length };\n  }\n\n  // Doğru cevap konumlarını DENGELİ dağıt: her 4 soruda A/B/C/D birer kez (sırası rastgele).\n  // Böylece \"doğru cevap hep A\" gibi bir örüntü oluşamaz; yanlış şıklar da karıştırılır.\n  const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const m = crypto.randomInt(k + 1); [a[k], a[m]] = [a[m], a[k]]; } return a; };\n  let slots = [];\n  while (slots.length < out.length) slots.push(...shuffle([0, 1, 2, 3]));\n  slots = shuffle(slots.slice(0, out.length));\n  out.forEach((q, i) => {\n    const correct = q.options[q.correct_index];\n    const others = shuffle(q.options.filter((_, k) => k !== q.correct_index));\n    others.splice(slots[i], 0, correct);\n    q.options = others;\n    q.correct_index = slots[i];\n  });\n  return { questions: out, rejected, examined: out.length + rejected.length };\n};\n\nconst res = check();\nreturn [{\n  json: {\n    valid: !res.problem, problem: res.problem || null, attempt: $runIndex + 1,\n    questions: res.questions || null, model: r.model || null,\n    // Ölçüm için: elenen sorular ve denetlenen soru sayısı (istemciye gitmez)\n    rejected: res.rejected || [], examined: res.examined || 0,\n  },\n}];\n"
+        "jsCode": "// Model çıktısını case dokümanındaki şemaya göre doğrular ve correct_answer'ı correct_index'e çevirir.\n// Geçen bütün sorular (yedekler dahil) çıkar; hangilerinin teste gireceğine \"Test: soruları seç\" karar verir.\nconst r = $input.first().json;\nconst req = $('Test: istek').first().json;\nconst raw = (r.message && typeof r.message.content === 'string') ? r.message.content : '';\nconst FOREIGN = /[぀-ヿ㐀-䶿一-鿿豈-﫿가-힯Ѐ-ӿ]/;\nconst clean = (v) => String(v ?? '').trim();\nconst noLetter = (v) => clean(v).replace(/^[A-Da-d][).:-]\\s+/, '');\nconst tr = (v) => v.toLocaleLowerCase('tr');\n\nconst check = () => {\n  let j;\n  try { j = JSON.parse(raw.trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '')); }\n  catch (e) { return { problem: 'geçersiz JSON' }; }\n  const qs = j && Array.isArray(j.questions) ? j.questions : null;\n  if (!qs) return { problem: '\"questions\" dizisi yok' };\n  // Her soru tek tek denetlenir; kurala uymayan soru elenir (model yedek sorular üretir).\n  // En az istenen sayıda geçerli soru kalırsa test kabul edilir.\n  const out = [];\n  const rejected = [];\n  const seen = new Set();\n  for (const [i, q] of qs.entries()) {\n    const no = i + 1;\n    const question = clean(q && q.question);\n    const options = Array.isArray(q && q.options) ? q.options.map(noLetter) : [];\n    const answer = noLetter(q && q.correct_answer);\n    const explanation = clean(q && q.explanation);\n    const topic = clean(q && q.topic).slice(0, 100);\n    const why = (() => {\n      if (!question) return 'boş soru';\n      if (options.length !== 4 || options.some((o) => !o)) return '4 dolu seçenek yok';\n      if (new Set(options.map(tr)).size !== 4) return 'tekrar eden seçenek';\n      if (!explanation) return 'açıklama yok';\n      if (!topic) return 'konu yok';\n      if (seen.has(tr(question))) return 'tekrar eden soru';\n      // Model bazen JSON alan adlarını şık olarak yazar (\"explanation: ...\", \"correct_answer: A) ...\")\n      if (options.some((o) => /^(question|options?|correct_answer|explanation|topic|soru|cevap|açıklama|konu)\\s*:/i.test(o))) return 'şıkta alan adı var';\n      // Doğru/Yanlış sorusu 4 şıklı teste uymaz (2 şık gerçek, 2'si dolgu olur)\n      if (options.some((o) => /^doğru\\.?$/i.test(o)) && options.some((o) => /^yanlış\\.?$/i.test(o))) return 'doğru/yanlış sorusu';\n      if (options.some((o) => o.length > 200)) return 'şık çok uzun';\n      if (FOREIGN.test(question + options.join('') + explanation + topic)) return 'Türkçe dışı karakter';\n      return null;\n    })();\n    let ci = options.indexOf(answer);\n    if (ci < 0) ci = options.map(tr).indexOf(tr(answer));\n    const problem = why || (ci < 0 ? 'doğru cevap seçeneklerde yok'\n      : (options[ci].length >= 4 && tr(question).includes(tr(options[ci])) ? 'cevap soru metninde' : null));\n    if (problem) { rejected.push(`${no}. soru: ${problem}`); continue; }\n    seen.add(tr(question));\n    out.push({ question, options, correct_index: ci, explanation, topic });\n  }\n  if (out.length < req.count) {\n    return { problem: `${out.length} geçerli soru (${req.count} gerekli); elenen: ${rejected.join('; ') || 'yok'}`, rejected, examined: qs.length };\n  }\n  return { questions: out, rejected, examined: out.length + rejected.length };\n};\n\nconst res = check();\nreturn [{\n  json: {\n    valid: !res.problem, problem: res.problem || null, attempt: $runIndex + 1,\n    questions: res.questions || null, model: r.model || null,\n    // Ölçüm için: elenen sorular ve denetlenen soru sayısı (istemciye gitmez)\n    rejected: res.rejected || [], examined: res.examined || 0,\n  },\n}];\n"
       },
       "onError": "continueErrorOutput",
       "id": "92ad7822-a1f7-5b99-b355-12f2dce3710c"
@@ -498,7 +553,7 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.2,
       "position": [
-        3100,
+        3520,
         -300
       ],
       "onError": "continueErrorOutput",
@@ -523,7 +578,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        3320,
+        3740,
         -300
       ],
       "parameters": {
@@ -682,6 +737,53 @@
         ]
       ]
     },
+    "Test: çözüm istekleri": {
+      "main": [
+        [
+          {
+            "node": "Test: çöz",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "500 Sunucu hatası",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test: çöz": {
+      "main": [
+        [
+          {
+            "node": "Test: soruları seç",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test: soruları seç": {
+      "main": [
+        [
+          {
+            "node": "Test: belge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "500 Sunucu hatası",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Test: prompt hazırla": {
       "main": [
         [
@@ -733,7 +835,7 @@
       "main": [
         [
           {
-            "node": "Test: belge",
+            "node": "Test: çözüm istekleri",
             "type": "main",
             "index": 0
           }

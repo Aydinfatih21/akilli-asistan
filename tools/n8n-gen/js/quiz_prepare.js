@@ -6,8 +6,8 @@ const level = {
   medium: 'orta (kavramları anlama ve karşılaştırma)',
   hard: 'zor (uygulama, analiz ve çıkarım)',
 }[r.difficulty];
-// Model birkaç fazla (yedek) soru üretir; kurallara uymayan sorular kodda elenir.
-const ask = r.count + 2;
+// Model yarısı kadar fazla (yedek) soru üretir: kurallara uymayanları kod, hatalı görünenleri ikinci çözüm eler.
+const ask = r.count + Math.ceil(r.count / 2);
 const schema = {
   type: 'object',
   properties: {

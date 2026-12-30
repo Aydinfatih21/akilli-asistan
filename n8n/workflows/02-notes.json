@@ -963,7 +963,7 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify(Object.assign({}, $('Özet: prompt hazırla').first().json.body, { model: $runIndex >= 2 ? (($('Özet: prompt hazırla').first().json.body.model || ($('Özet: prompt hazırla').first().json.route === 'reasoning' ? ($env.LLM_MODEL_REASONING || $env.LLM_MODEL) : $env.LLM_MODEL)) === $env.LLM_MODEL ? ($env.LLM_MODEL_REASONING || $env.LLM_MODEL) : $env.LLM_MODEL) : ($('Özet: prompt hazırla').first().json.body.model || ($('Özet: prompt hazırla').first().json.route === 'reasoning' ? ($env.LLM_MODEL_REASONING || $env.LLM_MODEL) : $env.LLM_MODEL)) })) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 300000
         }
       },
       "id": "e04ab927-84b9-51ff-b80d-ad4893d1b8e9"

@@ -31,8 +31,8 @@ for (const [title, content] of notes) {
     (j) => j.data?.summary ?? j.error);
   const quiz = api('quizzes/generate', { note_id: note, question_count: 5, model }, token);
   record('test', title, 'Test: yanıtı doğrula', quiz, () => {
-    const valid = quiz.runs['Test: yanıtı doğrula'].map(([out]) => out[0].json).find((o) => o.valid);
-    return valid ? valid.questions : quiz.json.error;
+    const chosen = quiz.runs['Test: soruları seç']?.[0][0][0].json;
+    return chosen ? chosen.questions : quiz.json.error;
   });
 }
 for (const message of questions) {

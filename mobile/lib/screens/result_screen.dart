@@ -219,6 +219,12 @@ class _ReviewCard extends StatelessWidget {
                 decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(10)),
                 child: Text('Açıklama: ${result.explanation}', style: tt.bodyMedium),
               ),
+            if (result.doubtful)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('Cevap anahtarı ikinci bir çözümle doğrulanamadı. Notuna bakarak karar ver.',
+                    style: tt.labelMedium?.copyWith(color: cs.error)),
+              ),
           ],
         ),
       ),

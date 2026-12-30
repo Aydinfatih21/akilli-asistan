@@ -201,7 +201,8 @@ wf.note("Açıklama",
         "## 03-quiz-generate — Otomatik test oluşturma (Zorunlu 3)\n"
         "Ders notundan 5-10 çoktan seçmeli soru. Ollama `format` ile JSON şeması zorlanır; çıktı case "
         "dokümanındaki şemaya göre doğrulanır (4 farklı şık, correct_answer şıklardan biri, açıklama, konu, "
-        "Türkçe), şıklar karıştırılır, en fazla 3 deneme.\n"
+        "Türkçe), en fazla 3 deneme. Sonra her soru **anahtar gösterilmeden** yeniden çözdürülür; çözümü "
+        "anahtarla uyuşmayan soru elenir. Şıklar karıştırılır.\n"
         "**Doğru cevap ve açıklama istemciye gönderilmez**; testle birlikte veritabanında saklanır.",
         [-60, -340], w=1000, h=220)
 r500 = wf.respond("500 Sunucu hatası", 500, [2600, 700], body=E500)
@@ -220,15 +221,20 @@ wf.link(f, ex)
 wf.link(ex, wf.respond("404 Not yok", 404, [1760, 20], body=not_found("Not bulunamadı.")), 1)
 p = wf.code("Test: prompt hazırla", js("quiz_prepare"), [1760, -220])
 wf.link(ex, p, 0)
-doc = wf.code("Test: belge", js("quiz_doc"), [2880, -300], on_error=True)
-ai_loop(wf, "Test", p, js("quiz_validate"), 1980, -220, doc,
+sv = wf.code("Test: çözüm istekleri", js("quiz_solve"), [2640, -300], on_error=True)
+hs = wf.http_json("Test: çöz", "={{ $env.OLLAMA_URL }}/api/chat", "={{ JSON.stringify($json.body) }}", [2860, -300],
+                  timeout_ms=60000, one_by_one=True)
+ch = wf.code("Test: soruları seç", js("quiz_choose"), [3080, -300], on_error=True)
+doc = wf.code("Test: belge", js("quiz_doc"), [3300, -300], on_error=True)
+wf.link(sv, hs, 0); wf.link(sv, r500, 1); wf.link(hs, ch); wf.link(ch, doc, 0); wf.link(ch, r500, 1)
+ai_loop(wf, "Test", p, js("quiz_validate"), 1980, -220, sv,
         fail_msg="Yapay zekâ 3 denemede de geçerli bir test üretemedi. Lütfen tekrar deneyin veya daha uzun bir not kullanın.")
 wf.link(doc, r500, 1)
 ins = wf.mongo_insert("Test: kaydet", "quizzes",
                       ["id", "user_id", "note_id", "course_id", "title", "model", "difficulty", "questions",
-                       "created_at"], [3100, -300])
+                       "created_at"], [3520, -300])
 wf.link(doc, ins, 0); wf.link(ins, r500, 1)
-wf.link(ins, wf.respond("200 Test", 200, [3320, -300], body=node_ref("Test: belge")), 0)
+wf.link(ins, wf.respond("200 Test", 200, [3740, -300], body=node_ref("Test: belge")), 0)
 wf.save(f"{OUT}/03-quiz-generate.json")
 print("03-quiz-generate:", len(wf.nodes), "düğüm")
 

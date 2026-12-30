@@ -37,8 +37,11 @@ class ApiClient {
 
   static const Duration normalTimeout = Duration(seconds: 20);
 
-  /// Yapay zekâ kullanan uç noktalar için (model yükleme + 3 deneme).
-  static const Duration aiTimeout = Duration(seconds: 180);
+  /// Yapay zekâ kullanan uç noktalar için (model yükleme + 3 deneme). Ekran kartı yoksa yanıtlar dakikalar sürer.
+  static const Duration aiTimeout = Duration(minutes: 6);
+
+  /// Test oluşturma: sorular yazılır, sonra her biri bir kez daha çözülür.
+  static const Duration quizTimeout = Duration(minutes: 10);
 
   Future<Map<String, dynamic>> post(
     String path, {

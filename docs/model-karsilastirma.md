@@ -22,7 +22,7 @@ Her not için bir özet ve 5 soruluk bir test üretildi. Ölçüm GitHub'ın bil
 | **Geçen sorulardan gerçekten doğru olan** | **67 / 100** | **78 / 100** |
 
 Biçim neredeyse her zaman doğru, içerik değil. Denetimden geçen 200 sorunun 55'i hatalıydı: 24'ünde cevap anahtarı yanlış,
-22'sinde birden çok doğru şık var, 9'u anlaşılmıyor. Kod bunu göremez, bu yüzden sonuç ekranı öğrenciyi uyarır.
+22'sinde birden çok doğru şık var, 9'u anlaşılmıyor. Biçim denetimi bunu göremez; ikinci çözüm bu yüzden eklendi (aşağıda).
 
 | Not | `gemma3:4b` | `qwen2.5:7b` |
 |---|---|---|
@@ -43,6 +43,45 @@ Biçim neredeyse her zaman doğru, içerik değil. Denetimden geçen 200 sorunun
   bilgisayarında test başına ortalama 130 sn, `qwen2.5:7b` 208 sn).
 - Yazım kuralları gibi "hangisi doğru yazılmıştır" soruları iki model için de çok zor.
 - 120 çıktının hiçbirinde Çince ya da Kiril karakter görülmedi.
+
+### İkinci çözüm: anahtarı görmeyen model hatalı soruyu yakalıyor mu?
+
+Aynı 200 soru, cevap anahtarı gösterilmeden iki modele üç biçimde çözdürüldü
+([çalıştırma](https://github.com/Aydinfatih21/akilli-asistan/actions/runs/52653402731)). Soru, yalnızca çözüm anahtardaki şıkla
+birebir uyuşursa kaldı.
+
+- **tek:** doğru şıkkın harfini yaz.
+- **hepsi:** doğru olabilecek bütün şıkları işaretle.
+- **gerekce:** önce en çok iki cümlelik gerekçe yaz, sonra doğru olabilecek bütün şıkları işaretle.
+
+| Çözen ve biçim | 1. çalıştırma: sağlam / kalan | 2. çalıştırma: sağlam / kalan | Hepsi |
+|---|---|---|---|
+| eleme yok | 74 / 100 (%74) | 71 / 100 (%71) | 145 / 200 (%73) |
+| gemma3:4b, tek | 64 / 76 (%84) | 65 / 80 (%81) | 129 / 156 (%83) |
+| qwen2.5:7b, tek | 71 / 86 (%83) | 69 / 82 (%84) | 140 / 168 (%83) |
+| öteki model, tek | 66 / 79 (%84) | 65 / 78 (%83) | 131 / 157 (%83) |
+| iki model, tek | 61 / 72 (%85) | 63 / 72 (%88) | 124 / 144 (%86) |
+| gemma3:4b, hepsi | 39 / 42 (%93) | 41 / 46 (%89) | 80 / 88 (%91) |
+| qwen2.5:7b, hepsi | 59 / 72 (%82) | 62 / 68 (%91) | 121 / 140 (%86) |
+| öteki model, hepsi | 48 / 59 (%81) | 52 / 57 (%91) | 100 / 116 (%86) |
+| iki model, hepsi | 32 / 35 (%91) | 37 / 42 (%88) | 69 / 77 (%90) |
+| gemma3:4b, gerekce | 48 / 54 (%89) | 51 / 58 (%88) | 99 / 112 (%88) |
+| **qwen2.5:7b, gerekce** | **70 / 80 (%88)** | **62 / 71 (%87)** | **132 / 151 (%87)** |
+| öteki model, gerekce | 56 / 66 (%85) | 53 / 59 (%90) | 109 / 125 (%87) |
+| iki model, gerekce | 46 / 49 (%94) | 44 / 47 (%94) | 90 / 96 (%94) |
+
+Kural 1. çalıştırmada seçildi: kalan sağlam soru sayısı eksi kalan hatalı soru sayısı en yüksek olan (70 - 10 = 60). 2. çalıştırma
+yalnızca sınamak için kullanıldı. Seçilen kural 55 hatalı sorunun 36'sını eliyor, 145 sağlam sorunun 13'ünü kaybettiriyor. Yanlış
+anahtarlı 24 sorudan 7'si, birden çok doğru şıklı 22 sorudan 8'i, anlaşılmaz 9 sorudan 4'ü gözden kaçıyor.
+
+- İki modele birden sormak %94'e çıkarıyor ama soruların yarısını eliyor; iki kat soru üretmek gerekirdi.
+- Soruyu öteki modele çözdürmek, hep `qwen2.5:7b`'ye çözdürmekten iyi değil. `qwen2.5:7b` kendi yazdığı soruların hatalarını da buluyor
+  (78 / 100'den 74 / 80'e).
+- Yazım kurallarında ikinci çözüm de yetmiyor: kalan 11 sorudan yalnızca 4'ü sağlam.
+- Bedeli: ekran kartsız GitHub bilgisayarında soru başına ortalama 17 sn.
+
+Sayılar, değişiklikten önce üretilmiş sorularla ölçüldü. Yeni adımla üretilen testler ayrıca değerlendirilmedi. Tablo
+`node tools/n8n-gen/eval/check.mjs` ile yeniden basılır.
 
 **Sınırlar:** 10 not küçük bir örneklemdir. Soruları notlarla karşılaştıran, projede kullanılan yapay zekâ asistanı Claude'dur; kararları
 bir öğretmen denetlemedi. Hatalı soruların listesi ve gerekçeleri [faulty.json](../tools/n8n-gen/eval/faulty.json) dosyasındadır.

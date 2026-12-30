@@ -42,7 +42,8 @@ const mongo = {
 
 // ------------------------------------------------------------------ sahte Ollama
 // live: gerçek bir Ollama adresi verilirse yanıtlar oradan gelir (tools/n8n-gen/eval)
-export const ollama = { replies: [], requests: [], down: false, live: null, seconds: [] };
+// checks: soruları anahtarsız çözdüren istekler ayrı tutulur; solver bir işlevse yanıtlarını o verir
+export const ollama = { replies: [], requests: [], checks: [], solver: null, down: false, live: null, seconds: [] };
 function liveReply(body) {
   const start = Date.now();
   // Simülatör eşzamanlı çalıştığı için istek ayrı bir süreçle yapılır
@@ -122,6 +123,17 @@ function run(wf, webhookItem, webhookName) {
         return res ? [input, []] : [[], input];
       }
       case 'httpRequest': {
+        if (node.onError === 'continueRegularOutput') {
+          return [input.map((it) => {
+            try {
+              if (ollama.down) throw new Error('connect ECONNREFUSED ollama:11434');
+              const body = JSON.parse(evalExpr(p.jsonBody, it.json));
+              ollama.checks.push(body);
+              const content = ollama.live ? liveReply(body) : (ollama.solver || fakeReply)(body);
+              return { json: { model: body.model, message: { role: 'assistant', content }, done: true } };
+            } catch (e) { return { json: { error: { message: e.message } } }; }
+          })];
+        }
         if (ollama.down) throw new Error('connect ECONNREFUSED ollama:11434');
         const url = evalExpr(p.url, j); const body = JSON.parse(evalExpr(p.jsonBody, j));
         ollama.requests.push({ url, body });
