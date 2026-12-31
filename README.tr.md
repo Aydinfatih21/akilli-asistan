@@ -242,5 +242,4 @@ akilli-asistan/
 
 ## Hazırlayan
 
-Fatih Aydın, Elektrik-Elektronik Mühendisliği, Dicle Üniversitesi. Otomatik kurulum, GitHub testleri, model ölçümü ve
-belgelerin bir bölümü yapay zekâ asistanı Claude (Anthropic) ile hazırlandı. Lisans: MIT.
+Fatih Aydın, Elektrik-Elektronik Mühendisliği, Dicle Üniversitesi. Lisans: MIT.

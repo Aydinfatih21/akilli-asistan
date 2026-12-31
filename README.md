@@ -77,7 +77,7 @@ In the first 200 questions, those about dates in history were all sound. Those a
 second solution does not change that (3 of 10 in the new tests). On notes with formulas `qwen2.5:7b` did better (24 of 30 against
 16 of 30), so the app sends those to it. The result screen tells students that the answer key can be wrong.
 
-Claude, the AI assistant used in this project, compared all 300 questions with their notes, the last 100 without seeing the result
+A large language model compared all 300 questions with their notes, the last 100 without seeing the result
 of the second solution (faulty ones: [first 200](tools/n8n-gen/eval/faulty.json),
 [new tests](tools/n8n-gen/eval/faulty_new_tests.json)). No human expert has checked these verdicts, and ten notes are a small sample.
 
@@ -133,5 +133,4 @@ docs/                    API contract, model comparison, sample notes (Turkish)
 Fatih Aydın, Electrical and Electronics Engineering, Dicle University. The project began as an internship case study
 ([scoring table](docs/degerlendirme-kriterleri.md), Turkish); the company asked for MongoDB.
 
-The automatic setup, the CI tests, the model evaluation and parts of the documentation were written with Claude (Anthropic) as an
-AI assistant. Code: MIT license.
+Code: MIT license.

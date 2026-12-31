@@ -101,7 +101,7 @@ Veriler: [yeni testler](../tools/n8n-gen/eval/results_new_tests.json),
 [hatalı bulunanlar](../tools/n8n-gen/eval/faulty_new_tests.json). Tablolar `node tools/n8n-gen/eval/check.mjs` ile, testler
 `node tools/n8n-gen/eval/run.mjs otomatik` ile yeniden üretilir.
 
-**Sınırlar:** 10 not küçük bir örneklemdir. Soruları notlarla karşılaştıran, projede kullanılan yapay zekâ asistanı Claude'dur; kararları
+**Sınırlar:** 10 not küçük bir örneklemdir. Soruları notlarla büyük bir dil modeli karşılaştırdı; kararları
 bir öğretmen denetlemedi. Hatalı soruların listesi ve gerekçeleri [faulty.json](../tools/n8n-gen/eval/faulty.json) dosyasındadır.
 
 ---
