@@ -81,11 +81,29 @@ A large language model compared all 300 questions with their notes, the last 100
 of the second solution (faulty ones: [first 200](tools/n8n-gen/eval/faulty.json),
 [new tests](tools/n8n-gen/eval/faulty_new_tests.json)). No human expert has checked these verdicts, and ten notes are a small sample.
 
+### Questions about the notes
+
+The chat used to pass the stored summaries to the model, cut off after 6,000 characters. Summaries leave out details, so the model
+declined or guessed. Now it gets the notes themselves: whole if they are short, otherwise the passages that share the most telling
+words with the question (BM25 on five-letter word stems, written in plain JavaScript inside the workflow).
+
+30 questions about details of ten notes, written before the search and phrased differently from the notes, with the models that the
+app chooses:
+
+| | Right answers | Characters given to the model |
+|---|---|---|
+| Before: summaries | 17 of 30 | 6,800 |
+| **Now: matching passages** | **28 of 30** | **2,300** |
+
+Before, the model said that the sultan read out the edict of 1839 and that the parliament of 1877 opened in 1909. Both answers were in the
+notes. The right passage ranks first for 29 of the 30 questions. Fixed patterns judged the replies
+([questions](tools/n8n-gen/eval/note_questions.mjs), [replies](tools/n8n-gen/eval/results_chat.json)).
+
 ## Tests
 
 | What | How | Size |
 |---|---|---|
-| n8n workflows | A small simulator runs the workflow files with their real JavaScript, an in-memory database and scripted model replies | 185 scenarios |
+| n8n workflows | A small simulator runs the workflow files with their real JavaScript, an in-memory database and scripted model replies | 195 scenarios |
 | Whole system | Real n8n and MongoDB in Docker, with only the language model replaced: accounts, chat, notes, PDF upload, tests, error codes | 44 checks |
 | Flutter app | HTTP client, Markdown view, data models | 20 tests |
 
@@ -126,7 +144,7 @@ docs/                    API contract, model comparison, sample notes (Turkish)
   model for the second solution is the next thing to try.
 - The setup is for one computer: plain HTTP, no rate limits, no backups.
 - PDF upload reads selectable text only. Scanned pages need OCR, which is not included.
-- Notes are passed to the chat as text, up to 6,000 characters per course. There is no search over larger collections.
+- The chat finds passages by words, not by meaning. A question that shares no word with the notes gets the short summaries instead.
 
 ## Author
 

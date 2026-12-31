@@ -1,0 +1,48 @@
+# Asks real models 30 questions about details of the study notes, before and after the passage search
+# (see docs/model-karsilastirma.md). To measure again, push a branch whose name starts with chat/.
+name: chat evaluation
+on:
+  push:
+    branches: ["chat/**"]
+    paths: ["tools/n8n-gen/**", ".github/workflows/chat-evaluation.yml"]
+permissions:
+  contents: write
+jobs:
+  ask:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [before, after]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Start Ollama and download the models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 120 sh -c 'until ollama list > /dev/null 2>&1; do sleep 1; done'
+          ollama pull gemma3:4b && ollama pull qwen2.5:7b
+      - name: Workflows of the version before the passage search
+        if: matrix.version == 'before'
+        run: |
+          git archive 55ef866 n8n/workflows | tar x -C /tmp
+          echo "WF_DIR=/tmp/n8n/workflows" >> "$GITHUB_ENV"
+      - run: node tools/n8n-gen/eval/chat_notes.mjs chat_${{ matrix.version }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "chat-${{ matrix.version }}", path: "chat_*.json" }
+  collect:
+    needs: ask
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/parts, merge-multiple: true }
+      - run: |
+          jq -s '{before: .[1], after: .[0]}' /tmp/parts/chat_after.json /tmp/parts/chat_before.json > tools/n8n-gen/eval/results_chat.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/n8n-gen/eval/results_chat.json && git commit -m "Chat answers" && git push

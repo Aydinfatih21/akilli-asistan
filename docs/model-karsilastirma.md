@@ -101,6 +101,23 @@ Veriler: [yeni testler](../tools/n8n-gen/eval/results_new_tests.json),
 [hatalı bulunanlar](../tools/n8n-gen/eval/faulty_new_tests.json). Tablolar `node tools/n8n-gen/eval/check.mjs` ile, testler
 `node tools/n8n-gen/eval/run.mjs otomatik` ile yeniden üretilir.
 
+### Sohbet, notlardaki ayrıntıyı buluyor mu?
+
+Sohbet eskiden modele notların kayıtlı özetlerini veriyor, 6.000 karakterden sonrasını kesiyordu. Şimdi notlar kısaysa bütünüyle, uzunsa
+soruyla en çok ortak sözcüğü olan bölümleriyle gidiyor (sözcüklerin ilk beş harfiyle BM25). 10 notun tek derste durduğu 30 ayrıntı sorusu,
+arama yazılmadan önce ve nottakinden farklı sözcüklerle hazırlandı
+([çalıştırma](https://github.com/Aydinfatih21/akilli-asistan/actions/runs/52968353450)).
+
+| | Doğru yanıt | Modele giden karakter | Soru başına süre |
+|---|---|---|---|
+| Önce: özetler | 17 / 30 | 6.847 | 16,5 sn |
+| Şimdi: ilgili bölümler | **28 / 30** | 2.319 | 16,1 sn |
+
+Önceki sürüm "Tanzimat Fermanını Sultan Abdülmecid okudu" ve "Meclis-i Mebusan 1909'da açıldı" demişti; ikisinin de doğrusu notlarda
+yazıyor. Aranan bölüm 30 sorunun 29'unda ilk sırada çıkıyor. Hâlâ yanlış olan iki yanıtta bölüm bulunmuş, ama model onu eksik
+aktarmış. Yanıtları sabit kalıplar değerlendirdi; elle okununca iki karar önceki sürümde değişiyor (biri lehine, biri aleyhine), toplam
+aynı kalıyor. Arama anlamı değil sözcükleri karşılaştırır: notla hiç ortak sözcüğü olmayan soruya özetler gider.
+
 **Sınırlar:** 10 not küçük bir örneklemdir. Soruları notlarla büyük bir dil modeli karşılaştırdı; kararları
 bir öğretmen denetlemedi. Hatalı soruların listesi ve gerekçeleri [faulty.json](../tools/n8n-gen/eval/faulty.json) dosyasındadır.
 

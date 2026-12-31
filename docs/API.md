@@ -134,7 +134,7 @@ Dersin notları, testleri, test sonuçları, sohbetleri ve mesajları da silinir
   "model": "qwen2.5:7b" }
 ```
 - `conversation_id: null` → yeni sohbet açılır, başlığı ilk mesajdan üretilir.
-- `course_id` verilirse o dersin notları modele bağlam olarak eklenir.
+- `course_id` verilirse o dersin notları modele eklenir: kısaysa bütünüyle, uzunsa soruyla ilgili bölümleriyle.
 - Modele son 10 mesaj geçmiş olarak gönderilir.
 
 ```json

@@ -1,0 +1,726 @@
+{
+ "before": [
+  {
+   "note": "Türev kuralları",
+   "question": "Sabit bir sayının türevi kaçtır?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "qwen2.5:7b",
+   "right": true,
+   "reply": "Sabit bir sayının türevi sıfırdır. Örneğin, f(x) = 5 ise f'(x) = 0 olur. Bu, sabit bir fonksiyonun grafiği sabit bir çizgi olduğu için, her noktada eğim sıfır olduğunu gösterir.",
+   "seconds": [
+    121
+   ]
+  },
+  {
+   "note": "Türev kuralları",
+   "question": "(3x+1)^2 ifadesinin türevi ne çıkıyor?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "qwen2.5:7b",
+   "right": true,
+   "reply": "(3x+1)^2 ifadesinin türevi, zincir kuralı kullanarak bulunabilir. Öncelikle dış fonksiyonu ve iç fonksiyonu belirleyelim. Dış fonksiyon (u)^2 ve iç fonksiyon u = 3x + 1'dir.\n\nDış fonksiyonun türevi 2u ve iç fonksiyonun türevi 3'dür. Zincir kuralı gereği, dış fonksiyonun türevi ile iç fonksiyonun türevinin çarpımını alırız.\n\nSonuç olarak, türevi:\n2(3x+1)·3 = 6(3x+1) = 18x + 6 olur.",
+   "seconds": [
+    33
+   ]
+  },
+  {
+   "note": "Türev kuralları",
+   "question": "Türev negatifse fonksiyon ne yapar?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "qwen2.5:7b",
+   "right": true,
+   "reply": "Türevin negatif olması, fonksiyonun grafiğindeki eğrinin negatif yönde (sagdan sola düşey) eğimli olduğunu gösterir. Bu durumda fonksiyonun grafiği, x arttıkça y değerleri azalmaya başlar ve fonksiyonun bu aralıkta azalmaya trend gösterdiği söylenebilir. Yerel maksimum noktaların etrafında türev negatif ise, fonksiyon bu noktadan sonra azalmaya başlar. Örneğin, f(x) = -x^2 fonksiyonunun türevi f'(x) = -2x şeklindedir ve x > 0 olduğunda negatif olur, bu da fonksiyonun bu aralığında azalmaya trend gösterdiğini gösterir.",
+   "seconds": [
+    35
+   ]
+  },
+  {
+   "note": "Ohm ve Kirchhoff yasaları",
+   "question": "İki tane 10 ohm'luk direnci paralel bağlarsam kaç ohm eder?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "İki tane 10 ohm'luk direnci paralel bağlarsanız, toplam direnç 5 ohm olur. Bu, paralel dirençlerin toplam direncini hesaplamak için şu formülü kullanır: 1/R_toplam = 1/R1 + 1/R2. Burada R1 ve R2, paralel bağlı dirençlerdir.",
+   "seconds": [
+    58
+   ]
+  },
+  {
+   "note": "Ohm ve Kirchhoff yasaları",
+   "question": "Seri bağlı dirençlerde ortak olan büyüklük hangisi?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Seri bağlı dirençlerde ortak olan büyüklük dirençlerdir.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Ohm ve Kirchhoff yasaları",
+   "question": "Dirençte harcanan gücü akım ve dirençle nasıl bulurum?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Dirençte harcanan güç (P), akım (I) ve direnç (R) arasındaki ilişki şu formülle ifade edilir:\n\nP = I² * R\n\nBurada:\n\n*   **P** dirençte harcanan gücü (watt cinsinden) temsil eder.\n*   **I** akımı (amper cinsinden) temsil eder.\n*   **R** direnci (ohm cinsinden) temsil eder.\n\nBu formülü kullanarak, dirençte harcanan gücü akım ve direnç değerlerini bilerek hesaplayabilirsiniz. Örneğin, eğer akım 2 amper ve direnç 10 ohm ise, harcanan güç:\n\nP = (2)² * 10 = 40 watt olur.",
+   "seconds": [
+    17
+   ]
+  },
+  {
+   "note": "Fotosentez",
+   "question": "Bitkinin çıkardığı oksijen hangi molekülden geliyor?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Fotosentez sürecinde bitkiler, klorofil yardımıyla ışık enerjisini kullanarak karbondioksit ve suyu oksijen ve glikoz gibi kimyasal enerjiye dönüştürürler. Oksijen, su molekülünden gelir.",
+   "seconds": [
+    7
+   ]
+  },
+  {
+   "note": "Fotosentez",
+   "question": "Calvin döngüsü kloroplastın neresinde olur?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Calvin döngüsü, fotosentez yapan bitkilerdeki kloroplasta stromada gerçekleşir.",
+   "seconds": [
+    4
+   ]
+  },
+  {
+   "note": "Fotosentez",
+   "question": "Klorofil hangi renk ışığı yansıtıyor?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Klorofil, özellikle kırmızı ve mavi ışığı emer. Bu nedenle, çevremizdeki ortamda gördüğümüz yeşil rengi yansıtarak yeşil görünür.",
+   "seconds": [
+    5
+   ]
+  },
+  {
+   "note": "Mitoz ve mayoz",
+   "question": "Kromozomlar hangi evrede hücrenin ortasında sıralanır?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Mayoz bölünmede, kromozomlar metafaz I evresinde hücrenin ortasında sıralanır.",
+   "seconds": [
+    4
+   ]
+  },
+  {
+   "note": "Mitoz ve mayoz",
+   "question": "Krossing over ne zaman gerçekleşir?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Mayoz bölünmede, homolog kromozomlar arasında.",
+   "seconds": [
+    2
+   ]
+  },
+  {
+   "note": "Mitoz ve mayoz",
+   "question": "İnsanın üreme hücresinde kaç kromozom bulunur?",
+   "in_context": true,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "İnsanın üreme hücrelerinde (spermi ve yumurta) 23 kromozom bulunur.",
+   "seconds": [
+    4
+   ]
+  },
+  {
+   "note": "Süreçler ve iş parçacıkları",
+   "question": "Deadlock olması için gereken dört şart neler?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Deadlock (kilitlenme) oluşması için gereken dört şart şunlardır:\n\n1.  **Bekleme Durumu (Mutual Exclusion):** Birden fazla işlem, aynı anda aynı kaynağa erişim bekler.\n2.  **Tutulma Durumu (Hold):** İşlemlerin, bir veya daha fazla kaynağa sahip olması gerekir.\n3.  **Bekleme ve Tutulma (Waiting):** Bir işlem, başka bir işlem tarafından tutulan bir kaynağa erişim beklerken, kendi sahip olduğu kaynaklara erişemez.\n4.  **Döngüsel Bağımlılık (Circular Dependency):** İşlemler arasında bir döngüsel bağımlılık oluşmalıdır; yani, her bir işlem, diğerinin sahip olduğu kaynağa erişim bekler.\n\nBu dört şartın aynı anda gerçekleşmesi, bir deadlock durumunun oluşmasına neden olur.",
+   "seconds": [
+    19
+   ]
+  },
+  {
+   "note": "Süreçler ve iş parçacıkları",
+   "question": "Round Robin'de zaman dilimini çok uzun seçersem ne olur?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Round Robin zamanlama yönteminde zaman dilimini çok uzun seçerseniz, süreçlerin adil bir şekilde çalışması engellenebilir. Bu durumda, bir süreç çok uzun süre bir zaman diliminde çalışmaya devam ederken, diğer süreçler sırayla çalışamaz hale gelir. Sonuç olarak, sistemde tıkanıklık oluşur ve süreçler arasındaki adalet bozulur. Bu durum, sistem performansını düşürür ve kaynakların verimli kullanılmasını engeller. Zaman diliminin uzun olması, bir sürecin diğerlerini engelleyerek sistemin genel verimliliğini azaltır.",
+   "seconds": [
+    13
+   ]
+  },
+  {
+   "note": "Süreçler ve iş parçacıkları",
+   "question": "Thread'lerin her birinde ayrı olan şeyler neler?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Notlarda, her bir thread'de ayrı olarak ele alınan konular şunlardır:\n\n*   **Koşullu olasılık ve Bayes teoremi:** Koşullu olasılık ve Bayes teoremi ile ilgili formüller ve uygulamaları.\n*   **Osmanlı yenileşme hareketleri:** Tanzimat, Islahat ve Meşrutiyet dönemlerini kapsayan Osmanlı modernleşme çabaları.\n*   **Arz ve talep:** Arz ve talep yasaları, piyasa dengesi ve fiyat değişikliklerinin etkileri.\n*   **Yazım kuralları:** Türkçe'deki de, ki ve mi bağlaçlarının yazım kuralları.\n*   **SQL sorguları:** INNER JOIN, LEFT JOIN, WHERE, HAVING, COUNT(*) gibi SQL sorgulama kavramları.\n*   **Fotosentez:** Bitkilerin ışık enerjisini kullanarak kimyasal enerji üretme süreci ve fotosentez evreleri.\n*   **Mitoz ve mayoz:** Hücre bölünmesi türleri ve genetik çeşitlilikle ilgili bilgiler.\n*   **Süreçler ve iş parçacıkları:** Süreçler, iş parçacıkları, kilitlenme ve Round Robin zamanlama yöntemleri.\n*   **Türev kuralları:** Türev kavramı, kuvvet kuralı ve türev hesaplaması.",
+   "seconds": [
+    28
+   ]
+  },
+  {
+   "note": "SQL sorguları",
+   "question": "HAVING ile WHERE'in farkı ne?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "HAVING ve WHERE, SQL sorgularında filtreleme yapmak için kullanılan ifadelerdir ancak farklı amaçlara hizmet ederler. İşte temel farkları:\n\n*   **WHERE:** WHERE, satırları *önce* filtreler. Yani, her satırın belirli bir koşulu sağlaması durumunda satırın sonuç kümesine dahil edilmesi veya dışlanması gibi bir işlem gerçekleştirir. WHERE, her bir satırın bireysel özelliklerine göre filtreler.\n\n*   **HAVING:** HAVING, gruplar halinde filtreleme yapar. Yani, WHERE ile filtrelenmiş *gruplar* üzerinde bir koşulun sağlanıp sağlanmaması kontrol edilir. HAVING, sonuçları gruplara göre özetlemek ve bu grupların belirli bir özelliği taşıyanlarını seçmek için kullanılır.\n\n**Özetle:** WHERE satırları filtrelerken, HAVING grupları filtreler.\n\n**Basit bir örnek:**\n\nDiyelim ki bir \"müşteriler\" tablosu var ve bu tabloda \"şehir\" ve \"sipariş_türü\" sütunları bulunuyor.\n\n*   **WHERE:** `WHERE şehir = 'İstanbul'` ifadesi, İstanbul'da yaşayan tüm müşterileri seçer.\n*   **HAVING:** `HAVING COUNT(şehir) > 1` ifadesi, en az iki farklı şehirde yaşayan müşterileri (yani, birden fazla şehri olan müşterileri) seçer.\n\nUmarım bu açıklama, HAVING ve WHERE arasındaki farkı anlamanıza yardımcı olmuştur.",
+   "seconds": [
+    31
+   ]
+  },
+  {
+   "note": "SQL sorguları",
+   "question": "COUNT(sütun) boş değerleri de sayar mı?",
+   "in_context": true,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Hayır, COUNT(sütun) boş değerleri de sayar. COUNT(sütun) ifadesi, belirtilen sütunda NULL olmayan (boş olmayan) değerlerin sayısını hesaplar. NULL değerler, bir veri tabanı sütununda bir değere sahip olmaması durumunu ifade eder ve COUNT(sütun) tarafından sayılır. Eğer NULL değerleri saymak istemiyorsanız, COUNT_ DISTINCT(sütun) ifadesini kullanmanız önerilir.",
+   "seconds": [
+    11
+   ]
+  },
+  {
+   "note": "SQL sorguları",
+   "question": "İndeks eklemenin zararı var mı?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "İndeks eklemek, özellikle kitaplar ve akademik çalışmalar için bazı potansiyel zararlara neden olabilir. İşte bu zararlardan bazıları:\n\n*   **Anlam Bozulması:** İndeksler, metnin doğal akışını bozabilir. Özellikle çok sayıda indeks eklenmesi, okuyucunun metni kendi başına anlamlandırma çabalarını azaltabilir ve metnin özüne odaklanmasını zorlaştırabilir.\n*   **Aşırı Kullanım:** Gereksiz yere çok sayıda indeks eklemek, metnin karmaşıklığını artırabilir ve okuyucunun kafasını karıştırabilir.\n*   **Yanlış Yönlendirme:** İndeksler, okuyucuyu metnin önemli noktalarından uzaklaştırabilir ve yanlış yorumlamalara yol açabilir.\n*   **Güncelleme Zorluğu:** İndeksler, metnin güncellenmesi durumunda da zorluk yaratabilir. Yeni bilgiler eklendiğinde veya metinde değişiklikler yapıldığında, indekslerin de güncellenmesi gerekir.\n\nAncak, iyi tasarlanmış ve dikkatli bir şekilde uygulanan indeksler, metnin erişilebilirliğini artırabilir ve okuyucunun belirli bilgilere daha hızlı ulaşmasını sağlayabilir. Önemli olan, indekslerin metnin içeriğine uygun olması, gereksiz yere aşırı kullanmaktan kaçınmak ve güncel tutulmasıdır.",
+   "seconds": [
+    29
+   ]
+  },
+  {
+   "note": "Koşullu olasılık ve Bayes teoremi",
+   "question": "Testi pozitif çıkan kişinin gerçekten hasta olma ihtimali yüzde kaçtı?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Notlarda bu soruya doğrudan bir cevap bulunmamaktadır. Testin pozitif çıkması, kişinin gerçekten hasta olma ihtimalini kesin olarak belirtmez. Notlarda, pozitif test sonuçlarının nadir olaylarla ilgili sonuçlar verdiğine ve yanlış pozitif oranlarının dikkate alınması gerektiğine değinilmiştir. Bu nedenle, testin pozitif çıkması durumunda kişinin gerçekten hasta olma ihtimali, testin duyarlılığı ve özgüllüğü gibi faktörlere bağlı olarak değişir ve kesin bir yüzde olarak ifade edilemez.",
+   "seconds": [
+    12
+   ]
+  },
+  {
+   "note": "Koşullu olasılık ve Bayes teoremi",
+   "question": "Örnekteki hastalığın görülme sıklığı neydi?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Notlarda, hastalığın nadir görüldüğü belirtiliyor. Özellikle pozitif test sonucu tek başına yeterli olmayabileceği ve yanlış pozitif oranlarının dikkate alınmasının önemli olduğu vurgulanıyor. Ancak, hastalığın görülme sıklığına dair kesin bir sayı belirtilmiyor.",
+   "seconds": [
+    7
+   ]
+  },
+  {
+   "note": "Koşullu olasılık ve Bayes teoremi",
+   "question": "A ile B bağımsızsa P(A|B) neye eşit olur?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "A ve B bağımsız ise P(A|B) = P(A) olur.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Osmanlı yenileşme hareketleri",
+   "question": "Tanzimat Fermanını kim okudu?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Tanzimat Fermanını Sultan Abdülmecid okudu.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Osmanlı yenileşme hareketleri",
+   "question": "Meclis-i Mebusan hangi yıl açıldı?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Meclis-i Mebusan, 1909 yılında açılmıştır.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Osmanlı yenileşme hareketleri",
+   "question": "Islahat Fermanı en çok kimlerin haklarını artırdı?",
+   "in_context": true,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Islahat Fermanı, özellikle gayrimüslimlerin haklarını artırdı. Bu fermanda, gayrimüslimlerin toplumsal yaşamdaki haklarının artırılması, bazı kamu hizmetlerine erişimlerinin sağlanması ve adli süreçlerdeki haklarının güvence altına alınması gibi düzenlemeler yer almaktaydı.",
+   "seconds": [
+    8
+   ]
+  },
+  {
+   "note": "Arz ve talep",
+   "question": "Kahve pahalanınca çaya olan talebe ne olur?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Notlarda bu soruya dair herhangi bir bilgi bulunmamaktadır. Bu nedenle, bu konuda size yardımcı olmam mümkün değildir. Notlar sadece farklı konuları kapsamaktadır.",
+   "seconds": [
+    5
+   ]
+  },
+  {
+   "note": "Arz ve talep",
+   "question": "Fiyat dengenin üstündeyse piyasada ne oluşur?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Fiyat dengenin üstündeyse piyasada arz fazlası oluşur.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Arz ve talep",
+   "question": "Talep ne zaman esnek sayılır?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Notlara göre, talep fiyat esnekliğine sahip olduğunda, fiyattaki bir değişimin talep miktarındaki değişime oranını ölçen bir kavramdır. Bu durumda, fiyat değişikliklerinin talep üzerindeki etkisinin önemli olduğu durumlarda talep esnektir. Notlarda, fiyat değişikliklerinin talep eğrilerinin kaymasına neden olabileceği belirtilmektedir.",
+   "seconds": [
+    9
+   ]
+  },
+  {
+   "note": "Yazım kuralları: de, ki, mi",
+   "question": "Hâlbuki bitişik mi yazılır?",
+   "in_context": true,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "\"Hâlbuki\" kelimesi bitişik yazılır.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Yazım kuralları: de, ki, mi",
+   "question": "\"Her şey\" nasıl yazılıyor?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "“Her şey” ifadesi, Türkçede ayrı yazılır.",
+   "seconds": [
+    3
+   ]
+  },
+  {
+   "note": "Yazım kuralları: de, ki, mi",
+   "question": "Bağlaç olan de'yi nasıl ayırt ederim?",
+   "in_context": false,
+   "characters": 6847,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "“De” bağlacını kullanırken dikkat etmeniz gereken temel kural şudur: “De” bağlacı her zaman ayrı yazılır. Örneğin, “Ben de geldim” gibi bir cümlede “de” kelimesi ayrı ayrı yazılır. Ancak, \"-de\" ekiyle birlikte kullanıldığında bitişik yazılır. Örneğin, “O da burada-de” gibi. Bu kuralı hatırlamak, Türkçe yazım kurallarında size yardımcı olacaktır.",
+   "seconds": [
+    11
+   ]
+  }
+ ],
+ "after": [
+  {
+   "note": "Türev kuralları",
+   "question": "Sabit bir sayının türevi kaçtır?",
+   "in_context": true,
+   "characters": 2110,
+   "model": "qwen2.5:7b",
+   "right": true,
+   "reply": "Sabit bir sayının türevi sıfırdır. Örneğin, f(x) = 5 ise f'(x) = 0 olur. Bu, sabit bir fonksiyonun grafiği sabit bir çizgi olduğu için, her noktada eğim sıfırdan farklı olamayacağı anlamına gelir.",
+   "seconds": [
+    33
+   ]
+  },
+  {
+   "note": "Türev kuralları",
+   "question": "(3x+1)^2 ifadesinin türevi ne çıkıyor?",
+   "in_context": true,
+   "characters": 2708,
+   "model": "qwen2.5:7b",
+   "right": true,
+   "reply": "(3x+1)^2 ifadesinin türevi 6(3x+1) olur. Bu sonucu elde etmek için zincir kuralını kullanırız. Dış fonksiyonu (u^2) ve iç fonksiyonu (3x+1) olarak düşünelim. Zincir kuralı gereğince dış fonksiyonun türevi ile iç fonksiyonun türevinin çarpımı ekleyelim. Dış fonksiyonun türevi 2u (burada u = 3x+1 olduğu için 2(3x+1)) ve iç fonksiyonun türevi 3 olur. Bu iki değeri çarpıveririz: 2(3x+1) * 3 = 6(3x+1).",
+   "seconds": [
+    32
+   ]
+  },
+  {
+   "note": "Türev kuralları",
+   "question": "Türev negatifse fonksiyon ne yapar?",
+   "in_context": true,
+   "characters": 1872,
+   "model": "qwen2.5:7b",
+   "right": true,
+   "reply": "Türev negatifse fonksiyon azaldır. Örneğin, f(x) fonksiyonunun türevi f'(x) negatiftir. Bu durumda, fonksiyonun grafiği o noktada düşmeye başlar. Türevin işlevi, fonksiyonun değişim hızını belirlemek ve bu durumu analiz etmek için kullanılır. Türev pozitifse fonksiyon artar, türev sıfırsa fonksiyon sabit kalır.",
+   "seconds": [
+    16
+   ]
+  },
+  {
+   "note": "Ohm ve Kirchhoff yasaları",
+   "question": "İki tane 10 ohm'luk direnci paralel bağlarsam kaç ohm eder?",
+   "in_context": true,
+   "characters": 3461,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "İki tane 10 ohm'luk direnci paralel bağlarsanız eşdeğer direnç 5 ohm olur. Bunun nedeni, paralel bağlı dirençlerin toplam direncini bulmak için her bir direnci bölüp sonra toplamayı yapmaktır. Bu durumda 10 ohm / 2 = 5 ohm olur.",
+   "seconds": [
+    23
+   ]
+  },
+  {
+   "note": "Ohm ve Kirchhoff yasaları",
+   "question": "Seri bağlı dirençlerde ortak olan büyüklük hangisi?",
+   "in_context": true,
+   "characters": 2285,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Seri bağlı dirençlerde ortak olan büyüklük akımdır (I). Ohm yasası (V = I·R) gereği, seri devrelerde tüm dirençler üzerinden aynı akım geçer. Eşdeğer direnç hesaplanırken dirençlerin toplamı alınır ve bu toplam, devrede akan akımın (I) büyüklüğünü temsil eder.",
+   "seconds": [
+    13
+   ]
+  },
+  {
+   "note": "Ohm ve Kirchhoff yasaları",
+   "question": "Dirençte harcanan gücü akım ve dirençle nasıl bulurum?",
+   "in_context": true,
+   "characters": 1840,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Ohm yasasına göre dirençte harcanan gücü bulmak için şu formülü kullanabilirsin:\n\nP = V·I\n\nBurada:\n*   P, gücü watt cinsinden (W) ifade eder.\n*   V, gerilimi volt cinsinden (V) ifade eder.\n*   I, akımı amper cinsinden (A) ifade eder.\n\nBu formülü, dirençte harcanan gücü akım ve direnç ile bulmak için kullanabilirsin. Örneğin, bir direncin üzerinden geçen akımı 2 amper ve gerilimi 12 volt ise, harcanan güç şu şekilde hesaplanır:\n\nP = 12 V * 2 A = 24 W\n\nAyrıca, dirençte harcanan gücü direnç ve akım ile de bulabilirsin:\n\nP = I²·R\n\nBu formül, akımın karesi ile direncin çarpımına eşittir.",
+   "seconds": [
+    20
+   ]
+  },
+  {
+   "note": "Fotosentez",
+   "question": "Bitkinin çıkardığı oksijen hangi molekülden geliyor?",
+   "in_context": true,
+   "characters": 2479,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Fotosentez notlarında belirtildiği üzere, bitkinin çıkardığı oksijen karbondioksit değil, sudan geliyor. Işığa bağımlı tepkimeler sırasında su parçalanır ve oksijen açığa çıkar.",
+   "seconds": [
+    12
+   ]
+  },
+  {
+   "note": "Fotosentez",
+   "question": "Calvin döngüsü kloroplastın neresinde olur?",
+   "in_context": true,
+   "characters": 3321,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Calvin döngüsü, fotosentezdeki olayların ikinci evresi olup, bitkilerde kloroplastın stromasında gerçekleşir. Işığa bağımlı tepkimeler tilakoit zarda, Calvin döngüsü ise stromada meydana gelir.",
+   "seconds": [
+    17
+   ]
+  },
+  {
+   "note": "Fotosentez",
+   "question": "Klorofil hangi renk ışığı yansıtıyor?",
+   "in_context": true,
+   "characters": 1431,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Klorofil, fotosentez sırasında ışık enerjisini emerek, yeşil ışığın büyük bir bölümünü yansıtır. Bu nedenle bitkilerin yeşil görünmesinin nedeni budur.",
+   "seconds": [
+    7
+   ]
+  },
+  {
+   "note": "Mitoz ve mayoz",
+   "question": "Kromozomlar hangi evrede hücrenin ortasında sıralanır?",
+   "in_context": true,
+   "characters": 2093,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Mitozda kromozomlar metafaz evresinde hücrenin ortasında sıralanır. Bu evrede homolog kromozomlar hücrenin merkezine doğru dizilir. Mayozda ise ilk profaz evresinde bu durum geçerlidir.",
+   "seconds": [
+    11
+   ]
+  },
+  {
+   "note": "Mitoz ve mayoz",
+   "question": "Krossing over ne zaman gerçekleşir?",
+   "in_context": true,
+   "characters": 2620,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "Mayozda, birinci fazda homolog kromozomlar arasında parça değişimi (krossing over) olabilir. Bu olay, genetik çeşitliliği artırır.",
+   "seconds": [
+    12
+   ]
+  },
+  {
+   "note": "Mitoz ve mayoz",
+   "question": "İnsanın üreme hücresinde kaç kromozom bulunur?",
+   "in_context": true,
+   "characters": 2422,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "İnsanın üreme hücrelerinde (gametlerde) 23 kromozom bulunur. Bu hücreler, mitoz yoluyla çoğalmaz, mayoz yoluyla oluşurlar ve bu süreçte kromozom sayısını yarıya indirirler. Vücut hücrelerinde ise 46 kromozom bulunur.",
+   "seconds": [
+    14
+   ]
+  },
+  {
+   "note": "Süreçler ve iş parçacıkları",
+   "question": "Deadlock olması için gereken dört şart neler?",
+   "in_context": true,
+   "characters": 1697,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "“Karışık Notlar” dersindeki notlara göre, kilitlenme (deadlock) oluşması için dört şartın birlikte sağlanması gerekir:\n\n1.  **Karşılıklı Dışlama (Mutual Exclusion):** Aynı anda aynı kaynağa birden fazla işlem erişmeye çalışır.\n2.  **Tut (Hold):** İşlemlerin, bir kaynağa erişmek için başka kaynakları tutması gerekir.\n3.  **Bekle (Wait):** Bir işlem, başka bir işlem tarafından tutulan bir kaynağa erişim bekler.\n4.  **Döngüsel Bekleme (Circular Wait):** Bir işlem, başka bir işlem tarafından tutulan bir kaynağa erişim bekler ve bu işlem de ilk işlem tarafından tutulan bir kaynağa erişim bekler.\n\nBu dört koşuldan herhangi birinin engellenmesi, kilitlenme oluşumunu önleyebilir.",
+   "seconds": [
+    19
+   ]
+  },
+  {
+   "note": "Süreçler ve iş parçacıkları",
+   "question": "Round Robin'de zaman dilimini çok uzun seçersem ne olur?",
+   "in_context": true,
+   "characters": 2716,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Round Robin zamanlama yönteminde zaman dilimini çok uzun seçerseniz, sistemde ilk gelen ilk çalışır (FCFS) yöntemine yaklaşırsınız. Yani, en eski süreçler sürekli olarak çalışmaya devam eder ve yeni gelen süreçler kuyrukta uzun süre bekler. Bu durum, sistemde adil bir çalışma ortamı yaratmaz ve özellikle uzun süren süreçlerin sistemde daha uzun süre kalmasına neden olur. Bu nedenle, zaman diliminin kısa tutulması, Round Robin'in amacına daha uygun olur.",
+   "seconds": [
+    18
+   ]
+  },
+  {
+   "note": "Süreçler ve iş parçacıkları",
+   "question": "Thread'lerin her birinde ayrı olan şeyler neler?",
+   "in_context": true,
+   "characters": 3710,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Notlara göre, süreçler ve iş parçacıkları her birinde ayrı olan şeylerdir. Bir sürecin içinde çalışan, kendi adres alanına ve kaynaklarına sahip olan birimlerdir iş parçacıkları. Aynı süreci birden fazla iş parçacığı çalıştırırken, her birinin kendi yığını ve program sayacı olduğu için, geçiş maliyeti daha düşüktür. Round Robin zamanlamasında her süreç sırayla çalışır.",
+   "seconds": [
+    21
+   ]
+  },
+  {
+   "note": "SQL sorguları",
+   "question": "HAVING ile WHERE'in farkı ne?",
+   "in_context": true,
+   "characters": 1337,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Merhaba! “HAVING” ve “WHERE” arasındaki farkı açıklayalım. Bu iki ifade, SQL sorgularında veri filtreleme amacıyla kullanılır ancak farklı noktalarda çalışırlar.\n\n*   **WHERE:** “WHERE” ifadesi, satırları *önce* filtreler. Yani, veritabanındaki tüm satırlara bakılır ve belirtilen koşulu sağlayan satırlar seçilir. Bu koşul, genellikle bir sütunun değerine dayanır.\n\n*   **HAVING:** “HAVING” ifadesi ise, *sütunlar gruplandırıldıktan sonra* filtreleme yapar. Başka bir deyişle, “GROUP BY” komutu ile gruplar oluşturulduktan sonra, “HAVING” ifadesi bu grupların özelliklerine göre filtreleme yapar.\n\n**Özetle:** “WHERE” satırları filtrelerken, “HAVING” grupları filtreler.\n\nUmarım bu açıklama, “HAVING” ve “WHERE” arasındaki farkı anlamana yardımcı olmuştur. Başarılar!",
+   "seconds": [
+    18
+   ]
+  },
+  {
+   "note": "SQL sorguları",
+   "question": "COUNT(sütun) boş değerleri de sayar mı?",
+   "in_context": true,
+   "characters": 1685,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Hayır, `COUNT(*)` tüm satırları sayarken, `COUNT(sütun)` yalnızca o sütunda NULL olmayan değerleri sayar. Yani, bir sütunda boş (NULL) değer varsa, `COUNT(sütun)` bu değeri saymaz. Örneğin, bir sütunda 100 satır varsa ve 10 tanesi NULL ise, `COUNT(*)` 100, `COUNT(sütun)` ise 90 sayacaktır.",
+   "seconds": [
+    11
+   ]
+  },
+  {
+   "note": "SQL sorguları",
+   "question": "İndeks eklemenin zararı var mı?",
+   "in_context": true,
+   "characters": 1412,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Evet, indeks eklemek performansı etkileyebilir. İndeksler, SQL sorgularında veritabanı tarafından kullanılan bir arama yöntemini hızlandırır. Ancak, indeksler veritabanı tablolarına ek yük getirir.\n\nİndeks eklemek, yeni verilerin ekleme işlemlerini yavaşlatır çünkü veriler eklenirken indeks de güncellenmelidir. Aynı durum güncelleme işlemlerinde de geçerlidir. Ayrıca, indeksler, veritabanı tablolarının boyutunu artırır.\n\nÖzetle, indeksler sorgu performansını artırır ancak veri ekleme ve güncelleme işlemlerini yavaşlatır. Bu nedenle, indeksleri dikkatli bir şekilde tasarlamak ve yalnızca sık kullanılan sorgularda kullanmak önemlidir.",
+   "seconds": [
+    14
+   ]
+  },
+  {
+   "note": "Koşullu olasılık ve Bayes teoremi",
+   "question": "Testi pozitif çıkan kişinin gerçekten hasta olma ihtimali yüzde kaçtı?",
+   "in_context": true,
+   "characters": 3035,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Notlara göre, test pozitif çıkan bir kişinin gerçekten hasta olma olasılığı yaklaşık yüzde 9'dur. Bu olasılık, aşağıdaki hesaplamayla bulunur:\n\n0.  009 / (0.009 + 0.0891) ≈ 0.09\n\nBu sonuç, hastalığın nadir olması durumunda pozitif bir testin tek başına yeterli olmadığını gösterir. Yani, testin pozitif çıkması, kişinin gerçekten hasta olduğu anlamına gelmeyebilir.",
+   "seconds": [
+    18
+   ]
+  },
+  {
+   "note": "Koşullu olasılık ve Bayes teoremi",
+   "question": "Örnekteki hastalığın görülme sıklığı neydi?",
+   "in_context": true,
+   "characters": 2557,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Örnekteki hastalığın görülme sıklığı yüzde 1'di. Bu, hastalığın toplumda nadir olduğu anlamına geliyor.",
+   "seconds": [
+    11
+   ]
+  },
+  {
+   "note": "Koşullu olasılık ve Bayes teoremi",
+   "question": "A ile B bağımsızsa P(A|B) neye eşit olur?",
+   "in_context": true,
+   "characters": 3448,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "A ve B olayları bağımsızsa, koşullu olasılık P(A|B) = P(A) olur. Bu, B'nin gerçekleştiği bilindiğinde A'nın gerçekleşme olasılığının, A'nın gerçekleşme olasılığına eşit olduğu anlamına gelir.",
+   "seconds": [
+    18
+   ]
+  },
+  {
+   "note": "Osmanlı yenileşme hareketleri",
+   "question": "Tanzimat Fermanını kim okudu?",
+   "in_context": true,
+   "characters": 1784,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Tanzimat Fermanı, 3 Kasım 1839'da Gülhane Parkı'nda Mustafa Reşit Paşa tarafından okundu. Bu sırada padişah Abdülmecid'di.",
+   "seconds": [
+    9
+   ]
+  },
+  {
+   "note": "Osmanlı yenileşme hareketleri",
+   "question": "Meclis-i Mebusan hangi yıl açıldı?",
+   "in_context": true,
+   "characters": 1976,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Meclis-i Mebusan 1877 yılında açılmıştır. Notlarda belirtildiği gibi, 1877'de açılmış ve 1878'de tatil edilmiştir.",
+   "seconds": [
+    9
+   ]
+  },
+  {
+   "note": "Osmanlı yenileşme hareketleri",
+   "question": "Islahat Fermanı en çok kimlerin haklarını artırdı?",
+   "in_context": true,
+   "characters": 2105,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Islahat Fermanı, özellikle gayrimüslimlerin haklarını genişletmeyi amaçlamıştır. Bu ferman, gayrimüslimlerin kamu hizmetlerinde görev alabilme, eğitim ve ticaret gibi alanlarda daha fazla hak elde etmelerini sağlamıştır. Ayrıca, Osmanlı İmparatorluğu'nda yaşayan farklı dini ve etnik grupların toplumsal ve siyasi haklarını koruma çabası içinde olunmuştur. Notlardaki bilgilere göre, bu dönemde padişah II. Abdülhamid'dir ve Meclis-i Mebusan'ın açılmasıyla birlikte farklı toplulukların temsil edilmesi hedeflenmiştir.",
+   "seconds": [
+    16
+   ]
+  },
+  {
+   "note": "Arz ve talep",
+   "question": "Kahve pahalanınca çaya olan talebe ne olur?",
+   "in_context": true,
+   "characters": 2914,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Arz ve talep kurallarından biliyoruz ki, kahvenin fiyatı arttığında, çay talebi artar. Bunun nedeni, çay ve kahve arasındaki ikame mallar ilişkisidir. İkame mallar, fiyatı yükseldiğinde birbirinin yerine kullanılma eğiliminde olan mallardır. Yani, kahvenin fiyatı yükseldiğinde, tüketiciler kahve yerine daha uygun fiyatlı çay tercih edebilirler.\n\nTalebin fiyat esnekliği kavramı da bu durumu açıklıyor. Eğer talebin fiyat esnekliği 1'den büyükse, fiyat değişimine göre talep miktarındaki değişim daha büyük olacaktır. Bu durumda, kahvenin fiyatındaki küçük bir artış bile çay talebinde önemli bir artışa neden olabilir.",
+   "seconds": [
+    22
+   ]
+  },
+  {
+   "note": "Arz ve talep",
+   "question": "Fiyat dengenin üstündeyse piyasada ne oluşur?",
+   "in_context": true,
+   "characters": 2559,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Notlardaki bilgilere göre, fiyat dengenin üstündeyse piyasada arz fazlası oluşur. Arz, talep ile karşı karşıya geldiğinde denge fiyatı ve miktarı belirlenir. Fiyat dengenin üzerinde olduğunda, üreticilerin arz ettiği miktar, tüketicilerin talep ettiği miktardan daha fazladır. Bu durum, arz eğrisinin talep eğrisini kesen noktadan sağa kaymasına neden olur.",
+   "seconds": [
+    14
+   ]
+  },
+  {
+   "note": "Arz ve talep",
+   "question": "Talep ne zaman esnek sayılır?",
+   "in_context": true,
+   "characters": 1917,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Talep, talebin fiyat esnekliği hesaplamasıyla belirlenen bir kavramdır. Notlara göre, talebin esnekliği, miktardaki yüzde değişimin fiyattaki yüzde değişime oranıdır. Bu oranı hesaplarken mutlak değeri kullanırız.\n\nTalep, mutlak değeri 1'den büyük olan bir talep esnekliği değerine sahipse esnektir. Bu, fiyat değişikliğine karşı talebin hassas olduğu anlamına gelir; yani fiyat değiştiğinde miktarda önemli bir değişiklik olur.\n\nÖrneğin, talebin esnek olduğunu belirtmek için, bir malın fiyatının %10 arttığında talebin %20 azaldığını varsayabiliriz. Bu durumda talebin fiyat esnekliği %20/%10 = 2'dir ve bu da talebin esnek olduğunu gösterir.",
+   "seconds": [
+    17
+   ]
+  },
+  {
+   "note": "Yazım kuralları: de, ki, mi",
+   "question": "Hâlbuki bitişik mi yazılır?",
+   "in_context": true,
+   "characters": 1817,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "Evet, “hâlbuki” sözcüğü kalıplaşmış bir sözcük olduğu için bitişik yazılır. Notlarda belirtildiği gibi, “belki, çünkü, sanki, oysaki, mademki, hâlbuki ve illaki” sözcükleri bitişik yazılır.",
+   "seconds": [
+    10
+   ]
+  },
+  {
+   "note": "Yazım kuralları: de, ki, mi",
+   "question": "\"Her şey\" nasıl yazılıyor?",
+   "in_context": true,
+   "characters": 2697,
+   "model": "gemma3:4b",
+   "right": true,
+   "reply": "\"Her şey\" sözcüğü her zaman ayrı yazılır. Bu, Türk yazım kurallarına göre geçerlidir.",
+   "seconds": [
+    10
+   ]
+  },
+  {
+   "note": "Yazım kuralları: de, ki, mi",
+   "question": "Bağlaç olan de'yi nasıl ayırt ederim?",
+   "in_context": true,
+   "characters": 1582,
+   "model": "gemma3:4b",
+   "right": false,
+   "reply": "“De” bağlacını kullanırken dikkat etmeniz gereken önemli bir nokta, cümlenin yapısını bozmamaktır. “De” bağlacı, genellikle bir cümlede bir durumu veya bir eylemi belirtmek için kullanılır. Bu bağlacı kullanırken, cümlenin temel yapısını korumak için ayrı yazılması gerekir. Örneğin, “Ben de geldim” cümlesinde “de” bağlacı, “ben” kelimesinin bir parçası olarak ayrı yazılır. Bu, cümlenin anlamını değiştirmez.\n\nAncak, “de” bağlacı, “bulunma durumu” ekiyle birlikte kullanıldığında bitişik yazılır. Bu durumda, “kitap çantada” gibi bir kullanım söz konusu olur. Bu kullanım, “kitap”un “çantada” olduğu bir durumu ifade eder.\n\nÖzetle, “de” bağlacını kullanırken cümlenin yapısını bozmamaya ve bağlacın anlamını doğru bir şekilde iletmek için ayrı veya bitişik yazılmasına dikkat etmelisiniz.",
+   "seconds": [
+    19
+   ]
+  }
+ ]
+}

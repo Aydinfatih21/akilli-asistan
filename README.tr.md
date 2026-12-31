@@ -56,7 +56,7 @@ ve hatalarına göre — geçmiş testlerini de hesaba katarak — **kişisel ç
 
 | | İş akışı | Uç nokta | Öne çıkan |
 |---|---|---|---|
-| 1 | **Soru-cevap** | `/chat/send` | Derse bağlı sohbette o dersin notları bağlam olarak verilir; son 10 mesaj geçmişi; yanıt Türkçe ve Markdown |
+| 1 | **Soru-cevap** | `/chat/send` | Derse bağlı sohbette o dersin notlarından soruyla ilgili bölümler verilir; son 10 mesaj geçmişi; yanıt Türkçe ve Markdown |
 | 2 | **Not özetleme** | `/notes/summarize` | JSON şemalı özet + hap bilgi kartları; özet saklanır, tekrar istenirse model çağrılmaz |
 | 3 | **Test oluşturma** | `/quizzes/generate` | JSON şeması ve soru bazında doğrulama; her soru anahtarsız yeniden çözülür, uyuşmayan elenir; **doğru cevap istemciye gönderilmez**; şıklar dengeli dağıtılır |
 | 4 | **Performans değerlendirme** | `/quizzes/submit` | Puanlama kodla; zayıf + **tekrarlayan** konular; yapay zekâ önerisi, olmazsa kural tabanlı yedek öneri |
@@ -70,7 +70,7 @@ ve hatalarına göre — geçmiş testlerini de hesaba katarak — **kişisel ç
 | Kullanıcı bazlı yetkilendirme | ✅ Kayıt/giriş, scrypt şifre özeti, token; her sorgu kullanıcıya göre filtrelenir |
 | Farklı Ollama modelleri arasında seçim | ✅ **Otomatik model seçimi** + Ayarlar → Gelişmiş'te elle seçim |
 | PDF yükleme | ✅ n8n *Extract From File* ile metin çıkarma, temizleme; bozuk / taranmış PDF için ayrı hata |
-| RAG ile yalnızca notlara dayalı yanıt | Kısmen: derse bağlı sohbette dersin notları bağlam olarak verilir |
+| RAG ile yalnızca notlara dayalı yanıt | ✅ Notlardan soruyla ilgili bölümler BM25 ile bulunur; 30 ayrıntı sorusunda doğru yanıt 17'den 28'e çıktı ([ölçüm](docs/model-karsilastirma.md)). Notlarda olmayan bilgi "genel bilgi" diye belirtilir |
 
 - **Geçmişe dönük hata analizi:** aynı dersin önceki testlerinde aynı konuda hata yapıldıysa sonuç ekranında
   "Tekrarlayan hata" olarak gösterilir, öneri bu konular için farklı bir çalışma yöntemi önerir; İstatistik
@@ -154,7 +154,7 @@ Ayarlar → Gelişmiş'ten model elle de seçilebilir.
 ### n8n iş akışları koddan üretilir
 
 Workflow JSON'ları elle değil, [tools/n8n-gen](tools/n8n-gen) altındaki Python üreticilerle oluşturulur;
-Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 185 senaryoyla** ve
+Code düğümlerinin JavaScript'i ayrı dosyalarda durur. Bu sayede her değişiklik **simülatörde 195 senaryoyla** ve
 GitHub'da **gerçek n8n ile MongoDB üzerinde** otomatik test edilir (bkz. [Testler](#testler)). Kimlikler addan
 türetildiği için kaynak değişmediyse üretilen dosyalar da değişmez.
 
@@ -212,7 +212,7 @@ Windows Güvenlik Duvarı'nda 5678 numaralı TCP portuna izin verin ve uygulamay
 
 | Katman | Nasıl | Kapsam |
 |---|---|---|
-| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 185 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, silme, PDF) |
+| İş akışı simülatörü | `node tools/n8n-gen/test/run-all.mjs` | 195 senaryo: workflow JSON'ları gerçek Code düğümü koduyla, bellek-içi MongoDB ve sahte Ollama üzerinde çalıştırılır (yetki, sahiplik, yeniden deneme, yedek öneri, dengeli şıklar, otomatik model, geçmiş analizi, silme, PDF) |
 | Uçtan uca | `scripts/*.ps1` | 44 kontrol: çalışan sistem üzerinde kayıt, dersler, sohbet, not → özet → test → değerlendirme, PDF ve hata kodları |
 | Flutter | `cd mobile && flutter test` | 20 test: HTTP istemcisi (oturum, hata, zaman aşımı), Markdown görüntüleyici, JSON → model dönüşümleri |
 | Gerçek modeller | `node tools/n8n-gen/eval/run.mjs` | Model çıktısının doğrulamadan geçme oranı ([sonuçlar](docs/model-karsilastirma.md)) |

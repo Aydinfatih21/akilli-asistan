@@ -240,7 +240,7 @@ f2 = wf.mongo_find("Soru: ders bul", "courses",
                    [1540, -140], limit=1, projection={"id": 1, "name": 1})
 wf.link(f1, f2); wf.link(f2, r500, 1)
 f3 = wf.mongo_find("Soru: notlar", "notes", "{ course_id: $json.id || '-', user_id: %s.user_id }" % V,
-                   [1760, -140], limit=10, sort={"created_at": -1},
+                   [1760, -140], limit=100, sort={"created_at": -1},
                    projection={"id": 1, "title": 1, "content": 1, "summary": 1})
 wf.link(f2, f3); wf.link(f3, r500, 1)
 f4 = wf.mongo_find("Soru: geçmiş", "messages",
